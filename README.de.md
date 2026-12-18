@@ -190,15 +190,15 @@ Mehr in der [Anleitung](USER_GUIDE.de.md#7-werkzeuge-und-mcp-server).
 ## Messwerte
 
 Delta HydraGen gegen llama.cpp mit derselben Modelldatei, bei Qwen4 in NVFP4 gegen Basalt in seinem eigenen Format.
-Die Tabellen zeigen ausgewählte Zeilen. Alle 68 Zeilen der RTX 5090 mit allen Fussnoten, die RTX 4070 Ti (12 GB,
+Die Tabellen zeigen ausgewählte Zeilen. Alle 69 Zeilen der RTX 5090 mit allen Fussnoten, die RTX 4070 Ti (12 GB,
 Linux) und alle Stärken stehen unter [Messwerte](BENCHMARKS.de.md), das Verfahren im
 [Messprotokoll](MEASUREMENT_PROTOCOL.de.md).
 
 - RTX 5090 mit einer Leistungsgrenze von 400 W unter Windows 11, die Anzeige auf derselben Karte; llama.cpp Version
   b13050.
-- Qwen4-35B-A3B gegen llama.cpp (die ersten beiden Tabellen): gemessen am 18.12.2026 mit dem ausgelieferten Server
-  (Server von 0.1.0-beta.8). Die übrigen Tabellen: gemessen zwischen dem 12. und 18.12.2026 mit den Delta-Servern
-  dieser Tage.
+- Qwen4-35B-A3B gegen llama.cpp (die ersten beiden Tabellen) und gegen Basalt (die letzte Tabelle): gemessen am
+  18.12.2026 mit dem ausgelieferten Server (Server von 0.1.0-beta.8). Die übrigen Tabellen: gemessen zwischen dem 12.
+  und 18.12.2026 mit den Delta-Servern dieser Tage.
 - Faktor > 1 heisst Delta vorn (Tokens/s: Delta ÷ anderes Programm; Zeiten und KL-Abstand: anderes Programm ÷ Delta).
   «vorläufig»: noch nicht endgültig.
 - **Absolute Werte der RTX 5090 bei voller Leistung folgen.**
@@ -302,19 +302,24 @@ NVFP4-Linie für die RTX 50 bietet die App noch nicht an ([Bekannte Grenzen](KNO
 
 Bedingungen: Basalt Commit 9c51e137 (`v0.6.2-560-g9c51e137`, 4.12.2026, von github.com/jesdga95/basalt, selbst
 gebaut unter Windows); Qwen4-35B-A3B als Basalt-Paket aus den bf16-Gewichten mit Basalts eigenen NVFP4-Experten,
-K/V int8, MTP-Entwurf nach Vorgabe. Delta auf derselben Linie mit NVFP4-Experten. RTX 5090 mit Leistungsgrenze
-400 W, Windows. Als vorläufig markierte Zeilen: je Zelle ein Lauf am 12.12.2026; die übrigen abwechselnd gemessen am
-14.12.2026, Median aus 3 Läufen.
+K/V int8, MTP-Entwurf nach Vorgabe. Delta: Server von 0.1.0-beta.8 auf derselben Linie mit NVFP4-Experten. RTX 5090
+mit Leistungsgrenze 400 W, PCIe Gen5 x16, Treiber 621.40, Windows; beide Programme auf derselben CPU-Hälfte
+(16 logische Kerne). Abwechselnd gemessen am 18.12.2026, Median aus 3 Läufen, alle Zeilen gültig. Über alle 17 Zeilen
+ist Delta in 15 vorn, in einer gleichauf (Prefill 128K), und in einer liegt Basalt vorn (fertige Antwort 16K, 0,96×).
 
-| Disziplin | Delta HydraGen | Basalt | Faktor | Status |
-|---|---:|---:|---:|---|
-| Laden warm bis zur ersten Antwort (s) | 5,07 | 12,98 | 2,56× | vorläufig |
-| Prefill 2K (Tok/s) | 17 628,4 | 13 194,8 | 1,34× | vorläufig |
-| Prefill 128K (Tok/s) | 16 937,9 | 16 377,4 | 1,03× |  |
-| Prefill 16K streng kalt, nach Neustart (Tok/s) | 15 494,5 | 7 558,2 | 2,05× | vorläufig |
-| Schreiben, 1 Agent, mit Entwurf (Tok/s) | 542,7 | 511,0 | 1,06× | vorläufig |
-| Fertige Antwort 16K → 1 024 Tokens (s) | 2,0985 | 2,1065 | 1,00× |  |
-| 8 Agents gleichzeitig, mit Entwurf (Tok/s) | 1 278,6 | 986,5 | 1,30× | vorläufig |
+| Disziplin | Delta HydraGen | Basalt | Faktor |
+|---|---:|---:|---:|
+| Laden warm bis zur ersten Antwort (s) | 4,57 | 10,81 | 2,37× |
+| Prefill 2K (Tok/s) | 19 246 | 12 972 | 1,48× |
+| Prefill 128K (Tok/s) ¹ | 17 373 | 16 901 | 1,03× |
+| Prefill 16K streng kalt, nach Neustart (Tok/s) | 16 132 | 7 811 | 2,07× |
+| Schreiben, 1 Agent, mit Entwurf (Tok/s) | 540,3 | 521,3 | 1,04× |
+| Fertige Antwort 16K → 1 024 Tokens (s) ² | 2,14 | 2,06 | 0,96× |
+| 8 Agents gleichzeitig, mit Entwurf (Tok/s) | 1 373 | 1 037 | 1,32× |
+
+¹ Gleichauf: Die Spannen der drei Läufe überlappen, ein Unterschied ist also nicht belegt. Für beide Programme waren 2 560 MiB der Karte fremd belegt.
+
+² Hier liegt Basalt vorn: 2,06 statt 2,14 s (Faktor 0,96×); die Spannen der drei Läufe überlappen nicht.
 
 **Neu**
 

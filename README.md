@@ -171,12 +171,13 @@ More in the [Guide](USER_GUIDE.md#7-tools-and-mcp-servers).
 ## Benchmarks
 
 Delta HydraGen against llama.cpp with the same model file, and for Qwen4 in NVFP4 against Basalt in its own format.
-The tables show selected rows. All 68 rows of the RTX 5090 with every footnote, the RTX 4070 Ti (12 GB, Linux) and
+The tables show selected rows. All 69 rows of the RTX 5090 with every footnote, the RTX 4070 Ti (12 GB, Linux) and
 all highlights are in [Benchmarks](BENCHMARKS.md), the procedure in the [measurement protocol](MEASUREMENT_PROTOCOL.md).
 
 - RTX 5090 with a power limit of 400 W under Windows 11, the display on the same card; llama.cpp version b13050.
-- Qwen4-35B-A3B against llama.cpp (the first two tables): measured on 18 Dec 2026 with the shipped server (server of
-  0.1.0-beta.8). The other tables: measured between 12 and 18 Dec 2026 with the Delta servers of those days.
+- Qwen4-35B-A3B against llama.cpp (the first two tables) and against Basalt (the last table): measured on 18 Dec 2026
+  with the shipped server (server of 0.1.0-beta.8). The other tables: measured between 12 and 18 Dec 2026 with the
+  Delta servers of those days.
 - Factor > 1 means Delta ahead (tokens/s: Delta ÷ other program; times and KL distance: other program ÷ Delta).
   "preliminary": not final yet.
 - **Absolute values for the RTX 5090 at full power will follow.**
@@ -279,19 +280,24 @@ offer Delta's NVFP4 line for the RTX 50 yet ([Known limitations](KNOWN_LIMITATIO
 
 Conditions: Basalt commit 9c51e137 (`v0.6.2-560-g9c51e137`, 4 Dec 2026, from github.com/jesdga95/basalt, built
 ourselves on Windows); Qwen4-35B-A3B as a Basalt package from the bf16 weights with Basalt's own NVFP4 experts,
-K/V int8, MTP draft as default. Delta on the same line with NVFP4 experts. RTX 5090 with a power limit of 400 W,
-Windows. Rows marked preliminary: one run per cell on 12 Dec 2026; the others measured alternately on 14 Dec 2026,
-median of 3 runs.
+K/V int8, MTP draft as default. Delta: server of 0.1.0-beta.8 on the same line with NVFP4 experts. RTX 5090 with a
+power limit of 400 W, PCIe Gen5 x16, driver 621.40, Windows; both programs on the same CPU half (16 logical cores).
+Measured alternately on 18 Dec 2026, median of 3 runs, all rows valid. Across all 17 rows Delta is ahead in 15, level
+in one (prefill 128K), and Basalt is ahead in one (finished answer 16K, 0.96×).
 
-| Discipline | Delta HydraGen | Basalt | Factor | Status |
-|---|---:|---:|---:|---|
-| Warm load to first answer (s) | 5.07 | 12.98 | 2.56× | preliminary |
-| Prefill 2K (tok/s) | 17,628.4 | 13,194.8 | 1.34× | preliminary |
-| Prefill 128K (tok/s) | 16,937.9 | 16,377.4 | 1.03× |  |
-| Prefill 16K strictly cold, after restart (tok/s) | 15,494.5 | 7,558.2 | 2.05× | preliminary |
-| Writing, 1 agent, with draft (tok/s) | 542.7 | 511.0 | 1.06× | preliminary |
-| Finished answer 16K → 1,024 tokens (s) | 2.0985 | 2.1065 | 1.00× |  |
-| 8 agents at once, with draft (tok/s) | 1,278.6 | 986.5 | 1.30× | preliminary |
+| Discipline | Delta HydraGen | Basalt | Factor |
+|---|---:|---:|---:|
+| Warm load to first answer (s) | 4.57 | 10.81 | 2.37× |
+| Prefill 2K (tok/s) | 19,246 | 12,972 | 1.48× |
+| Prefill 128K (tok/s) ¹ | 17,373 | 16,901 | 1.03× |
+| Prefill 16K strictly cold, after restart (tok/s) | 16,132 | 7,811 | 2.07× |
+| Writing, 1 agent, with draft (tok/s) | 540.3 | 521.3 | 1.04× |
+| Finished answer 16K → 1,024 tokens (s) ² | 2.14 | 2.06 | 0.96× |
+| 8 agents at once, with draft (tok/s) | 1,373 | 1,037 | 1.32× |
+
+¹ Level: the ranges of the three runs overlap, so there is no proven difference. For both programs 2,560 MiB of GPU memory were occupied by other processes.
+
+² Basalt is ahead here: 2.06 instead of 2.14 s (factor 0.96×); the ranges of the three runs do not overlap.
 
 **New**
 
