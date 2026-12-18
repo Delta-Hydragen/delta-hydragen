@@ -11,25 +11,22 @@ Bedingungen in den Fussnoten der Tafel.
 
 ## 1 Hardware und System
 
-**Windows-Rechner (Tabelle 1.1)**
+**Messrechner**
 
-| Teil | Wert |
-|---|---|
-| CPU | AMD Ryzen 9 9950X3D2 (16 Kerne) |
-| RAM | 189 GB |
-| Karte | NVIDIA GeForce RTX 5090 (32 GB) |
-| Leistungsgrenze | 400 W, bei jedem Lauf geprüft |
-| Treiber | 621.40 |
-| System | Windows 11 Pro (Build 26300) |
-| Anzeige | an derselben RTX 5090 (wie bei den meisten Nutzern) |
+| Teil | Windows-Rechner | Linux-Rechner |
+|---|---|---|
+| CPU | AMD Ryzen 9 9950X3D2 (16 Kerne, 32 Threads) | AMD Ryzen 9 5900X (12 Kerne, 24 Threads) |
+| RAM (verbaut) | 192 GB | 128 GB (4 × 32 GB) |
+| Karte | NVIDIA GeForce RTX 5090 (32 GB); dazu NVIDIA RTX A4000 (16 GB) | NVIDIA GeForce RTX 4070 Ti (12 GB) |
+| Leistungsgrenze | RTX 5090: 400 W, bei jedem Lauf geprüft (Abschnitt 4 der Messwerte: 600 W) | – |
+| Treiber | 621.40 | 620.73.04 (Stand 18.12.2026) |
+| System | Windows 11 Pro (Build 26300) | Ubuntu 26.04.1 LTS (Stand 18.12.2026) |
+| Anzeige | an derselben RTX 5090 (wie bei den meisten Nutzern) | – |
+| Verwendet für | alle Tabellen der RTX 5090 (1.1, 1.3 bis 1.6, Abschnitte 2 und 4) | Tabelle 1.2 und die Stärken der RTX 4070 Ti |
 
-**Linux-Rechner (Tabelle 1.2)**
-
-| Teil | Wert |
-|---|---|
-| Karte | NVIDIA GeForce RTX 4070 Ti (12 GB) |
-| RAM | 122 GB |
-| System | Linux (Ubuntu) |
+Zeilen mit «RAM auf 32 GB begrenzt» oder «… GiB RAM frei (begrenzt)» liefen auf dem Linux-Rechner; der Speicher für
+beide Programme war dort per Linux-cgroup begrenzt (`memory.max`, ohne Swap): «32 GB» heisst eine Grenze von
+29,8 GiB, wie auf einem PC mit 32 GB; «16 GiB RAM frei» heisst eine Grenze von 16 GiB. Der Rechner selbst hat 128 GB.
 
 ## 2 Programme
 

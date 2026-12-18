@@ -175,6 +175,8 @@ The tables show selected rows. All 69 rows of the RTX 5090 with every footnote, 
 all highlights are in [Benchmarks](BENCHMARKS.md), the procedure in the [measurement protocol](MEASUREMENT_PROTOCOL.md).
 
 - RTX 5090 with a power limit of 400 W under Windows 11, the display on the same card; llama.cpp version b13050.
+- Measurement machines: Windows with AMD Ryzen 9 9950X3D2 (16 cores) and 192 GB RAM (RTX 5090); Linux with
+  AMD Ryzen 9 5900X (12 cores) and 128 GB RAM (RTX 4070 Ti). Details: [measurement protocol](MEASUREMENT_PROTOCOL.md).
 - Qwen4-35B-A3B against llama.cpp (the first two tables) and against Basalt (the last table): measured on 18 Dec 2026
   with the shipped server (server of 0.1.0-beta.8). The other tables: measured between 12 and 18 Dec 2026 with the
   Delta servers of those days.
@@ -188,19 +190,31 @@ all highlights are in [Benchmarks](BENCHMARKS.md), the procedure in the [measure
 Server of 0.1.0-beta.8, measured on 18 Dec 2026, RTX 5090 at 400 W, llama.cpp b13050 with the same file, same CPU
 half (16 logical cores), median of 3 runs, measured alternately. All rows valid.
 
-| Discipline | Delta HydraGen | llama.cpp | Factor |
-|---|---:|---:|---:|
-| Warm load to first answer (s) | 3.41 | 8.55 | 2.51× |
-| Prefill 2K (tok/s) | 19,379 | 13,606 | 1.42× |
-| Prefill 16K (tok/s) | 17,790 | 12,258 | 1.45× |
-| Prefill 16K: time to first token (ms) | 945 | 1,360 | 1.44× |
-| Prefill 128K (tok/s) ¹ | 15,455 | 10,581 | 1.46× |
-| Prefill 16K strictly cold, after restart (tok/s) | 15,076 | 6,750 | 2.23× |
-| Writing, 1 agent, with draft (tok/s) ² | 477.7 | 246.7 | 1.94× |
-| Finished answer 16K → 1,024 tokens (s) | 2.54 | 4.94 | 1.94× |
-| Writing after a 64K prompt (tok/s) ² ³ | 458.0 | 212.5 | 2.15× |
-| 8 agents at once (tok/s) ² | 1,321 | 730.6 | 1.81× |
-| 32 agents at once (tok/s) ² | 1,892 | 1,064 | 1.78× |
+**2.51×** warm load · **2.23×** prefill 16K strictly cold · **2.15×** writing after a 64K prompt · **1.94×** finished answer 16K
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="chart-qwen4-factors-en-dark.svg">
+  <img alt="Bar chart: factor of Delta HydraGen over llama.cpp with the same file, Qwen4-35B-A3B UD-Q4_K_XL on the RTX 5090 at 400 W. All 11 bars are above 1×, from 1.42× to 2.51× (Warm load to first answer (s))." src="chart-qwen4-factors-en-light.svg" width="100%">
+</picture>
+
+🟢 Delta ahead · ⚪ level · 🔴 the other program ahead
+
+<table>
+<thead><tr><th align="left" width="400">Discipline</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Factor</th></tr></thead>
+<tbody>
+<tr><td align="left">Warm load to first answer (s)</td><td align="right"><b>3.41</b></td><td align="right">8.55</td><td align="right">🟢 <b>2.51×</b></td></tr>
+<tr><td align="left">Prefill 2K (tok/s)</td><td align="right"><b>19,379</b></td><td align="right">13,606</td><td align="right">🟢 <b>1.42×</b></td></tr>
+<tr><td align="left">Prefill 16K (tok/s)</td><td align="right"><b>17,790</b></td><td align="right">12,258</td><td align="right">🟢 <b>1.45×</b></td></tr>
+<tr><td align="left">Prefill 16K: time to first token (ms)</td><td align="right"><b>945</b></td><td align="right">1,360</td><td align="right">🟢 <b>1.44×</b></td></tr>
+<tr><td align="left">Prefill 128K (tok/s) ¹</td><td align="right"><b>15,455</b></td><td align="right">10,581</td><td align="right">🟢 <b>1.46×</b></td></tr>
+<tr><td align="left">Prefill 16K strictly cold, after restart (tok/s)</td><td align="right"><b>15,076</b></td><td align="right">6,750</td><td align="right">🟢 <b>2.23×</b></td></tr>
+<tr><td align="left">Writing, 1 agent, with draft (tok/s) ²</td><td align="right"><b>477.7</b></td><td align="right">246.7</td><td align="right">🟢 <b>1.94×</b></td></tr>
+<tr><td align="left">Finished answer 16K → 1,024 tokens (s)</td><td align="right"><b>2.54</b></td><td align="right">4.94</td><td align="right">🟢 <b>1.94×</b></td></tr>
+<tr><td align="left">Writing after a 64K prompt (tok/s) ² ³</td><td align="right"><b>458.0</b></td><td align="right">212.5</td><td align="right">🟢 <b>2.15×</b></td></tr>
+<tr><td align="left">8 agents at once (tok/s) ²</td><td align="right"><b>1,321</b></td><td align="right">730.6</td><td align="right">🟢 <b>1.81×</b></td></tr>
+<tr><td align="left">32 agents at once (tok/s) ²</td><td align="right"><b>1,892</b></td><td align="right">1,064</td><td align="right">🟢 <b>1.78×</b></td></tr>
+</tbody>
+</table>
 
 ¹ 2,560 MiB of GPU memory occupied by ballast for both programs.
 
@@ -215,26 +229,32 @@ llama.cpp b13050 in its best setting (same file with vision part, 1 slot with co
 0.1.0-beta.8, measured alternately on 18 Dec 2026, RTX 5090 at 400 W; median of 2 runs (Delta) and 3 runs
 (llama.cpp), all valid.
 
-| Discipline | Delta HydraGen | llama.cpp, best setting | Factor |
-|---|---:|---:|---:|
-| Warm load to first answer (s) ¹ | 3.76 | 9.98 | 2.66× |
-| Chat, 1 conversation (tok/s) | 474.9 | 200.6 | 2.37× |
+<table>
+<thead><tr><th align="left" width="400">Discipline</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp, best setting</th><th align="right" width="140">Factor</th></tr></thead>
+<tbody>
+<tr><td align="left">Warm load to first answer (s) ¹</td><td align="right"><b>3.76</b></td><td align="right">9.98</td><td align="right">🟢 <b>2.66×</b></td></tr>
+<tr><td align="left">Chat, 1 conversation (tok/s)</td><td align="right"><b>474.9</b></td><td align="right">200.6</td><td align="right">🟢 <b>2.37×</b></td></tr>
+</tbody>
+</table>
 
 ¹ Factor from the unrounded values.
 
 **Qwen3.8-27B UD-Q4_K_XL** (RTX 5090)
 
-| Discipline | Delta HydraGen | llama.cpp | Factor | Status |
-|---|---:|---:|---:|---|
-| Warm load to first answer (s) | 3.53 | 6.33 | 1.79× |  |
-| Prefill 2K (tok/s) | 3,965.6 | 3,773.4 | 1.05× |  |
-| Prefill 16K (tok/s) | 3,525.3 | 3,308.8 | 1.07× |  |
-| Same beginning again: time to first token (ms) | 47.4 | 696.3 | 14.69× |  |
-| Writing, 1 agent, with draft (tok/s) | 203.1 | 158.2 | 1.28× |  |
-| Finished answer 2K → 512 tokens (s) | 2.42 | 3.3 | 1.36× |  |
-| 8 agents at once (tok/s) | 755.4 | 664.6 | 1.14× |  |
-| 32 agents at once (tok/s) ¹ | 1,107.3 | 860.0 | 1.29× |  |
-| Largest context for 1 agent on the card (tokens) ² | 131,072 | 131,072 | 1.00× | preliminary |
+<table>
+<thead><tr><th align="left" width="400">Discipline</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Factor</th></tr></thead>
+<tbody>
+<tr><td align="left">Warm load to first answer (s)</td><td align="right"><b>3.53</b></td><td align="right">6.33</td><td align="right">🟢 <b>1.79×</b></td></tr>
+<tr><td align="left">Prefill 2K (tok/s)</td><td align="right"><b>3,965.6</b></td><td align="right">3,773.4</td><td align="right">🟢 <b>1.05×</b></td></tr>
+<tr><td align="left">Prefill 16K (tok/s)</td><td align="right"><b>3,525.3</b></td><td align="right">3,308.8</td><td align="right">🟢 <b>1.07×</b></td></tr>
+<tr><td align="left">Same beginning again: time to first token (ms)</td><td align="right"><b>47.4</b></td><td align="right">696.3</td><td align="right">🟢 <b>14.69×</b></td></tr>
+<tr><td align="left">Writing, 1 agent, with draft (tok/s)</td><td align="right"><b>203.1</b></td><td align="right">158.2</td><td align="right">🟢 <b>1.28×</b></td></tr>
+<tr><td align="left">Finished answer 2K → 512 tokens (s)</td><td align="right"><b>2.42</b></td><td align="right">3.3</td><td align="right">🟢 <b>1.36×</b></td></tr>
+<tr><td align="left">8 agents at once (tok/s)</td><td align="right"><b>755.4</b></td><td align="right">664.6</td><td align="right">🟢 <b>1.14×</b></td></tr>
+<tr><td align="left">32 agents at once (tok/s) ¹</td><td align="right"><b>1,107.3</b></td><td align="right">860.0</td><td align="right">🟢 <b>1.29×</b></td></tr>
+<tr><td align="left">Largest context for 1 agent on the card (tokens) ² <i>(preliminary)</i></td><td align="right"><b>131,072</b></td><td align="right">131,072</td><td align="right">⚪ <b>1.00×</b></td></tr>
+</tbody>
+</table>
 
 ¹ Delta without draft.
 
@@ -246,14 +266,17 @@ Note on both Gemma 4 tables: all rows except cold load and the KL distance were 
 the measuring tool of 18 Dec 2026 (llama.cpp ran on 4 instead of 16 cores); confirmed to have no effect for Qwen4 on
 the RTX 5090, not yet measured again for Gemma 4.
 
-| Discipline | Delta HydraGen | llama.cpp | Factor | Status |
-|---|---:|---:|---:|---|
-| Prefill 2K (tok/s) | 2,842.1 | 2,501.7 | 1.14× |  |
-| Prefill 16K (tok/s) ¹ | 2,626.2 | 2,542.5 | 1.03× | preliminary |
-| Writing, 1 agent, with draft (tok/s) | 151.9 | 139.0 | 1.09× |  |
-| Finished answer 2K → 512 tokens (s) | 2.97 | 3.97 | 1.34× |  |
-| 8 agents at once (tok/s) ² | 376.9 | 361.2 | 1.04× |  |
-| Distance to the original (KL, 512-token set) | 0.1367 | 0.1762 | 1.29× |  |
+<table>
+<thead><tr><th align="left" width="400">Discipline</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Factor</th></tr></thead>
+<tbody>
+<tr><td align="left">Prefill 2K (tok/s)</td><td align="right"><b>2,842.1</b></td><td align="right">2,501.7</td><td align="right">🟢 <b>1.14×</b></td></tr>
+<tr><td align="left">Prefill 16K (tok/s) ¹ <i>(preliminary)</i></td><td align="right"><b>2,626.2</b></td><td align="right">2,542.5</td><td align="right">🟢 <b>1.03×</b></td></tr>
+<tr><td align="left">Writing, 1 agent, with draft (tok/s)</td><td align="right"><b>151.9</b></td><td align="right">139.0</td><td align="right">🟢 <b>1.09×</b></td></tr>
+<tr><td align="left">Finished answer 2K → 512 tokens (s)</td><td align="right"><b>2.97</b></td><td align="right">3.97</td><td align="right">🟢 <b>1.34×</b></td></tr>
+<tr><td align="left">8 agents at once (tok/s) ²</td><td align="right"><b>376.9</b></td><td align="right">361.2</td><td align="right">🟢 <b>1.04×</b></td></tr>
+<tr><td align="left">Distance to the original (KL, 512-token set)</td><td align="right"><b>0.1367</b></td><td align="right">0.1762</td><td align="right">🟢 <b>1.29×</b></td></tr>
+</tbody>
+</table>
 
 ¹ Delta server with the new prefill rework, not yet in a shipped server package (it comes with the next one).
 
@@ -261,14 +284,17 @@ the RTX 5090, not yet measured again for Gemma 4.
 
 **Gemma 4 26B-A4B** (RTX 5090)
 
-| Discipline | Delta HydraGen | llama.cpp | Factor | Status |
-|---|---:|---:|---:|---|
-| Cold load to first answer (s) | 8.671 | 9.236 | 1.07× |  |
-| Prefill 2K (tok/s) | 15,905.8 | 11,417.9 | 1.39× |  |
-| Writing, 1 agent, with draft (tok/s) | 353.3 | 339.8 | 1.04× |  |
-| Finished answer 2K → 512 tokens (s) ¹ | 1.563 | 1.718 | 1.10× |  |
-| 8 agents at once (tok/s) ² | 696.1 | 665.0 | 1.05× |  |
-| Distance to the original (KL, 512-token set) ³ | 0.3376 | 0.3591 | 1.06× | preliminary |
+<table>
+<thead><tr><th align="left" width="400">Discipline</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Factor</th></tr></thead>
+<tbody>
+<tr><td align="left">Cold load to first answer (s)</td><td align="right"><b>8.671</b></td><td align="right">9.236</td><td align="right">🟢 <b>1.07×</b></td></tr>
+<tr><td align="left">Prefill 2K (tok/s)</td><td align="right"><b>15,905.8</b></td><td align="right">11,417.9</td><td align="right">🟢 <b>1.39×</b></td></tr>
+<tr><td align="left">Writing, 1 agent, with draft (tok/s)</td><td align="right"><b>353.3</b></td><td align="right">339.8</td><td align="right">🟢 <b>1.04×</b></td></tr>
+<tr><td align="left">Finished answer 2K → 512 tokens (s) ¹</td><td align="right"><b>1.563</b></td><td align="right">1.718</td><td align="right">🟢 <b>1.10×</b></td></tr>
+<tr><td align="left">8 agents at once (tok/s) ²</td><td align="right"><b>696.1</b></td><td align="right">665.0</td><td align="right">🟢 <b>1.05×</b></td></tr>
+<tr><td align="left">Distance to the original (KL, 512-token set) ³ <i>(preliminary)</i></td><td align="right"><b>0.3376</b></td><td align="right">0.3591</td><td align="right">🟢 <b>1.06×</b></td></tr>
+</tbody>
+</table>
 
 ¹ Delta server with the rework from the server package of 18 Dec 2026 (included in beta.8).
 
@@ -286,15 +312,18 @@ power limit of 400 W, PCIe Gen5 x16, driver 621.40, Windows; both programs on th
 Measured alternately on 18 Dec 2026, median of 3 runs, all rows valid. Across all 17 rows Delta is ahead in 15, level
 in one (prefill 128K), and Basalt is ahead in one (finished answer 16K, 0.96×).
 
-| Discipline | Delta HydraGen | Basalt | Factor |
-|---|---:|---:|---:|
-| Warm load to first answer (s) | 4.57 | 10.81 | 2.37× |
-| Prefill 2K (tok/s) | 19,246 | 12,972 | 1.48× |
-| Prefill 128K (tok/s) ¹ | 17,373 | 16,901 | 1.03× |
-| Prefill 16K strictly cold, after restart (tok/s) | 16,132 | 7,811 | 2.07× |
-| Writing, 1 agent, with draft (tok/s) | 540.3 | 521.3 | 1.04× |
-| Finished answer 16K → 1,024 tokens (s) ² | 2.14 | 2.06 | 0.96× |
-| 8 agents at once, with draft (tok/s) | 1,373 | 1,037 | 1.32× |
+<table>
+<thead><tr><th align="left" width="400">Discipline</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">Basalt</th><th align="right" width="140">Factor</th></tr></thead>
+<tbody>
+<tr><td align="left">Warm load to first answer (s)</td><td align="right"><b>4.57</b></td><td align="right">10.81</td><td align="right">🟢 <b>2.37×</b></td></tr>
+<tr><td align="left">Prefill 2K (tok/s)</td><td align="right"><b>19,246</b></td><td align="right">12,972</td><td align="right">🟢 <b>1.48×</b></td></tr>
+<tr><td align="left">Prefill 128K (tok/s) ¹</td><td align="right"><b>17,373</b></td><td align="right">16,901</td><td align="right">⚪ <b>1.03×</b></td></tr>
+<tr><td align="left">Prefill 16K strictly cold, after restart (tok/s)</td><td align="right"><b>16,132</b></td><td align="right">7,811</td><td align="right">🟢 <b>2.07×</b></td></tr>
+<tr><td align="left">Writing, 1 agent, with draft (tok/s)</td><td align="right"><b>540.3</b></td><td align="right">521.3</td><td align="right">🟢 <b>1.04×</b></td></tr>
+<tr><td align="left">Finished answer 16K → 1,024 tokens (s) ²</td><td align="right"><b>2.14</b></td><td align="right">2.06</td><td align="right">🔴 <b>0.96×</b></td></tr>
+<tr><td align="left">8 agents at once, with draft (tok/s)</td><td align="right"><b>1,373</b></td><td align="right">1,037</td><td align="right">🟢 <b>1.32×</b></td></tr>
+</tbody>
+</table>
 
 ¹ Level: the ranges of the three runs overlap, so there is no proven difference. For both programs 2,560 MiB of GPU memory were occupied by other processes.
 
@@ -306,16 +335,24 @@ Delta HydraGen only: the RTX 5090 without a power limit (600 W) against the same
 18 Dec 2026 with the server of 0.1.0-beta.8, median of 3 runs. The comparisons with llama.cpp and Basalt above apply
 at 400 W.
 
-| Discipline | 600 W | 400 W | Gain |
-|---|---:|---:|---|
-| Prefill 16K (tok/s) | 21,348 | 17,790 | `███████░░░` +20 % |
-| Prefill 16K: time to first token (ms) | 790 | 945 | `███████░░░` +20 % |
-| Prefill 64K (tok/s) | 19,966 | 15,729 | `█████████░` +27 % |
-| Prefill 128K (tok/s) | 18,709 | 15,455 | `███████░░░` +21 % |
-| Finished answer 64K → 512 tokens (s) | 4.38 | 5.18 | `██████░░░░` +18 % |
-| 16 agents at once (tok/s) | 1,887 | 1,706 | `████░░░░░░` +11 % |
-| 32 agents at once (tok/s) | 2,107 | 1,892 | `████░░░░░░` +11 % |
-| Writing, 1 agent, with draft (tok/s) | 485.1 | 477.7 | `█░░░░░░░░░` +2 % |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="chart-full-power-en-dark.svg">
+  <img alt="Bar chart: how much faster Delta HydraGen is on the RTX 5090 at 600 W than at 400 W, Delta only. From +2 % (Writing, 1 agent, with draft (tok/s)) to +27 % (Prefill 64K (tok/s))." src="chart-full-power-en-light.svg" width="100%">
+</picture>
+
+<table>
+<thead><tr><th align="left" width="400">Discipline</th><th align="right" width="140">600 W</th><th align="right" width="140">400 W</th><th align="right" width="140">Gain</th></tr></thead>
+<tbody>
+<tr><td align="left">Prefill 16K (tok/s)</td><td align="right"><b>21,348</b></td><td align="right">17,790</td><td align="right"><b><code>███████░░░</code> +20 %</b></td></tr>
+<tr><td align="left">Prefill 16K: time to first token (ms)</td><td align="right"><b>790</b></td><td align="right">945</td><td align="right"><b><code>███████░░░</code> +20 %</b></td></tr>
+<tr><td align="left">Prefill 64K (tok/s)</td><td align="right"><b>19,966</b></td><td align="right">15,729</td><td align="right"><b><code>█████████░</code> +27 %</b></td></tr>
+<tr><td align="left">Prefill 128K (tok/s)</td><td align="right"><b>18,709</b></td><td align="right">15,455</td><td align="right"><b><code>███████░░░</code> +21 %</b></td></tr>
+<tr><td align="left">Finished answer 64K → 512 tokens (s)</td><td align="right"><b>4.38</b></td><td align="right">5.18</td><td align="right"><b><code>██████░░░░</code> +18 %</b></td></tr>
+<tr><td align="left">16 agents at once (tok/s)</td><td align="right"><b>1,887</b></td><td align="right">1,706</td><td align="right"><b><code>████░░░░░░</code> +11 %</b></td></tr>
+<tr><td align="left">32 agents at once (tok/s)</td><td align="right"><b>2,107</b></td><td align="right">1,892</td><td align="right"><b><code>████░░░░░░</code> +11 %</b></td></tr>
+<tr><td align="left">Writing, 1 agent, with draft (tok/s)</td><td align="right"><b>485.1</b></td><td align="right">477.7</td><td align="right"><b><code>█░░░░░░░░░</code> +2 %</b></td></tr>
+</tbody>
+</table>
 
 Gain = how much faster at 600 W than at 400 W; for times (ms, s) the 400 W time divided by the 600 W time.
 Full power pays off above all in prefill (+5 to +27 %) and with many agents (+11 %); one agent and 8 agents gain only

@@ -10,25 +10,22 @@ of the table.
 
 ## 1 Hardware and system
 
-**Windows machine (table 1.1)**
+**Measurement machines**
 
-| Part | Value |
-|---|---|
-| CPU | AMD Ryzen 9 9950X3D2 (16 cores) |
-| RAM | 189 GB |
-| GPU | NVIDIA GeForce RTX 5090 (32 GB) |
-| Power limit | 400 W, checked for every run |
-| Driver | 621.40 |
-| System | Windows 11 Pro (build 26300) |
-| Display | connected to the same RTX 5090 (as for most users) |
+| Part | Windows machine | Linux machine |
+|---|---|---|
+| CPU | AMD Ryzen 9 9950X3D2 (16 cores, 32 threads) | AMD Ryzen 9 5900X (12 cores, 24 threads) |
+| RAM (installed) | 192 GB | 128 GB (4 × 32 GB) |
+| GPU | NVIDIA GeForce RTX 5090 (32 GB); also NVIDIA RTX A4000 (16 GB) | NVIDIA GeForce RTX 4070 Ti (12 GB) |
+| Power limit | RTX 5090: 400 W, checked for every run (section 4 of the benchmarks: 600 W) | – |
+| Driver | 621.40 | 620.73.04 (as of 18 Dec 2026) |
+| System | Windows 11 Pro (build 26300) | Ubuntu 26.04.1 LTS (as of 18 Dec 2026) |
+| Display | connected to the same RTX 5090 (as for most users) | – |
+| Used for | all RTX 5090 tables (1.1, 1.3 to 1.6, sections 2 and 4) | table 1.2 and the RTX 4070 Ti highlights |
 
-**Linux machine (table 1.2)**
-
-| Part | Value |
-|---|---|
-| GPU | NVIDIA GeForce RTX 4070 Ti (12 GB) |
-| RAM | 122 GB |
-| System | Linux (Ubuntu) |
+Rows that say "RAM limited to 32 GB" or "… GiB RAM free (limited)" ran on the Linux machine with the memory available
+to both programs limited by a Linux cgroup (`memory.max`, no swap): "32 GB" means a limit of 29.8 GiB, as on a PC with
+32 GB; "16 GiB RAM free" means a limit of 16 GiB. The machine itself has 128 GB.
 
 ## 2 Programs
 
