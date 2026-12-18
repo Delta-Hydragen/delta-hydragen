@@ -190,35 +190,58 @@ Mehr in der [Anleitung](USER_GUIDE.de.md#7-werkzeuge-und-mcp-server).
 ## Messwerte
 
 Delta HydraGen gegen llama.cpp mit derselben Modelldatei, bei Qwen4 in NVFP4 gegen Basalt in seinem eigenen Format.
-Die Tabellen zeigen ausgewählte Zeilen. Alle 65 Zeilen mit allen Fussnoten, die RTX 4070 Ti (12 GB, Linux) und alle
-Stärken stehen unter [Messwerte](BENCHMARKS.de.md), das Verfahren im [Messprotokoll](MEASUREMENT_PROTOCOL.de.md).
+Die Tabellen zeigen ausgewählte Zeilen. Alle 68 Zeilen der RTX 5090 mit allen Fussnoten, die RTX 4070 Ti (12 GB,
+Linux) und alle Stärken stehen unter [Messwerte](BENCHMARKS.de.md), das Verfahren im
+[Messprotokoll](MEASUREMENT_PROTOCOL.de.md).
 
 - RTX 5090 mit einer Leistungsgrenze von 400 W unter Windows 11, die Anzeige auf derselben Karte; llama.cpp Version
   b13050.
-- Gemessen zwischen dem 12. und 18.12.2026 mit den Delta-Servern dieser Tage.
+- Qwen4-35B-A3B gegen llama.cpp (die ersten beiden Tabellen): gemessen am 18.12.2026 mit dem ausgelieferten Server
+  (Server von 0.1.0-beta.8). Die übrigen Tabellen: gemessen zwischen dem 12. und 18.12.2026 mit den Delta-Servern
+  dieser Tage.
 - Faktor > 1 heisst Delta vorn (Tokens/s: Delta ÷ anderes Programm; Zeiten und KL-Abstand: anderes Programm ÷ Delta).
   «vorläufig»: noch nicht endgültig.
-- **Absolute Werte der RTX 5090 bei voller Leistung folgen.** Vor dem öffentlichen Start am 20.12.2026 wird der ganze
-  Vergleich mit llama.cpp mit dem aktuellen Release neu gemessen, auch die absoluten Werte der RTX 5090 bei voller Leistung.
+- **Absolute Werte der RTX 5090 bei voller Leistung folgen.**
 
 **Qwen4-35B-A3B UD-Q4_K_XL** (RTX 5090)
 
-| Disziplin | Delta HydraGen | llama.cpp | Faktor | Status |
-|---|---:|---:|---:|---|
-| Laden warm bis zur ersten Antwort (s) | 4,13 | 10,57 | 2,56× |  |
-| Prefill 2K (Tok/s) | 18 179 | 13 370 | 1,36× |  |
-| Prefill 16K (Tok/s) | 17 519 | 12 065 | 1,45× |  |
-| Prefill 128K (Tok/s) | 15 219 | 10 444 | 1,46× |  |
-| Prefill 16K streng kalt, nach Neustart (Tok/s) | 10 077,9 | 7 230,1 | 1,39× | vorläufig |
-| Schreiben, 1 Agent, mit Entwurf (Tok/s) | 470,8 | 243,3 | 1,94× |  |
-| Fertige Antwort 16K → 1 024 Tokens (s) | 2,81 | 5,03 | 1,79× |  |
-| Schreiben nach 64K-Prompt (Tok/s) | 452,7 | 212,6 | 2,13× |  |
-| 8 Agents gleichzeitig (Tok/s) ¹ | 1 297,0 | 735,7 | 1,76× |  |
-| 32 Agents gleichzeitig (Tok/s) ² | 1 856,1 | 1 023,6 | 1,81× |  |
+Server von 0.1.0-beta.8 (der ausgelieferte Server), gemessen am 18.12.2026, RTX 5090 mit 400 W, llama.cpp b13050 mit
+derselben Datei, dieselbe CPU-Hälfte (16 logische Kerne), Median aus 3 Läufen, abwechselnd gemessen. Alle Zeilen
+gültig.
 
-¹ Delta mit Standardeinstellungen und Entwurf; llama.cpp in seiner besten Einstellung (ohne Entwurf; mit Entwurf nur 628,7 Tok/s).
+| Disziplin | Delta HydraGen | llama.cpp | Faktor |
+|---|---:|---:|---:|
+| Laden warm bis zur ersten Antwort (s) | 3,41 | 8,55 | 2,51× |
+| Prefill 2K (Tok/s) | 19 379 | 13 606 | 1,42× |
+| Prefill 16K (Tok/s) | 17 790 | 12 258 | 1,45× |
+| Prefill 16K: Zeit bis zum ersten Token (ms) | 945 | 1 360 | 1,44× |
+| Prefill 128K (Tok/s) ¹ | 15 455 | 10 581 | 1,46× |
+| Prefill 16K streng kalt, nach Neustart (Tok/s) | 15 076 | 6 750 | 2,23× |
+| Schreiben, 1 Agent, mit Entwurf (Tok/s) ² | 477,7 | 246,7 | 1,94× |
+| Fertige Antwort 16K → 1 024 Tokens (s) | 2,54 | 4,94 | 1,94× |
+| Schreiben nach 64K-Prompt (Tok/s) ² ³ | 458,0 | 212,5 | 2,15× |
+| 8 Agents gleichzeitig (Tok/s) ² | 1 321 | 730,6 | 1,81× |
+| 32 Agents gleichzeitig (Tok/s) ² | 1 892 | 1 064 | 1,78× |
 
-² Je die schnellere Einstellung; alle 32 Anfragen gleichzeitig bedient.
+¹ 2 560 MiB der Karte für beide Programme durch Ballast belegt.
+
+² Delta mit Entwurf (MTP); llama.cpp der bessere seiner beiden Arme (mit bzw. ohne Entwurf). Bei 32 Agents sind alle 32 Anfragen gleichzeitig bedient, mit Entwurf.
+
+³ Faktor aus den ungerundeten Werten (2,1548).
+
+**Vorgabe-Modell der App: Qwen4-35B-A3B Uncensored von huihui-ai, UD-IQ4_XS** (RTX 5090)
+
+Delta so gestartet, wie die App es startet (2 Plätze, Kontext 360 448 je Platz, K/V int8, MTP-Entwurf, mit Bildteil),
+llama.cpp b13050 in seiner besten Einstellung (dieselbe Datei mit Bildteil, 1 Platz mit Kontext 360 448). Server von
+0.1.0-beta.8, abwechselnd gemessen am 18.12.2026, RTX 5090 mit 400 W; Median aus 2 Läufen (Delta) und 3 Läufen
+(llama.cpp), alle gültig.
+
+| Disziplin | Delta HydraGen | llama.cpp, beste Einstellung | Faktor |
+|---|---:|---:|---:|
+| Laden warm bis zur ersten Antwort (s) ¹ | 3,76 | 9,98 | 2,66× |
+| Chat, 1 Unterhaltung (Tok/s) | 474,9 | 200,6 | 2,37× |
+
+¹ Faktor aus den ungerundeten Werten.
 
 **Qwen3.8-27B UD-Q4_K_XL** (RTX 5090)
 
@@ -239,6 +262,10 @@ Stärken stehen unter [Messwerte](BENCHMARKS.de.md), das Verfahren im [Messproto
 ² 1 Agent, Kontext gefüllt; zählt nur, solange das Schreiben höchstens 25 % langsamer ist.
 
 **Gemma 4 31B** (RTX 5090). In 0.1.0-beta.8 rechnet die App Gemma 4 noch über llama.cpp; über Delta in einer kommenden Version.
+
+Hinweis zu beiden Gemma-4-Tabellen: Alle Zeilen ausser «Laden kalt» und dem KL-Abstand sind gemessen vor der Korrektur
+des Messwerkzeugs vom 18.12.2026 (llama.cpp lief dabei auf 4 statt 16 Kernen); bei Qwen4 auf der 5090 ohne Einfluss
+bestätigt, für Gemma 4 noch nicht nachgemessen.
 
 | Disziplin | Delta HydraGen | llama.cpp | Faktor | Status |
 |---|---:|---:|---:|---|

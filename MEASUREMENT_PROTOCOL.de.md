@@ -2,8 +2,10 @@
 
 [English](MEASUREMENT_PROTOCOL.md) · [Messwerte](BENCHMARKS.de.md) · [Rohdaten](RAW_DATA.md)
 
-So sind die Zahlen vom 12. und 14.12.2026 für Qwen4-35B-A3B in [BENCHMARKS.de.md](BENCHMARKS.de.md) (Tabellen 1.1 und
-1.2) entstanden. Alle Vergleiche laufen auf der RTX 5090 mit einer **Leistungsgrenze von 400 W**. Absolute Werte bei
+So sind die Zahlen für Qwen4-35B-A3B in [BENCHMARKS.de.md](BENCHMARKS.de.md) (Tabellen 1.1 und 1.2) entstanden.
+Tabelle 1.1 ist am 18.12.2026 mit dem Server, der mit 0.1.0-beta.8 ausgeliefert wird, neu gemessen (Abschnitt 10); die
+Abschnitte 1 bis 9 beschreiben die früheren Messungen vom 12. und 14.12.2026, die Tabelle 1.1 bis dahin zeigte, und
+Tabelle 1.2. Alle Vergleiche laufen auf der RTX 5090 mit einer **Leistungsgrenze von 400 W**. Absolute Werte bei
 voller Leistung folgen. Zeilen von anderen Tagen, die übrigen Modelle und der Vergleich mit Basalt nennen ihre
 Bedingungen in den Fussnoten der Tafel.
 
@@ -38,7 +40,8 @@ Bedingungen in den Fussnoten der Tafel.
 | Server von Delta HydraGen, «Delta-Server vom 12.12.2026» | Server-Paket von Delta HydraGen 0.1.0-beta.1 (Windows und Linux), gemessen am 12.12.2026 |
 | llama.cpp | Release b13050 (7.12.2026), eigener Bau mit CUDA |
 
-Die hier beschriebenen Zeilen sind nicht mit dem Server gemessen, der mit 0.1.0-beta.8 ausgeliefert wird.
+Die Messungen der Abschnitte 1 bis 9 sind nicht mit dem Server gemacht, der mit 0.1.0-beta.8 ausgeliefert wird;
+Tabelle 1.1 zeigt jetzt die Messung mit ihm (Abschnitt 10).
 
 ## 3 Modell und Dateien
 
@@ -84,7 +87,7 @@ mehreren Plätzen gibt `--no-kv-unified` jedem Platz seinen eigenen Teil.
 | Fertige Antwort 16K → 1024 | `-np 1 -c 17408` | `-np 1 -c 17408 --spec-type draft-mtp` |
 | Schreiben, 1 Agent | `-np 1 -c 4096` | `-np 1 -c 4096 --spec-type draft-mtp` |
 | 8 Agents | `-np 8 -c 2688` | `-np 8 -c 21504 --no-kv-unified` (besserer Arm: ohne Entwurf) |
-| 16 Agents | `-np 16 -c 2688 --entwurf aus` (Fussnote ⁵ der Tabelle 1.1 in BENCHMARKS.de.md) | `-np 16 -c 43008 --no-kv-unified` (besserer Arm: ohne Entwurf) |
+| 16 Agents | `-np 16 -c 2688 --entwurf aus` (am 14.12.2026 wurde Delta ohne Entwurf gemessen, siehe Abschnitt 8) | `-np 16 -c 43008 --no-kv-unified` (besserer Arm: ohne Entwurf) |
 
 Die volle Kommandozeile jedes Laufs steht in
 [`RAW_DATA_rtx5090_2026-12-14_runs.csv`](RAW_DATA_rtx5090_2026-12-14_runs.csv). Die Zeilen vom 12.12.2026 liefen mit
@@ -155,3 +158,24 @@ Ein Lauf zählt nur, wenn diese Regeln erfüllt sind; sonst wird er wiederholt:
 
 [`RAW_DATA.md`](RAW_DATA.md) enthält jeden gültigen Lauf der Zeilen vom 14.12.2026 und die Einzelläufe der Zeilen vom
 12.12.2026, bereinigt um lokale Pfade und interne Kennungen.
+
+## 10 Messung vom 18.12.2026 (Tabelle 1.1)
+
+Tabelle 1.1 in [BENCHMARKS.de.md](BENCHMARKS.de.md) ist am 18.12.2026, 17:42–18:44 (MEZ), neu gemessen. Ihre 19 Zeilen
+ersetzen die Werte vom 12. bis 16.12.2026.
+
+- **Delta HydraGen:** der mit 0.1.0-beta.8 ausgelieferte Server (das unveränderte Server-Paket), Vorgaben, nur Plätze
+  und Kontext gesetzt wie in Abschnitt 4.
+- **llama.cpp:** b13050 mit derselben Datei und den gemeinsamen Schaltern aus Abschnitt 4; Plätze und Kontext je Zeile
+  wie in Abschnitt 4. Dazu: Prefill 128K mit `-np 1 -c 133120` für beide Programme; 32 Agents mit `-np 32 -c 2688`
+  (Delta) und `-np 32 -c 86016 --no-kv-unified` (llama.cpp).
+- **Rechner:** wie in Abschnitt 1; RTX 5090 mit 400 W, Leistungsgrenze vor und nach jedem Lauf gelesen; PCIe Gen5 x16,
+  Treiber 621.40, Windows. Beide Programme auf derselben CPU-Hälfte (16 logische Kerne).
+- **Ablauf:** beide Programme abwechselnd, 3 gültige Läufe je Programm und Zeile, die Tabelle zeigt den Median; alle 19
+  Zeilen gültig. Faktor aus den ungerundeten Medianen.
+- **Besserer Arm:** llama.cpp je Zeile der bessere seiner beiden Arme (mit bzw. ohne Entwurf). Delta in den Zeilen
+  Schreiben und Agents mit Entwurf; bei 16 und 32 Agents hält der Entwurf, während alle Anfragen gleichzeitig laufen,
+  und alle 32 Anfragen sind gleichzeitig bedient.
+- **Prefill 128K:** 2 560 MiB der Karte für beide Programme durch Ballast belegt; frei nach dem Start: Delta 1 884 MiB,
+  llama.cpp 788 MiB.
+- Die Einzelläufe dieser Messung liegen nicht in [`RAW_DATA.md`](RAW_DATA.md).
