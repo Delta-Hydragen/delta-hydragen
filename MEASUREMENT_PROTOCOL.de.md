@@ -5,8 +5,8 @@
 So sind die Zahlen für Qwen4-35B-A3B in [BENCHMARKS.de.md](BENCHMARKS.de.md) (Tabellen 1.1 und 1.2) entstanden.
 Tabelle 1.1 ist am 18.12.2026 mit dem Server, der mit 0.1.0-beta.8 ausgeliefert wird, neu gemessen (Abschnitt 10); die
 Abschnitte 1 bis 9 beschreiben die früheren Messungen vom 12. und 14.12.2026, die Tabelle 1.1 bis dahin zeigte, und
-Tabelle 1.2. Alle Vergleiche laufen auf der RTX 5090 mit einer **Leistungsgrenze von 400 W**. Absolute Werte bei
-voller Leistung folgen. Zeilen von anderen Tagen, die übrigen Modelle und der Vergleich mit Basalt nennen ihre
+Tabelle 1.2. Alle Vergleiche laufen auf der RTX 5090 mit einer **Leistungsgrenze von 400 W**. Deltas eigene Werte bei
+voller Leistung (600 W, ohne Faktoren) stehen in Abschnitt 4 der [Messwerte](BENCHMARKS.de.md). Zeilen von anderen Tagen, die übrigen Modelle und der Vergleich mit Basalt nennen ihre
 Bedingungen in den Fussnoten der Tafel.
 
 ## 1 Hardware und System
@@ -152,7 +152,8 @@ Ein Lauf zählt nur, wenn diese Regeln erfüllt sind; sonst wird er wiederholt:
 - **Wiederholte Läufe am 12.12.2026:** Mehrere erste Läufe waren ungültig (Last auf den Messkernen wechselte) oder
   unplausibel tief (llama.cpp 128K) und wurden wiederholt; es zählen nur die Wiederholungen.
 - **Zeilen vom 12.12.2026** sind Einzelläufe; in der vollen Messung können sie sich um einige Prozent verschieben.
-- **Leistungsgrenze:** alle Vergleiche bei 400 W. Absolute Werte bei voller Leistung folgen.
+- **Leistungsgrenze:** alle Vergleiche bei 400 W. Deltas eigene Werte bei voller Leistung (600 W) sind am 18.12.2026
+  mit denselben Aufgaben gemessen, Median aus 3 Läufen (Messwerte, Abschnitt 4).
 
 ## 9 Rohdaten
 

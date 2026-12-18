@@ -180,7 +180,8 @@ all highlights are in [Benchmarks](BENCHMARKS.md), the procedure in the [measure
   Delta servers of those days.
 - Factor > 1 means Delta ahead (tokens/s: Delta ÷ other program; times and KL distance: other program ÷ Delta).
   "preliminary": not final yet.
-- **Absolute values for the RTX 5090 at full power will follow.**
+- Delta's own values for the RTX 5090 at full power (600 W) are in [Benchmarks](BENCHMARKS.md), section 4: Delta
+  only, without factors against other programs.
 
 **Qwen4-35B-A3B UD-Q4_K_XL** (RTX 5090)
 
@@ -339,7 +340,6 @@ The most important ones; the full list is in [Known limitations](KNOWN_LIMITATIO
 ## Planned
 
 - If the system language is not one the app offers, the app will start in English instead of German. (Today you can already choose the language, or "Same as system", in the settings.)
-- Absolute benchmark values for the RTX 5090 at full power ([Benchmarks](#benchmarks)).
 
 ## Documents, license, contact
 

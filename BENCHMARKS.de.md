@@ -13,8 +13,8 @@
 > - Die übrigen Zeilen sind zwischen dem 12. und 18.12.2026 mit den Delta-Servern dieser Tage gemessen; die Fussnote
 >   jeder Zeile nennt Tag und Server. Gemma 4 ist nach der Korrektur des Messwerkzeugs vom 18.12.2026 noch nicht
 >   nachgemessen (siehe 1.4).
-> - Die Vergleiche auf der RTX 5090 sind mit einer Leistungsgrenze von **400 W** gemessen. **Absolute Werte bei voller
->   Leistung folgen.**
+> - Die Vergleiche auf der RTX 5090 sind mit einer Leistungsgrenze von **400 W** gemessen. Deltas eigene Werte bei voller
+>   Leistung (600 W, ohne Faktoren) stehen in Abschnitt 4.
 > - Zeilen mit «vorläufig» sind noch nicht endgültig.
 > - In 0.1.0-beta.8 rechnet die App Gemma 4 noch über llama.cpp; über Delta in einer kommenden Version.
 
@@ -312,9 +312,46 @@ Eigene Messungen, jede mit den Bedingungen in ihrem Text.
 
 ## 4 Absolute Werte der RTX 5090 bei voller Leistung
 
-**Absolute Werte bei voller Leistung folgen.** Alle Werte der RTX 5090 oben sind mit einer Leistungsgrenze von 400 W
-gemessen. Die 400-W-Tabelle für Qwen4-35B-A3B (1.1) ist am 18.12.2026 mit dem ausgelieferten Server gemessen; Gemma 4
-ist noch nicht nachgemessen.
+**Nur Delta HydraGen, keine Faktoren.** Diese Tabelle zeigt Deltas eigene Werte auf der RTX 5090 ohne
+Leistungsgrenze (600 W). llama.cpp und Basalt sind mit 600 W nicht gemessen, darum gibt es hier keine Faktoren gegen
+andere Programme; alle Vergleiche stehen in den Abschnitten 1 und 2 (400 W). Zum Vergleich wiederholt die rechte
+Spalte Deltas Werte mit 400 W aus Tabelle 1.1.
+
+Server von 0.1.0-beta.8, Qwen4-35B-A3B UD-Q4_K_XL, gemessen am 18.12.2026, RTX 5090 ohne Leistungsgrenze (600 W, vor
+und nach der Messung gelesen), PCIe Gen5 x16, Treiber 621.40, Windows, 16 logische CPU-Kerne; gleiche Aufgaben und
+Masse wie Tabelle 1.1, Median aus 3 Läufen, alle 19 Zeilen gültig. Kein Belastungstest; danach wurde die Karte
+wieder auf 400 W gestellt.
+
+| Disziplin | Delta HydraGen mit 600 W | Delta HydraGen mit 400 W (Tabelle 1.1) |
+|---|---:|---:|
+| Laden kalt bis zur ersten Antwort (s) ¹ | – | 5,12 |
+| Laden warm bis zur ersten Antwort (s) ¹ | – | 3,41 |
+| Prefill 512 Tokens (Tok/s) | 12 359 | 11 793 |
+| Prefill 2K (Tok/s) | 21 660 | 19 379 |
+| Prefill 8K (Tok/s) | 22 084 | 18 534 |
+| Prefill 16K (Tok/s) | 21 348 | 17 790 |
+| Prefill 16K: Zeit bis zum ersten Token (ms) | 790 | 945 |
+| Prefill 64K (Tok/s) | 19 966 | 15 729 |
+| Prefill 128K (Tok/s) ² | 18 709 | 15 455 |
+| Prefill 16K kalt, neuer Text (Tok/s) | 21 411 | 17 732 |
+| Prefill 16K streng kalt, nach Neustart (Tok/s) | 17 989 | 15 076 |
+| 16K streng kalt: Start bis Antwort (s) | 6,39 | 6,60 |
+| Schreiben, 1 Agent, mit Entwurf (Tok/s) ³ | 485,1 | 477,7 |
+| Fertige Antwort 16K → 1 024 Tokens (s) | 2,34 | 2,54 |
+| Schreiben nach 64K-Prompt (Tok/s) ³ | 465,6 | 458,0 |
+| Fertige Antwort 64K → 512 Tokens (s) | 4,38 | 5,18 |
+| 8 Agents gleichzeitig (Tok/s) ³ | 1 350 | 1 321 |
+| 16 Agents gleichzeitig (Tok/s) ³ | 1 887 | 1 706 |
+| 32 Agents gleichzeitig (Tok/s) ³ | 2 107 | 1 892 |
+
+¹ Laden hängt am Datenträger und am Start, nicht an der Leistung der Karte, und streut zwischen Messfenstern. Darum steht Laden nur mit 400 W da.
+
+² 2 560 MiB der Karte durch Ballast belegt; frei nach dem Start: 1 917 MiB.
+
+³ Mit Entwurf (MTP). Bei 8 Agents hält der Entwurf; bei 32 Agents sind alle 32 Anfragen gleichzeitig bedient.
+
+Mit voller Leistung gewinnt der Prefill rund 5 bis 27 %, 16 und 32 Agents rund 11 %. Schreiben mit einem Agent und
+mit 8 Agents gewinnt nur 1 bis 2 %: Dort begrenzt die Speicherbandbreite, nicht die Rechenleistung.
 
 ## Was diese Zahlen nicht sagen
 

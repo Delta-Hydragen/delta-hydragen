@@ -201,7 +201,8 @@ Linux) und alle Stärken stehen unter [Messwerte](BENCHMARKS.de.md), das Verfahr
   und 18.12.2026 mit den Delta-Servern dieser Tage.
 - Faktor > 1 heisst Delta vorn (Tokens/s: Delta ÷ anderes Programm; Zeiten und KL-Abstand: anderes Programm ÷ Delta).
   «vorläufig»: noch nicht endgültig.
-- **Absolute Werte der RTX 5090 bei voller Leistung folgen.**
+- Deltas eigene Werte der RTX 5090 bei voller Leistung (600 W) stehen in den [Messwerten](BENCHMARKS.de.md),
+  Abschnitt 4: nur Delta, ohne Faktoren gegen andere Programme.
 
 **Qwen4-35B-A3B UD-Q4_K_XL** (RTX 5090)
 
@@ -361,7 +362,6 @@ Das Wichtigste; die ganze Liste steht unter [Bekannte Grenzen](KNOWN_LIMITATIONS
 ## Geplant
 
 - Ist die Systemsprache keine Sprache der App, startet die App auf Englisch statt auf Deutsch. (Die Sprache oder «Wie das System» lässt sich schon heute in den Einstellungen wählen.)
-- Absolute Messwerte der RTX 5090 bei voller Leistung ([Messwerte](#messwerte)).
 
 ## Dokumente, Lizenz, Kontakt
 

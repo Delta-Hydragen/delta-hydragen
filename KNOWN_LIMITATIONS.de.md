@@ -52,7 +52,8 @@ Delta HydraGen 0.1.0-beta.8 ist eine Vorabversion. Das hier ist bekannt; Rückme
 ## Messwerte
 
 - Die Vergleiche in den [Messwerten](BENCHMARKS.de.md) wurden auf einer RTX 5090 mit einer Leistungsgrenze von 400 W
-  gemessen. Absolute Werte der RTX 5090 bei voller Leistung folgen.
+  gemessen. Deltas eigene Werte der RTX 5090 bei voller Leistung (600 W) stehen in Abschnitt 4 der Messwerte, ohne
+  Faktoren gegen andere Programme.
 
 ## Werkzeuge und MCP
 
@@ -111,5 +112,4 @@ Hier sind Rückmeldungen besonders willkommen:
 ## Ausblick
 
 - Ist die Systemsprache keine Sprache der App, startet die App auf Englisch statt auf Deutsch. (Die Sprache oder «Wie das System» lässt sich schon heute in den Einstellungen wählen.)
-- Absolute Messwerte der RTX 5090 bei voller Leistung.
 - NVFP4 für RTX 50 folgt nach 0.1.0.

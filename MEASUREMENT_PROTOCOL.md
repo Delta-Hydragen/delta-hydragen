@@ -4,7 +4,7 @@
 
 How the figures for Qwen4-35B-A3B in [BENCHMARKS.md](BENCHMARKS.md) (tables 1.1 and 1.2) were measured. Table 1.1 was
 measured again on 18 Dec 2026 with the server shipped with 0.1.0-beta.8 (section 10); sections 1 to 9 describe the
-earlier measurements of 12 and 14 Dec 2026, which table 1.1 showed until then, and table 1.2. All comparisons use the RTX 5090 with a **400 W power limit**. Absolute values at full power will follow.
+earlier measurements of 12 and 14 Dec 2026, which table 1.1 showed until then, and table 1.2. All comparisons use the RTX 5090 with a **400 W power limit**. Delta's own values at full power (600 W, without factors) are in section 4 of [BENCHMARKS.md](BENCHMARKS.md).
 Rows measured on other days, the other models and the comparison with Basalt name their conditions in the footnotes
 of the table.
 
@@ -148,7 +148,8 @@ A run counts only if these rules hold; otherwise it is repeated:
 - **Repeated runs on 12 Dec 2026:** several first runs were invalid (load on the measurement cores changed) or
   implausibly low (llama.cpp 128K) and were repeated; only the repetitions count.
 - **Rows of 12 Dec 2026** are single runs; values may move by a few percent in the full measurement.
-- **Power limit:** all comparisons at 400 W. Absolute values at full power will follow.
+- **Power limit:** all comparisons at 400 W. Delta's own values at full power (600 W) were measured on 18 Dec 2026
+  with the same tasks, median of 3 runs (BENCHMARKS.md, section 4).
 
 ## 9 Raw data
 

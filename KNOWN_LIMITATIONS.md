@@ -51,8 +51,8 @@ Delta HydraGen 0.1.0-beta.8 is a pre-release. The following is known; feedback o
 
 ## Benchmarks
 
-- The comparisons in the [benchmarks](BENCHMARKS.md) were measured on an RTX 5090 limited to 400 W. Absolute values for
-  the RTX 5090 at full power will follow.
+- The comparisons in the [benchmarks](BENCHMARKS.md) were measured on an RTX 5090 limited to 400 W. Delta's own values for
+  the RTX 5090 at full power (600 W) are in section 4 of the benchmarks, without factors against other programs.
 
 ## Tools and MCP
 
@@ -111,5 +111,4 @@ Feedback is especially welcome here:
 ## Outlook
 
 - If the system language is not one the app offers, the app will start in English instead of German. (Today you can already choose the language, or "Same as system", in the settings.)
-- Absolute benchmark values for the RTX 5090 at full power.
 - NVFP4 for the RTX 50 follows after 0.1.0.

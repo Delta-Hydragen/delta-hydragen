@@ -13,8 +13,8 @@
 > - The other rows were measured between 12 and 18 Dec 2026 with the Delta servers of those days; the footnote of each
 >   row names the day and the server. Gemma 4 has not been measured again yet after the correction of the measuring
 >   tool of 18 Dec 2026 (see 1.4).
-> - The comparisons on the RTX 5090 were measured with a power limit of **400 W**. **Absolute values at full power
->   will follow.**
+> - The comparisons on the RTX 5090 were measured with a power limit of **400 W**. Delta's own values at full power
+>   (600 W, without factors) are in section 4.
 > - Rows marked "preliminary" are not final yet.
 > - In 0.1.0-beta.8 the app still runs Gemma 4 on llama.cpp; it will run on Delta in a coming version.
 
@@ -308,9 +308,45 @@ Measurements of their own, each with the conditions given in its text.
 
 ## 4 Absolute values of the RTX 5090 at full power
 
-**Absolute values at full power will follow.** All RTX 5090 values above were measured with a 400 W power limit.
-The 400 W table for Qwen4-35B-A3B (1.1) was measured on 18 Dec 2026 with the shipped server; Gemma 4 has not been
-measured again yet.
+**Delta HydraGen only, no factors.** This table shows Delta's own values on the RTX 5090 without a power limit
+(600 W). llama.cpp and Basalt were not measured at 600 W, so there are no factors against other programs here; all
+comparisons are in sections 1 and 2 (400 W). For reference, the right column repeats Delta's values at 400 W from
+table 1.1.
+
+Server of 0.1.0-beta.8, Qwen4-35B-A3B UD-Q4_K_XL, measured on 18 Dec 2026, RTX 5090 without a power limit (600 W,
+read before and after the measurement), PCIe Gen5 x16, driver 621.40, Windows, 16 logical CPU cores; same tasks and
+sizes as table 1.1, median of 3 runs, all 19 rows valid. No stress test; afterwards the card was set back to 400 W.
+
+| Discipline | Delta HydraGen at 600 W | Delta HydraGen at 400 W (table 1.1) |
+|---|---:|---:|
+| Cold load to first answer (s) ¹ | – | 5.12 |
+| Warm load to first answer (s) ¹ | – | 3.41 |
+| Prefill 512 tokens (tok/s) | 12,359 | 11,793 |
+| Prefill 2K (tok/s) | 21,660 | 19,379 |
+| Prefill 8K (tok/s) | 22,084 | 18,534 |
+| Prefill 16K (tok/s) | 21,348 | 17,790 |
+| Prefill 16K: time to first token (ms) | 790 | 945 |
+| Prefill 64K (tok/s) | 19,966 | 15,729 |
+| Prefill 128K (tok/s) ² | 18,709 | 15,455 |
+| Prefill 16K cold, new text (tok/s) | 21,411 | 17,732 |
+| Prefill 16K strictly cold, after restart (tok/s) | 17,989 | 15,076 |
+| 16K strictly cold: start to answer (s) | 6.39 | 6.60 |
+| Writing, 1 agent, with draft (tok/s) ³ | 485.1 | 477.7 |
+| Finished answer 16K → 1,024 tokens (s) | 2.34 | 2.54 |
+| Writing after a 64K prompt (tok/s) ³ | 465.6 | 458.0 |
+| Finished answer 64K → 512 tokens (s) | 4.38 | 5.18 |
+| 8 agents at once (tok/s) ³ | 1,350 | 1,321 |
+| 16 agents at once (tok/s) ³ | 1,887 | 1,706 |
+| 32 agents at once (tok/s) ³ | 2,107 | 1,892 |
+
+¹ Loading depends on the drive and on the start, not on the power of the card, and it varies between measurement sessions. That is why loading is shown at 400 W only.
+
+² 2,560 MiB of GPU memory occupied by ballast; free after start: 1,917 MiB.
+
+³ With draft (MTP). At 8 agents the draft holds; at 32 agents all 32 requests are served at once.
+
+At full power, prefill gains about 5 to 27 % and 16 and 32 agents about 11 %. Writing with one agent and 8 agents
+gains only 1 to 2 %: there the memory bandwidth sets the limit, not the compute power.
 
 ## What these figures do not say
 
