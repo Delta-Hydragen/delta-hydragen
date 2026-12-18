@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Delta HydraGen Logo</title>
+  <desc id="desc">Fuenf miteinander verbundene robotische Koepfe in einem leuchtenden Delta, mit dem Schriftzug Delta HydraGen.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060a16"/>
+      <stop offset="0.52" stop-color="#0b1224"/>
+      <stop offset="1" stop-color="#15102b"/>
+    </linearGradient>
+    <linearGradient id="spectrum" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#59f3ff"/>
+      <stop offset="0.45" stop-color="#22bde7"/>
+      <stop offset="1" stop-color="#9b6cff"/>
+    </linearGradient>
+    <linearGradient id="headFill" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#1d3249"/>
+      <stop offset="0.55" stop-color="#101c31"/>
+      <stop offset="1" stop-color="#251a43"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop offset="0" stop-color="#23c9ee" stop-opacity="0.18"/>
+      <stop offset="0.55" stop-color="#6b63e9" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#0b1224" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#8edff2" stroke-opacity="0.035" stroke-width="1"/>
+      <circle cx="0" cy="0" r="2" fill="#8edff2" fill-opacity="0.08"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <g id="agentHead">
+      <path d="M-39-35-62-70-19-51M39-35 62-70 19-51" fill="none" stroke="url(#spectrum)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M0-58 31-48 52-25 58 10 37 43 0 61-37 43-58 10-52-25-31-48Z" fill="url(#headFill)" stroke="url(#spectrum)" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M-42-15-18-28 18-28 42-15 32 5 0 14-32 5Z" fill="#050b17" stroke="#63eaff" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M-26-10-7-15M7-15 26-10" fill="none" stroke="#82f6ff" stroke-width="8" stroke-linecap="round" filter="url(#glow)"/>
+      <path d="M-20 31 0 39 20 31M0 39V50" fill="none" stroke="#8d7bff" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="-51" cy="14" r="4" fill="#5cecff"/>
+      <circle cx="51" cy="14" r="4" fill="#9c77ff"/>
+    </g>
+  </defs>
+
+  <rect x="24" y="24" width="1552" height="952" rx="64" fill="url(#background)"/>
+  <rect x="24" y="24" width="1552" height="952" rx="64" fill="url(#grid)"/>
+  <rect x="25" y="25" width="1550" height="950" rx="63" fill="none" stroke="#9eeeff" stroke-opacity="0.09" stroke-width="2"/>
+  <ellipse cx="800" cy="375" rx="600" ry="430" fill="url(#aura)"/>
+  <ellipse cx="800" cy="390" rx="265" ry="210" fill="#24c8ed" fill-opacity="0.08" filter="url(#softGlow)"/>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M800 78 350 650H1250Z" stroke="#32d9f5" stroke-opacity="0.12" stroke-width="34" filter="url(#softGlow)"/>
+    <path d="M800 78 350 650H1250Z" stroke="url(#spectrum)" stroke-width="12"/>
+    <path d="M800 116 394 625H1206Z" stroke="#a6f7ff" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+
+  <g fill="none" stroke="url(#spectrum)" stroke-width="3" opacity="0.6">
+    <path d="M800 78V44H850"/>
+    <path d="M350 650H302V610"/>
+    <path d="M1250 650H1298V610"/>
+    <circle cx="858" cy="44" r="7" fill="#0b1224"/>
+    <circle cx="302" cy="602" r="7" fill="#0b1224"/>
+    <circle cx="1298" cy="602" r="7" fill="#0b1224"/>
+  </g>
+
+  <g fill="none" stroke-linecap="round">
+    <path d="M800 588C800 480 800 390 800 306M724 590C714 492 682 418 652 360M876 590C886 492 918 418 948 360M650 594C622 538 574 492 538 455M950 594C978 538 1026 492 1062 455" stroke="#050b17" stroke-width="56"/>
+    <path d="M800 588C800 480 800 390 800 306M724 590C714 492 682 418 652 360M876 590C886 492 918 418 948 360M650 594C622 538 574 492 538 455M950 594C978 538 1026 492 1062 455" stroke="url(#spectrum)" stroke-width="36"/>
+    <path d="M800 574C800 474 800 390 800 321M724 574C714 490 684 423 658 374M876 574C886 490 916 423 942 374M650 578C624 532 580 490 548 461M950 578C976 532 1020 490 1052 461" stroke="#b3f8ff" stroke-opacity="0.24" stroke-width="3"/>
+  </g>
+
+  <path d="M626 568 682 544 735 560 800 532 865 560 918 544 974 568 1012 636 934 665H666L588 636Z" fill="url(#headFill)" stroke="url(#spectrum)" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M687 609 747 590 800 609 853 590 913 609 884 638H716Z" fill="#07111f" stroke="#5deaff" stroke-opacity="0.55" stroke-width="3"/>
+  <path d="M756 635H844" stroke="url(#spectrum)" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="800" cy="574" r="10" fill="#6ff3ff" filter="url(#glow)"/>
+
+  <use xlink:href="#agentHead" transform="translate(538 413) rotate(-20) scale(.72)"/>
+  <use xlink:href="#agentHead" transform="translate(1062 413) rotate(20) scale(.72)"/>
+  <use xlink:href="#agentHead" transform="translate(652 309) rotate(-10) scale(.86)"/>
+  <use xlink:href="#agentHead" transform="translate(948 309) rotate(10) scale(.86)"/>
+  <use xlink:href="#agentHead" transform="translate(800 236) scale(1.08)"/>
+
+  <g text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">
+    <text x="800" y="793" font-size="96" letter-spacing="8"><tspan fill="#eefaff" font-weight="300">DELTA </tspan><tspan fill="url(#spectrum)" font-weight="800">HYDRAGEN</tspan></text>
+    <text x="800" y="856" fill="#9db4c9" font-size="22" font-weight="500" letter-spacing="8">MULTI-AGENT INFERENCE</text>
+  </g>
+
+</svg>

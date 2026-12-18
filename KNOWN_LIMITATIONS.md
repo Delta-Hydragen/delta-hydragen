@@ -1,9 +1,9 @@
 # Known limitations
 
-[Deutsch](BEKANNTE_GRENZEN.de.md)
+[Deutsch](KNOWN_LIMITATIONS.de.md)
 
 Delta HydraGen 0.1.0-beta.8 is a pre-release. The following is known; feedback on it still helps
-([Feedback](RUECKMELDUNG.md)).
+([Feedback](FEEDBACK.md)).
 
 ## Hardware and system
 
@@ -23,7 +23,7 @@ Delta HydraGen 0.1.0-beta.8 is a pre-release. The following is known; feedback o
 ## Installation and updates
 
 - The Windows programs are not signed because there is no certificate yet. Windows therefore shows the SmartScreen
-  warning ([guide](ANLEITUNG.md#1-installing-on-windows)).
+  warning ([guide](USER_GUIDE.md#1-installing-on-windows)).
 - The MSI and the `.deb` do not update themselves; they show a link to the new version.
 
 ## Models
@@ -46,12 +46,12 @@ Delta HydraGen 0.1.0-beta.8 is a pre-release. The following is known; feedback o
   full.
 - If the same card also drives the display, Delta can turn off the draft (MTP) with many requests at once so that
   everything fits on the card; several agents at once then write more slowly in total. A single chat is not affected.
-  Figures are in the [benchmarks](MESSWERTE.md).
+  Figures are in the [benchmarks](BENCHMARKS.md).
 - The app does not offer Delta's NVFP4 line for the RTX 50 yet, see [Outlook](#outlook).
 
 ## Benchmarks
 
-- The comparisons in the [benchmarks](MESSWERTE.md) were measured on an RTX 5090 limited to 400 W. Absolute values for
+- The comparisons in the [benchmarks](BENCHMARKS.md) were measured on an RTX 5090 limited to 400 W. Absolute values for
   the RTX 5090 at full power will follow.
 
 ## Tools and MCP

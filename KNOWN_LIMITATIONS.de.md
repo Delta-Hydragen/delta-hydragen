@@ -1,9 +1,9 @@
 # Bekannte Grenzen
 
-[English](BEKANNTE_GRENZEN.md)
+[English](KNOWN_LIMITATIONS.md)
 
 Delta HydraGen 0.1.0-beta.8 ist eine Vorabversion. Das hier ist bekannt; Rückmeldungen dazu helfen trotzdem
-([Rückmeldung](RUECKMELDUNG.de.md)).
+([Rückmeldung](FEEDBACK.de.md)).
 
 ## Hardware und System
 
@@ -23,7 +23,7 @@ Delta HydraGen 0.1.0-beta.8 ist eine Vorabversion. Das hier ist bekannt; Rückme
 ## Installation und Updates
 
 - Die Windows-Programme sind nicht signiert, weil es noch kein Zertifikat gibt. Windows zeigt deshalb die Warnung von
-  SmartScreen ([Anleitung](ANLEITUNG.de.md#1-installation-unter-windows)).
+  SmartScreen ([Anleitung](USER_GUIDE.de.md#1-installation-unter-windows)).
 - MSI und `.deb` aktualisieren sich nicht selbst, sie zeigen einen Link zur neuen Version.
 
 ## Modelle
@@ -46,12 +46,12 @@ Delta HydraGen 0.1.0-beta.8 ist eine Vorabversion. Das hier ist bekannt; Rückme
   Sekunden ist der Speicher voll.
 - Zeigt dieselbe Karte auch den Bildschirm an, kann Delta bei vielen gleichzeitigen Anfragen den Entwurf (MTP)
   abschalten, damit alles auf die Karte passt; mehrere Agents zugleich schreiben dann zusammen langsamer. Ein
-  einzelner Chat ist nicht betroffen. Zahlen stehen in den [Messwerten](MESSWERTE.de.md).
+  einzelner Chat ist nicht betroffen. Zahlen stehen in den [Messwerten](BENCHMARKS.de.md).
 - Deltas NVFP4-Linie für die RTX 50 bietet die App noch nicht an, siehe [Ausblick](#ausblick).
 
 ## Messwerte
 
-- Die Vergleiche in den [Messwerten](MESSWERTE.de.md) wurden auf einer RTX 5090 mit einer Leistungsgrenze von 400 W
+- Die Vergleiche in den [Messwerten](BENCHMARKS.de.md) wurden auf einer RTX 5090 mit einer Leistungsgrenze von 400 W
   gemessen. Absolute Werte der RTX 5090 bei voller Leistung folgen.
 
 ## Werkzeuge und MCP

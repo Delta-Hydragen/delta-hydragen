@@ -1,6 +1,6 @@
 # Feedback
 
-[Deutsch](RUECKMELDUNG.de.md)
+[Deutsch](FEEDBACK.de.md)
 
 Thank you for testing. Bugs, questions and wishes about Delta HydraGen 0.1.0-beta.8:
 

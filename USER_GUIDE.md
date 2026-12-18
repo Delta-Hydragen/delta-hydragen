@@ -1,6 +1,6 @@
 # Guide
 
-[Deutsch](ANLEITUNG.de.md)
+[Deutsch](USER_GUIDE.de.md)
 
 Delta HydraGen 0.1.0-beta.8 (pre-release). Overview and system requirements: [README](README.md).
 
@@ -77,8 +77,8 @@ newer), or start without FUSE with `--appimage-extract-and-run`.
 ## 3 First start
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="bilder/erster-start-en-dunkel.png">
-  <img alt="First start: models for this computer" src="bilder/erster-start-en-hell.png">
+  <source media="(prefers-color-scheme: dark)" srcset="images/first-start-en-dark.png">
+  <img alt="First start: models for this computer" src="images/first-start-en-light.png">
 </picture>
 
 The app opens a window. If you close it, Delta keeps running in the tray so that other programs can reach the API
@@ -106,8 +106,8 @@ answers are a little slower then, because Delta is still loading parts of the mo
 ## 4 Models
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="bilder/modelle-en-dunkel.png">
-  <img alt="Models: files on this computer with fit indicator" src="bilder/modelle-en-hell.png">
+  <source media="(prefers-color-scheme: dark)" srcset="images/models-en-dark.png">
+  <img alt="Models: files on this computer with fit indicator" src="images/models-en-light.png">
 </picture>
 
 “Models” page in the sidebar, with three tabs:
@@ -136,8 +136,8 @@ computer” → “Delete”; the app says how much space was freed.
 ## 5 Chats
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="bilder/chat-en-dunkel.png">
-  <img alt="Chat with an answer and metrics" src="bilder/chat-en-hell.png">
+  <source media="(prefers-color-scheme: dark)" srcset="images/chat-en-dark.png">
+  <img alt="Chat with an answer and metrics" src="images/chat-en-light.png">
 </picture>
 
 - “New chat” at the top of the sidebar. The running model is shown in the input field; click it to choose another.
@@ -167,8 +167,8 @@ computer” → “Delete”; the app says how much space was freed.
 ## 6 Projects
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="bilder/projektseite-en-dunkel.png">
-  <img alt="Project page with chats, outputs and inputs" src="bilder/projektseite-en-hell.png">
+  <source media="(prefers-color-scheme: dark)" srcset="images/project-page-en-dark.png">
+  <img alt="Project page with chats, outputs and inputs" src="images/project-page-en-light.png">
 </picture>
 
 - **Create:** in the sidebar under “Projects” → “New project”: a name and, if you like, instructions for all chats.
@@ -243,8 +243,8 @@ servers, and tells you where to change what. It can be switched off in expert mo
 ## 8 Claude Code and other programs
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="bilder/api-claude-code-en-dunkel.png">
-  <img alt="API page: Claude Code with Delta" src="bilder/api-claude-code-en-hell.png">
+  <source media="(prefers-color-scheme: dark)" srcset="images/api-claude-code-en-dark.png">
+  <img alt="API page: Claude Code with Delta" src="images/api-claude-code-en-light.png">
 </picture>
 
 “API” page in the sidebar. The Delta server is reachable from this computer only, at the address shown on the “API”
@@ -362,5 +362,5 @@ the system's credential store.
 
 **Contact**
 
-Please report bugs and wishes as an issue ([Feedback](RUECKMELDUNG.md)). Otherwise you can reach the project at
+Please report bugs and wishes as an issue ([Feedback](FEEDBACK.md)). Otherwise you can reach the project at
 [swissgiant@deltahydragen.com](mailto:swissgiant@deltahydragen.com).

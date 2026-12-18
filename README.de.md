@@ -1,3 +1,7 @@
+<p align="center">
+  <img alt="Delta HydraGen" src="delta-hydragen-logo.svg" width="480">
+</p>
+
 # Delta HydraGen
 
 [English](README.md)
@@ -8,7 +12,7 @@
 
 > [!NOTE]
 > **Vorabversion 0.1.0-beta.8.** Diese Version ist zum Testen vor der Veröffentlichung von 0.1.0. Es fehlt noch
-> einiges, und es kann Fehler geben: [Bekannte Grenzen](BEKANNTE_GRENZEN.de.md).
+> einiges, und es kann Fehler geben: [Bekannte Grenzen](KNOWN_LIMITATIONS.de.md).
 
 1. [Was ist Delta HydraGen?](#was-ist-delta-hydragen)
 2. [Systemanforderungen](#systemanforderungen)
@@ -48,8 +52,8 @@ braucht Delta kein Internet.
 - Hardware-Seite mit Bench, Statusleiste mit Live-Werten, Statistik je Anfrage mit CSV-Export, zehn Sprachen.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="bilder/projektseite-de-dunkel.png">
-  <img alt="Projektseite mit Chats, Ausgaben und Eingaben" src="bilder/projektseite-de-hell.png" width="800">
+  <source media="(prefers-color-scheme: dark)" srcset="images/project-page-de-dark.png">
+  <img alt="Projektseite mit Chats, Ausgaben und Eingaben" src="images/project-page-de-light.png" width="800">
 </picture>
 
 ## Systemanforderungen
@@ -103,7 +107,7 @@ Die App bringt ihren Server mit; die Server-Pakete im Release brauchst du nicht 
   `--appimage-extract-and-run` starten.
 - Unter Linux liegen Modelle in `~/modelle`.
 
-Einzelheiten, auch zum Deinstallieren: [Anleitung](ANLEITUNG.de.md).
+Einzelheiten, auch zum Deinstallieren: [Anleitung](USER_GUIDE.de.md).
 
 Die Bilder unten stammen aus einem Testlauf der Vorabversion: frisch installiert, echter Server, echtes Modell. Der
 Testrechner hatte eine Karte mit 10 GB Grafikspeicher und 32 GB Arbeitsspeicher in einem schmalen Steckplatz (PCIe 3.0
@@ -124,24 +128,24 @@ Testrechner hatte eine Karte mit 10 GB Grafikspeicher und 32 GB Arbeitsspeicher 
    Ollama.
 
    <picture>
-     <source media="(prefers-color-scheme: dark)" srcset="bilder/erster-start-de-dunkel.png">
-     <img alt="Erster Start: Modelle für diesen Rechner" src="bilder/erster-start-de-hell.png" width="800">
+     <source media="(prefers-color-scheme: dark)" srcset="images/first-start-de-dark.png">
+     <img alt="Erster Start: Modelle für diesen Rechner" src="images/first-start-de-light.png" width="800">
    </picture>
 
 4. **Modell starten:** Unter «Modelle» → «Auf diesem Rechner» steht das geladene Modell mit derselben Rechnung wie
    vorher und dem Knopf **«Starten»**. Das erste Laden dauert etwas länger, weil die Datei von der Platte kommt.
 
    <picture>
-     <source media="(prefers-color-scheme: dark)" srcset="bilder/modelle-de-dunkel.png">
-     <img alt="Modelle, Auf diesem Rechner: geladenes Modell mit Knopf Starten" src="bilder/modelle-de-hell.png" width="800">
+     <source media="(prefers-color-scheme: dark)" srcset="images/models-de-dark.png">
+     <img alt="Modelle, Auf diesem Rechner: geladenes Modell mit Knopf Starten" src="images/models-de-light.png" width="800">
    </picture>
 
 5. **Chatten:** Steht oben links «Bereit», kannst du schreiben. Unter jeder Antwort stehen Tokens pro Sekunde und die
    Zeit bis zum ersten Token.
 
    <picture>
-     <source media="(prefers-color-scheme: dark)" srcset="bilder/chat-de-dunkel.png">
-     <img alt="Chat mit Antwort, Tokens pro Sekunde und Zeit bis zum ersten Token" src="bilder/chat-de-hell.png" width="800">
+     <source media="(prefers-color-scheme: dark)" srcset="images/chat-de-dark.png">
+     <img alt="Chat mit Antwort, Tokens pro Sekunde und Zeit bis zum ersten Token" src="images/chat-de-light.png" width="800">
    </picture>
 
 Schliesst du das Fenster, läuft Delta im Infobereich weiter, damit andere Programme die Schnittstelle erreichen
@@ -166,7 +170,7 @@ Schliesst du das Fenster, läuft Delta im Infobereich weiter, damit andere Progr
   erlauben»; je Server gibt es «Diesem Server vertrauen». Trag nur Server ein, denen du vertraust: Ein MCP-Server
   bekommt alles, was das Modell beim Aufruf mitgibt.
 
-Mehr in der [Anleitung](ANLEITUNG.de.md#7-werkzeuge-und-mcp-server).
+Mehr in der [Anleitung](USER_GUIDE.de.md#7-werkzeuge-und-mcp-server).
 
 ## Update
 
@@ -185,14 +189,133 @@ Mehr in der [Anleitung](ANLEITUNG.de.md#7-werkzeuge-und-mcp-server).
 
 ## Messwerte
 
-[Delta HydraGen im Vergleich](MESSWERTE.de.md): Messwerte gegen llama.cpp mit derselben Modelldatei, mit genauen
-Versionen und Parametern. Wie gemessen wurde, steht im [Messprotokoll](MESSPROTOKOLL.de.md). Die Vergleiche wurden auf
-einer RTX 5090 mit einer Leistungsgrenze von 400 W gemessen. **Absolute Werte der RTX 5090 bei voller Leistung
-folgen.** Vor dem öffentlichen Start am 20.12.2026 wird die ganze Tafel mit dem aktuellen Release neu gemessen, auch die absoluten Werte der RTX 5090 bei voller Leistung.
+Delta HydraGen gegen llama.cpp mit derselben Modelldatei, bei Qwen4 in NVFP4 gegen Basalt in seinem eigenen Format.
+Die Tabellen zeigen ausgewählte Zeilen. Alle 65 Zeilen mit allen Fussnoten, die RTX 4070 Ti (12 GB, Linux) und alle
+Stärken stehen unter [Messwerte](BENCHMARKS.de.md), das Verfahren im [Messprotokoll](MEASUREMENT_PROTOCOL.de.md).
+
+- RTX 5090 mit einer Leistungsgrenze von 400 W unter Windows 11, die Anzeige auf derselben Karte; llama.cpp Version
+  b13050.
+- Gemessen zwischen dem 12. und 18.12.2026 mit den Delta-Servern dieser Tage.
+- Faktor > 1 heisst Delta vorn (Tokens/s: Delta ÷ anderes Programm; Zeiten und KL-Abstand: anderes Programm ÷ Delta).
+  «vorläufig»: noch nicht endgültig.
+- **Absolute Werte der RTX 5090 bei voller Leistung folgen.** Vor dem öffentlichen Start am 20.12.2026 wird der ganze
+  Vergleich mit llama.cpp mit dem aktuellen Release neu gemessen, auch die absoluten Werte der RTX 5090 bei voller Leistung.
+
+**Qwen4-35B-A3B UD-Q4_K_XL** (RTX 5090)
+
+| Disziplin | Delta HydraGen | llama.cpp | Faktor | Status |
+|---|---:|---:|---:|---|
+| Laden warm bis zur ersten Antwort (s) | 4,13 | 10,57 | 2,56× |  |
+| Prefill 2K (Tok/s) | 18 179 | 13 370 | 1,36× |  |
+| Prefill 16K (Tok/s) | 17 519 | 12 065 | 1,45× |  |
+| Prefill 128K (Tok/s) | 15 219 | 10 444 | 1,46× |  |
+| Prefill 16K streng kalt, nach Neustart (Tok/s) | 10 077,9 | 7 230,1 | 1,39× | vorläufig |
+| Schreiben, 1 Agent, mit Entwurf (Tok/s) | 470,8 | 243,3 | 1,94× |  |
+| Fertige Antwort 16K → 1 024 Tokens (s) | 2,81 | 5,03 | 1,79× |  |
+| Schreiben nach 64K-Prompt (Tok/s) | 452,7 | 212,6 | 2,13× |  |
+| 8 Agents gleichzeitig (Tok/s) ¹ | 1 297,0 | 735,7 | 1,76× |  |
+| 32 Agents gleichzeitig (Tok/s) ² | 1 856,1 | 1 023,6 | 1,81× |  |
+
+¹ Delta mit Standardeinstellungen und Entwurf; llama.cpp in seiner besten Einstellung (ohne Entwurf; mit Entwurf nur 628,7 Tok/s).
+
+² Je die schnellere Einstellung; alle 32 Anfragen gleichzeitig bedient.
+
+**Qwen3.8-27B UD-Q4_K_XL** (RTX 5090)
+
+| Disziplin | Delta HydraGen | llama.cpp | Faktor | Status |
+|---|---:|---:|---:|---|
+| Laden warm bis zur ersten Antwort (s) | 3,53 | 6,33 | 1,79× |  |
+| Prefill 2K (Tok/s) | 3 965,6 | 3 773,4 | 1,05× |  |
+| Prefill 16K (Tok/s) | 3 525,3 | 3 308,8 | 1,07× |  |
+| Gleicher Anfang nochmals: Zeit bis zum ersten Token (ms) | 47,4 | 696,3 | 14,69× |  |
+| Schreiben, 1 Agent, mit Entwurf (Tok/s) | 203,1 | 158,2 | 1,28× |  |
+| Fertige Antwort 2K → 512 Tokens (s) | 2,42 | 3,3 | 1,36× |  |
+| 8 Agents gleichzeitig (Tok/s) | 755,4 | 664,6 | 1,14× |  |
+| 32 Agents gleichzeitig (Tok/s) ¹ | 1 107,3 | 860,0 | 1,29× |  |
+| Grösster Kontext für 1 Agent auf der Karte (Tokens) ² | 131 072 | 131 072 | 1,00× | vorläufig |
+
+¹ Delta ohne Entwurf.
+
+² 1 Agent, Kontext gefüllt; zählt nur, solange das Schreiben höchstens 25 % langsamer ist.
+
+**Gemma 4 31B** (RTX 5090). In 0.1.0-beta.8 rechnet die App Gemma 4 noch über llama.cpp; über Delta in einer kommenden Version.
+
+| Disziplin | Delta HydraGen | llama.cpp | Faktor | Status |
+|---|---:|---:|---:|---|
+| Prefill 2K (Tok/s) | 2 842,1 | 2 501,7 | 1,14× |  |
+| Prefill 16K (Tok/s) ¹ | 2 626,2 | 2 542,5 | 1,03× | vorläufig |
+| Schreiben, 1 Agent, mit Entwurf (Tok/s) | 151,9 | 139,0 | 1,09× |  |
+| Fertige Antwort 2K → 512 Tokens (s) | 2,97 | 3,97 | 1,34× |  |
+| 8 Agents gleichzeitig (Tok/s) ² | 376,9 | 361,2 | 1,04× |  |
+| Abstand zum Original (KL, Satz 512) | 0,1367 | 0,1762 | 1,29× |  |
+
+¹ Delta-Server mit dem neuen Prefill-Umbau, noch nicht in einem ausgelieferten Server-Paket (kommt mit dem nächsten).
+
+² Delta-Server mit dem Umbau aus dem Server-Paket vom 18.12.2026 (in beta.8 enthalten); llama.cpp mit seiner schnelleren Einstellung (ohne Entwurf).
+
+**Gemma 4 26B-A4B** (RTX 5090)
+
+| Disziplin | Delta HydraGen | llama.cpp | Faktor | Status |
+|---|---:|---:|---:|---|
+| Laden kalt bis zur ersten Antwort (s) | 8,671 | 9,236 | 1,07× |  |
+| Prefill 2K (Tok/s) | 15 905,8 | 11 417,9 | 1,39× |  |
+| Schreiben, 1 Agent, mit Entwurf (Tok/s) | 353,3 | 339,8 | 1,04× |  |
+| Fertige Antwort 2K → 512 Tokens (s) ¹ | 1,563 | 1,718 | 1,10× |  |
+| 8 Agents gleichzeitig (Tok/s) ² | 696,1 | 665,0 | 1,05× |  |
+| Abstand zum Original (KL, Satz 512) ³ | 0,3376 | 0,3591 | 1,06× | vorläufig |
+
+¹ Delta-Server mit dem Umbau aus dem Server-Paket vom 18.12.2026 (in beta.8 enthalten).
+
+² llama.cpp mit seiner schnelleren Einstellung (ohne Entwurf).
+
+³ Genauigkeitsprüfung mit 128 Texten; der 16K-Teil folgt.
+
+**Qwen4 mit Bildteil gegen Basalt** in seinem eigenen Format (bf16 mit NVFP4-Experten, K/V int8). Deltas
+NVFP4-Linie für die RTX 50 bietet die App noch nicht an ([Bekannte Grenzen](KNOWN_LIMITATIONS.de.md)).
+
+Bedingungen: Basalt Commit 9c51e137 (`v0.6.2-560-g9c51e137`, 4.12.2026, von github.com/jesdga95/basalt, selbst
+gebaut unter Windows); Qwen4-35B-A3B als Basalt-Paket aus den bf16-Gewichten mit Basalts eigenen NVFP4-Experten,
+K/V int8, MTP-Entwurf nach Vorgabe. Delta auf derselben Linie mit NVFP4-Experten. RTX 5090 mit Leistungsgrenze
+400 W, Windows. Als vorläufig markierte Zeilen: je Zelle ein Lauf am 12.12.2026; die übrigen abwechselnd gemessen am
+14.12.2026, Median aus 3 Läufen.
+
+| Disziplin | Delta HydraGen | Basalt | Faktor | Status |
+|---|---:|---:|---:|---|
+| Laden warm bis zur ersten Antwort (s) | 5,07 | 12,98 | 2,56× | vorläufig |
+| Prefill 2K (Tok/s) | 17 628,4 | 13 194,8 | 1,34× | vorläufig |
+| Prefill 128K (Tok/s) | 16 937,9 | 16 377,4 | 1,03× |  |
+| Prefill 16K streng kalt, nach Neustart (Tok/s) | 15 494,5 | 7 558,2 | 2,05× | vorläufig |
+| Schreiben, 1 Agent, mit Entwurf (Tok/s) | 542,7 | 511,0 | 1,06× | vorläufig |
+| Fertige Antwort 16K → 1 024 Tokens (s) | 2,0985 | 2,1065 | 1,00× |  |
+| 8 Agents gleichzeitig, mit Entwurf (Tok/s) | 1 278,6 | 986,5 | 1,30× | vorläufig |
+
+**Neu**
+
+- **Vorgabe-Modell ganz auf der Karte: ≈ 450 Tok/s.** Qwen4-35B-A3B Uncensored von huihui-ai (UD-IQ4_XS) auf einer
+  RTX 5090 (400 W), gemessen so, wie die App startet (17.12.2026).
+- **Werkzeuge mit dem Vorgabe-Modell: 9 von 9.** Werkzeug-Echtprobe über die App auf einer RTX A4000 (Windows) und auf
+  einer RTX 4070 Ti (Linux) (17.12.2026).
+- **Vorgabe-Modell auf 12 GB unter Linux: 120,6 Tok/s.** RTX 4070 Ti mit MTP (17.12.2026).
+- **Geprüft gegen die Originalgewichte: so genau wie llama.cpp.** KL-Abstand zum BF16-Original in keinem Fall
+  schlechter als llama.cpp (17.12.2026).
+
+**Stärken**
+
+- **Qwen4 mit nur 10 GB: 5,2×.** UD-Q3_K_XL auf einer RTX 4070 Ti, auf 10 240 MiB begrenzt (Linux): 113,8 statt
+  22,0 Tok/s mit llama.cpp und derselben Datei.
+- **Qwen4 auf 12 GB: 5,0×.** UD-Q3_K_XL auf einer RTX 4070 Ti mit 12 GB (Linux): 119,9 statt 23,8 Tok/s.
+- **Gemma 4 26B auf echten 8- und 10-GB-Karten: 1,7×.** RTX 4070 Ti, auf 8 192 bzw. 10 240 MiB begrenzt (Linux):
+  39,6 bzw. 46,4 statt 22,8 bzw. 31,1 Tok/s.
+- **Entwurf ohne Nebenwirkung: 24 von 24.** Antworten mit MTP-Entwurf sind bei T 0 identisch mit denen ohne Entwurf
+  (llama.cpp: 12 von 24).
+- **Nicht nur Blackwell: RTX 30, 40, 50.** Basalt läuft nur auf NVIDIA Blackwell; Delta rechnet auch auf RTX 30 und
+  40, geprüft auf RTX A4000 und RTX 4070 Ti, unter Windows und Linux.
+
+Weitere Stärken, jede mit ihren Bedingungen: [Messwerte](BENCHMARKS.de.md).
 
 ## Bekannte Grenzen
 
-Das Wichtigste; die ganze Liste steht unter [Bekannte Grenzen](BEKANNTE_GRENZEN.de.md).
+Das Wichtigste; die ganze Liste steht unter [Bekannte Grenzen](KNOWN_LIMITATIONS.de.md).
 
 - Die Windows-Programme sind noch nicht signiert, daher die Warnung von SmartScreen beim Installieren.
 - Nur NVIDIA-Karten der Reihen RTX 30, 40 und 50 (und die Profikarten dieser Generationen); kein macOS.
@@ -210,16 +333,16 @@ Das Wichtigste; die ganze Liste steht unter [Bekannte Grenzen](BEKANNTE_GRENZEN.
 
 ## Dokumente, Lizenz, Kontakt
 
-- [Anleitung](ANLEITUNG.de.md): Installation, erster Start, Modelle, Chat, Projekte, Werkzeuge und MCP, Claude Code
+- [Anleitung](USER_GUIDE.de.md): Installation, erster Start, Modelle, Chat, Projekte, Werkzeuge und MCP, Claude Code
   und andere Programme, Updates, Daten, Deinstallieren
-- [Bekannte Grenzen](BEKANNTE_GRENZEN.de.md)
-- [Rückmeldung](RUECKMELDUNG.de.md): wo und wie du Fehler und Wünsche meldest
-- [Messwerte](MESSWERTE.de.md) und [Messprotokoll](MESSPROTOKOLL.de.md)
+- [Bekannte Grenzen](KNOWN_LIMITATIONS.de.md)
+- [Rückmeldung](FEEDBACK.de.md): wo und wie du Fehler und Wünsche meldest
+- [Messwerte](BENCHMARKS.de.md) und [Messprotokoll](MEASUREMENT_PROTOCOL.de.md)
 - [Änderungen](CHANGELOG.de.md)
-- [Lizenz](LIZENZ.de.md)
+- [Lizenz](LICENSE.de.md)
 
-**Lizenz.** Siehe [Lizenz](LIZENZ.de.md) (englisch: [LICENSE](LICENSE)). Modelle sind nicht enthalten; für sie gelten ihre eigenen Lizenzen. Komponenten
+**Lizenz.** Siehe [Lizenz](LICENSE.de.md) (englisch: [LICENSE](LICENSE)). Modelle sind nicht enthalten; für sie gelten ihre eigenen Lizenzen. Komponenten
 Dritter und ihre Lizenzen stehen in der App unter «Über Delta HydraGen».
 
-**Kontakt.** Fehler und Wünsche am liebsten als Issue ([Rückmeldung](RUECKMELDUNG.de.md)). Sonst per E-Mail an
+**Kontakt.** Fehler und Wünsche am liebsten als Issue ([Rückmeldung](FEEDBACK.de.md)). Sonst per E-Mail an
 [swissgiant@deltahydragen.com](mailto:swissgiant@deltahydragen.com).

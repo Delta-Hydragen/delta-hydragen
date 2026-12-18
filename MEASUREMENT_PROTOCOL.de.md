@@ -1,9 +1,11 @@
 # Messprotokoll
 
-[English](MESSPROTOKOLL.md) · [Messwerte](MESSWERTE.de.md) · [Rohdaten](ROHDATEN.md)
+[English](MEASUREMENT_PROTOCOL.md) · [Messwerte](BENCHMARKS.de.md) · [Rohdaten](RAW_DATA.md)
 
-So sind die Zahlen in [MESSWERTE.de.md](MESSWERTE.de.md) entstanden. Alle Vergleiche laufen auf der RTX 5090 mit einer
-**Leistungsgrenze von 400 W**. Absolute Werte bei voller Leistung folgen.
+So sind die Zahlen vom 12. und 14.12.2026 für Qwen4-35B-A3B in [BENCHMARKS.de.md](BENCHMARKS.de.md) (Tabellen 1.1 und
+1.2) entstanden. Alle Vergleiche laufen auf der RTX 5090 mit einer **Leistungsgrenze von 400 W**. Absolute Werte bei
+voller Leistung folgen. Zeilen von anderen Tagen, die übrigen Modelle und der Vergleich mit Basalt nennen ihre
+Bedingungen in den Fussnoten der Tafel.
 
 ## 1 Hardware und System
 
@@ -36,7 +38,7 @@ So sind die Zahlen in [MESSWERTE.de.md](MESSWERTE.de.md) entstanden. Alle Vergle
 | Server von Delta HydraGen, «Delta-Server vom 12.12.2026» | Server-Paket von Delta HydraGen 0.1.0-beta.1 (Windows und Linux), gemessen am 12.12.2026 |
 | llama.cpp | Release b13050 (7.12.2026), eigener Bau mit CUDA |
 
-Der Server, der mit 0.1.0-beta.8 ausgeliefert wird, ist für diese Tabelle noch nicht gemessen.
+Die hier beschriebenen Zeilen sind nicht mit dem Server gemessen, der mit 0.1.0-beta.8 ausgeliefert wird.
 
 ## 3 Modell und Dateien
 
@@ -82,10 +84,10 @@ mehreren Plätzen gibt `--no-kv-unified` jedem Platz seinen eigenen Teil.
 | Fertige Antwort 16K → 1024 | `-np 1 -c 17408` | `-np 1 -c 17408 --spec-type draft-mtp` |
 | Schreiben, 1 Agent | `-np 1 -c 4096` | `-np 1 -c 4096 --spec-type draft-mtp` |
 | 8 Agents | `-np 8 -c 2688` | `-np 8 -c 21504 --no-kv-unified` (besserer Arm: ohne Entwurf) |
-| 16 Agents | `-np 16 -c 2688 --entwurf aus` (Fussnote ² in MESSWERTE.de.md) | `-np 16 -c 43008 --no-kv-unified` (besserer Arm: ohne Entwurf) |
+| 16 Agents | `-np 16 -c 2688 --entwurf aus` (Fussnote ⁵ der Tabelle 1.1 in BENCHMARKS.de.md) | `-np 16 -c 43008 --no-kv-unified` (besserer Arm: ohne Entwurf) |
 
 Die volle Kommandozeile jedes Laufs steht in
-[`ROHDATEN_rtx5090_2026-12-14_runs.csv`](ROHDATEN_rtx5090_2026-12-14_runs.csv). Die Zeilen vom 12.12.2026 liefen mit
+[`RAW_DATA_rtx5090_2026-12-14_runs.csv`](RAW_DATA_rtx5090_2026-12-14_runs.csv). Die Zeilen vom 12.12.2026 liefen mit
 denselben Schaltern für llama.cpp und mit Delta in den Vorgaben.
 
 **RTX 4070 Ti, Linux (12.12.2026):**
@@ -151,5 +153,5 @@ Ein Lauf zählt nur, wenn diese Regeln erfüllt sind; sonst wird er wiederholt:
 
 ## 9 Rohdaten
 
-[`ROHDATEN.md`](ROHDATEN.md) enthält jeden gültigen Lauf der Zeilen vom 14.12.2026 und die Einzelläufe der Zeilen vom
+[`RAW_DATA.md`](RAW_DATA.md) enthält jeden gültigen Lauf der Zeilen vom 14.12.2026 und die Einzelläufe der Zeilen vom
 12.12.2026, bereinigt um lokale Pfade und interne Kennungen.

@@ -52,7 +52,7 @@ steht unter «Über Delta HydraGen». Alle Änderungen seit der ersten Testfassu
 
 - Die Programme sind noch nicht signiert (Hinweis von SmartScreen unter Windows).
 - Dies ist eine Vorabversion zum Testen. Bis zum Launch mit Version 0.1.0 gilt der Platzhalter in
-  [LIZENZ.de.md](LIZENZ.de.md).
+  [LICENSE.de.md](LICENSE.de.md).
 
 ## Rückmeldung
 

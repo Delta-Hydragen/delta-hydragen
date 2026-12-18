@@ -1,6 +1,6 @@
 # Anleitung
 
-[English](ANLEITUNG.md)
+[English](USER_GUIDE.md)
 
 Delta HydraGen 0.1.0-beta.8 (Vorabversion). Überblick und Systemanforderungen: [README](README.de.md).
 
@@ -79,8 +79,8 @@ Meldet die AppImage einen Fehler mit FUSE: `sudo apt install libfuse2` (22.04) b
 ## 3 Erster Start
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="bilder/erster-start-de-dunkel.png">
-  <img alt="Erster Start: Modelle für diesen Rechner" src="bilder/erster-start-de-hell.png">
+  <source media="(prefers-color-scheme: dark)" srcset="images/first-start-de-dark.png">
+  <img alt="Erster Start: Modelle für diesen Rechner" src="images/first-start-de-light.png">
 </picture>
 
 Die App öffnet ein Fenster. Schliesst du es, läuft Delta im Infobereich weiter, damit andere Programme die API
@@ -109,8 +109,8 @@ kommen dann etwas langsamer, weil Delta noch Teile des Modells in den Arbeitsspe
 ## 4 Modelle
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="bilder/modelle-de-dunkel.png">
-  <img alt="Modelle: Dateien auf diesem Rechner mit Passt-Anzeige" src="bilder/modelle-de-hell.png">
+  <source media="(prefers-color-scheme: dark)" srcset="images/models-de-dark.png">
+  <img alt="Modelle: Dateien auf diesem Rechner mit Passt-Anzeige" src="images/models-de-light.png">
 </picture>
 
 Seite «Modelle» in der Seitenleiste, mit drei Reitern:
@@ -140,8 +140,8 @@ Modellordner: Vorgabe ist der Ordner `Modelle` im Installationsordner (Windows m
 ## 5 Chat
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="bilder/chat-de-dunkel.png">
-  <img alt="Chat mit Antwort und Messwerten" src="bilder/chat-de-hell.png">
+  <source media="(prefers-color-scheme: dark)" srcset="images/chat-de-dark.png">
+  <img alt="Chat mit Antwort und Messwerten" src="images/chat-de-light.png">
 </picture>
 
 - «Neuer Chat» oben in der Seitenleiste. Das laufende Modell steht im Eingabefeld; ein Klick darauf wählt ein anderes.
@@ -171,8 +171,8 @@ Modellordner: Vorgabe ist der Ordner `Modelle` im Installationsordner (Windows m
 ## 6 Projekte
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="bilder/projektseite-de-dunkel.png">
-  <img alt="Projektseite mit Chats, Ausgaben und Eingaben" src="bilder/projektseite-de-hell.png">
+  <source media="(prefers-color-scheme: dark)" srcset="images/project-page-de-dark.png">
+  <img alt="Projektseite mit Chats, Ausgaben und Eingaben" src="images/project-page-de-light.png">
 </picture>
 
 - **Anlegen:** in der Seitenleiste bei «Projekte» → «Neues Projekt»: Name und, wenn du willst, eine Anweisung für alle
@@ -247,8 +247,8 @@ Werkzeuge und deine MCP-Server und sagt, wo du was einstellst. Im Expertenmodus 
 ## 8 Claude Code und andere Programme
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="bilder/api-claude-code-de-dunkel.png">
-  <img alt="Seite API: Claude Code mit Delta" src="bilder/api-claude-code-de-hell.png">
+  <source media="(prefers-color-scheme: dark)" srcset="images/api-claude-code-de-dark.png">
+  <img alt="Seite API: Claude Code mit Delta" src="images/api-claude-code-de-light.png">
 </picture>
 
 Seite «API» in der Seitenleiste. Der Server von Delta ist nur von diesem Rechner aus erreichbar, unter der Adresse,
@@ -368,5 +368,5 @@ Schlüssel liegen nur im Schlüsselspeicher des Systems.
 
 **Kontakt**
 
-Fehler und Wünsche bitte als Issue ([Rückmeldung](RUECKMELDUNG.de.md)). Sonst erreichst du das Projekt unter
+Fehler und Wünsche bitte als Issue ([Rückmeldung](FEEDBACK.de.md)). Sonst erreichst du das Projekt unter
 [swissgiant@deltahydragen.com](mailto:swissgiant@deltahydragen.com).

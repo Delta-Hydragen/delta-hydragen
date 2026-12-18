@@ -1,9 +1,11 @@
 # Measurement protocol
 
-[Deutsch](MESSPROTOKOLL.de.md) · [Benchmarks](MESSWERTE.md) · [Raw data](ROHDATEN.md)
+[Deutsch](MEASUREMENT_PROTOCOL.de.md) · [Benchmarks](BENCHMARKS.md) · [Raw data](RAW_DATA.md)
 
-How the figures in [MESSWERTE.md](MESSWERTE.md) were measured. All comparisons use the RTX 5090 with a **400 W power
-limit**. Absolute values at full power will follow.
+How the figures of 12 and 14 Dec 2026 for Qwen4-35B-A3B in [BENCHMARKS.md](BENCHMARKS.md) (tables 1.1 and 1.2) were
+measured. All comparisons use the RTX 5090 with a **400 W power limit**. Absolute values at full power will follow.
+Rows measured on other days, the other models and the comparison with Basalt name their conditions in the footnotes
+of the table.
 
 ## 1 Hardware and system
 
@@ -36,7 +38,7 @@ limit**. Absolute values at full power will follow.
 | Delta HydraGen server, "Delta server of 12 Dec 2026" | server package of Delta HydraGen 0.1.0-beta.1 (Windows and Linux), measured on 12 Dec 2026 |
 | llama.cpp | release b13050 (7 Dec 2026), own build with CUDA |
 
-The server shipped with 0.1.0-beta.8 has not been measured for this table yet.
+The rows described here were not measured with the server shipped with 0.1.0-beta.8.
 
 ## 3 Model and files
 
@@ -82,9 +84,9 @@ slots `--no-kv-unified` gives each slot its own share.
 | Finished answer 16K → 1024 | `-np 1 -c 17408` | `-np 1 -c 17408 --spec-type draft-mtp` |
 | Writing, 1 agent | `-np 1 -c 4096` | `-np 1 -c 4096 --spec-type draft-mtp` |
 | 8 agents | `-np 8 -c 2688` | `-np 8 -c 21504 --no-kv-unified` (better arm: without draft) |
-| 16 agents | `-np 16 -c 2688 --entwurf aus` (footnote ² in MESSWERTE.md) | `-np 16 -c 43008 --no-kv-unified` (better arm: without draft) |
+| 16 agents | `-np 16 -c 2688 --entwurf aus` (footnote ⁵ of table 1.1 in BENCHMARKS.md) | `-np 16 -c 43008 --no-kv-unified` (better arm: without draft) |
 
-The full command line of every run is in [`ROHDATEN_rtx5090_2026-12-14_runs.csv`](ROHDATEN_rtx5090_2026-12-14_runs.csv).
+The full command line of every run is in [`RAW_DATA_rtx5090_2026-12-14_runs.csv`](RAW_DATA_rtx5090_2026-12-14_runs.csv).
 The rows measured on 12 Dec 2026 used the same llama.cpp flags and Delta with its default settings.
 
 **RTX 4070 Ti, Linux (12 Dec 2026):**
@@ -148,5 +150,5 @@ A run counts only if these rules hold; otherwise it is repeated:
 
 ## 9 Raw data
 
-[`ROHDATEN.md`](ROHDATEN.md) contains every valid run of the rows measured on 14 Dec 2026 and the single runs of the rows
+[`RAW_DATA.md`](RAW_DATA.md) contains every valid run of the rows measured on 14 Dec 2026 and the single runs of the rows
 measured on 12 Dec 2026, cleaned of local paths and internal identifiers.

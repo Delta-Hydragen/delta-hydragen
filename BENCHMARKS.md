@@ -1,0 +1,291 @@
+# Delta HydraGen compared – benchmarks
+
+[Deutsch](BENCHMARKS.de.md) · [Measurement protocol](MEASUREMENT_PROTOCOL.md) · [Raw data](RAW_DATA.md)
+
+> [!IMPORTANT]
+> **Embargo until 20 Dec 2026, 12:00 CET (11:00 UTC).** Please publish reviews, videos and numbers (for example
+> benchmark results) about Delta HydraGen no earlier than that.
+
+> **As of 18 Dec 2026, for Delta HydraGen 0.1.0-beta.8.**
+> - Measured between 12 and 18 Dec 2026 with the Delta servers of those days; the footnote of each row names the day
+>   and the server.
+> - The comparisons on the RTX 5090 were measured with a power limit of **400 W**. **Absolute values at full power
+>   will follow.**
+> - Before the public launch on 20 Dec 2026, the whole comparison with llama.cpp will be measured again with the current release,
+>   including absolute values for the RTX 5090 at full power.
+> - Rows marked "preliminary" are not final yet; the new measurement replaces them.
+> - In 0.1.0-beta.8 the app still runs Gemma 4 on llama.cpp; it will run on Delta in a coming version.
+
+## Summary
+
+- **Qwen4-35B-A3B UD-Q4_K_XL on the RTX 5090, same file as llama.cpp:** Delta HydraGen is ahead in all 18 rows, from
+  1.24× (prefill 512) to 2.56× (warm load). Writing with one agent: 470.8 instead of 243.3 tok/s (1.94×); 32 agents
+  at once: 1,856.1 instead of 1,023.6 tok/s (1.81×).
+- **Qwen4-35B-A3B on the RTX 4070 Ti (12 GB, Linux):** 1.69× to 3.89×. Delta is **behind** on the first token when a
+  very long prompt arrives right after start (13.5 s instead of 7.8 s); the finished answer still comes earlier
+  (19.8 s instead of 32.9 s).
+- **Qwen3.8-27B UD-Q4_K_XL:** ahead in 11 of 13 rows, from 1.03× (16 agents) to 1.88× (cold load); the same beginning
+  again is answered after 47.4 instead of 696.3 ms. Level in the two context rows.
+- **Gemma 4 31B:** ahead in 8 of 9 rows, from 1.01× (same first word) to 1.34× (finished answer 2K → 512 tokens);
+  level on cold load.
+- **Gemma 4 26B-A4B:** ahead in all 9 rows, from 1.01× (same first word) to 1.39× (prefill 2K).
+- **Qwen4 with vision part against Basalt in its own format (NVFP4):** at least level in all 16 rows, from 1.00×
+  (finished answer 16K) to 2.72× (prefill 512); 13 of the 16 rows are preliminary.
+
+## Conditions
+
+- **Machine (RTX 5090 tables):** AMD Ryzen 9 9950X3D2 (16 cores), 189 GB RAM, Windows 11 Pro; NVIDIA GeForce RTX 5090
+  (32 GB), **power limit 400 W**. **The display runs on the same card** (as for most users).
+- **Server measured:** "Delta server of <date>" is the Delta server as of that day; the footnote of every row names
+  it. Default settings unless a footnote says otherwise.
+- **Compared with:** llama.cpp, version b13050 (released on 7 Dec 2026, own CUDA build), with the same file
+  (section 1); Basalt in its own format (section 2).
+- **Method:** identical prompts and procedure for both programs; invalid runs were repeated; only valid runs count.
+  Order and number of runs are in the footnote of each row. The procedure of the measurements of 12 and 14 Dec 2026
+  with all flags: [MEASUREMENT_PROTOCOL.md](MEASUREMENT_PROTOCOL.md).
+- **Factor > 1 means Delta ahead** (higher is better, e.g. tokens/s: Delta HydraGen ÷ other program; lower is better,
+  e.g. times and KL distance: other program ÷ Delta HydraGen), rounded to two decimals.
+
+## 1 Delta HydraGen compared with llama.cpp (same GGUF file)
+
+llama.cpp version b13050 with the same file as Delta HydraGen.
+
+### 1.1 Qwen4-35B-A3B UD-Q4_K_XL – RTX 5090, Windows
+
+| Discipline | Delta HydraGen | llama.cpp | Factor | Status |
+|---|---:|---:|---:|---|
+| Cold load to first answer (s) ¹ | 5.58 | 11.28 | 2.02× | preliminary |
+| Warm load to first answer (s) ² | 4.13 | 10.57 | 2.56× |  |
+| Prefill 512 tokens (tok/s) ² | 11,801 | 9,486 | 1.24× |  |
+| Prefill 2K (tok/s) ³ | 18,179 | 13,370 | 1.36× |  |
+| Prefill 8K (tok/s) ³ | 18,361 | 12,683 | 1.45× |  |
+| Prefill 16K (tok/s) ³ | 17,519 | 12,065 | 1.45× |  |
+| Prefill 64K (tok/s) ² | 15,851 | 10,931 | 1.45× |  |
+| Prefill 128K (tok/s) ² | 15,219 | 10,444 | 1.46× |  |
+| Prefill 16K cold, new text (tok/s) ³ | 17,578 | 11,680 | 1.50× |  |
+| Prefill 16K strictly cold, after restart (tok/s) ¹ | 10,077.9 | 7,230.1 | 1.39× | preliminary |
+| 16K strictly cold: start to answer (s) ¹ | 7.19 | 13.57 | 1.89× | preliminary |
+| Writing, 1 agent, with draft (tok/s) ³ | 470.8 | 243.3 | 1.94× |  |
+| Finished answer 16K → 1,024 tokens (s) ³ | 2.81 | 5.03 | 1.79× |  |
+| Writing after a 64K prompt (tok/s) ³ | 452.7 | 212.6 | 2.13× |  |
+| Finished answer 64K → 512 tokens (s) ³ | 5.31 | 8.89 | 1.67× |  |
+| 8 agents at once (tok/s) ⁴ | 1,297.0 | 735.7 | 1.76× |  |
+| 16 agents at once (tok/s) ⁵ | 1,478 | 918 | 1.61× |  |
+| 32 agents at once (tok/s) ⁶ | 1,856.1 | 1,023.6 | 1.81× |  |
+
+¹ Measured on 12 Dec 2026 with the Delta server of 12 Dec 2026, machine without other load, all values valid; one run per cell. Cold load: from the second start with the same file (checksums already stored); the very first start with a new file takes longer (measured 20.4 s instead of 11.0 s) because Delta checks the file once for flipped bits.
+
+² Delta server of 16 Dec 2026, measured on 16 Dec 2026 with a warm-up run and alternating order, median of 3 runs, valid.
+
+³ Delta server of 14 Dec 2026, measured alternately on 14 Dec 2026, median of 3 runs, valid (writing after a 64K prompt and finished answer 64K: all 9 runs valid). Writing, 1 agent: both with draft. Prefill 16K: time to first token 956 vs. 1,379 ms. Earlier (12 Dec 2026, Delta / llama.cpp): prefill 2K 17,702 / 12,861; 8K 18,055 / 12,935; 16K 16,665 / 11,715; 16K cold, new text 16,492 / 11,098; writing, 1 agent 472.6 / 239.2; finished answer 16K 2.96 / 4.96 s.
+
+⁴ Delta with its default settings, with draft; llama.cpp in its best tuned setting (without draft; with draft only 628.7 tok/s). Delta server of 14 Dec 2026, measured on 14 Dec 2026, valid.
+
+⁵ Both without draft (the draft brings nothing on the card that also drives the display). Delta server of 14 Dec 2026, measured alternately on 14 Dec 2026, median of 3 runs, valid. Earlier (12 Dec 2026): 1,474 / 934.
+
+⁶ Each program in its faster setting. Delta server of 13 Dec 2026, measured alternately on 13 Dec 2026, median of 3 rounds, valid. All 32 requests were served at once (earlier only 24 of 32).
+
+### 1.2 Qwen4-35B-A3B UD-Q4_K_XL – RTX 4070 Ti (12 GB), Linux
+
+Linux (Ubuntu), 122 GB RAM; Delta server of 12 Dec 2026 for Linux; measured on 12 Dec 2026, median of 3 runs, all
+valid; same file, `-c 20480`, 1 slot. Delta: `--entwurf mtp --reserve 256`. llama.cpp b13050 with the same file:
+`-ngl 99 -fa on -b 2048 -ub 2048 --spec-type draft-mtp --n-cpu-moe 29` (experts partly on the CPU because the card is
+too small). Delta keeps the experts that do not fit on the card in system RAM.
+
+| Discipline | Delta HydraGen | llama.cpp | Factor |
+|---|---:|---:|---:|
+| Cold load to first answer (s) | 5.1 | 11.2 | 2.20× |
+| Warm load to first answer (s) | 2.9 | 4.9 | 1.69× |
+| Prefill 512 (tok/s) | 1,032 | 470 | 2.20× |
+| Prefill 2K (tok/s) | 2,638 | 1,337 | 1.97× |
+| Prefill 8K (tok/s) | 3,423 | 1,899 | 1.80× |
+| Prefill 16K (tok/s) | 3,964 | 2,035 | 1.95× |
+| Writing, 1 agent (tok/s) | 98.4 | 29.9 | 3.29× |
+| Finished answer 2K → 512 (s) | 5.81 | 22.58 | 3.89× |
+| Finished answer 16K → 1024 (s) | 14.70 | 50.02 | 3.40× |
+
+**Quick start on the RTX 4070 Ti** (cold):
+- Delta is ready after 3.1 s and answers after 5.1 s (llama.cpp 10.0 / 11.2 s).
+- Delta then fills its expert store in the background; without load it is full after ≈ 11 s (≈ 15 s with a memory
+  limit and a cold file).
+- **Here Delta is behind:** if a very long prompt (16,228 tokens, 31 GB memory limit) arrives right after start, the
+  first token comes after 13.5 s with Delta and 7.8 s with llama.cpp. The finished answer (512 tokens) still comes
+  after 19.8 s with Delta and 32.9 s with llama.cpp (1.66×). After 30 s idle, Delta's first token comes after 5.0 s
+  (llama.cpp 7.8 s).
+
+**System RAM (RTX 4070 Ti, memory limit per process, cold):** writing in tok/s at 40 / 31 / 28 / 26 / 24 / 22 / 16 GB:
+98.3 / 97.4 / 96.6 / 96.5 / 74.7 / 68.0 / 30.5 (llama.cpp ≈ 25–30 at all levels). Full speed from 26 GB free RAM;
+slower below, at 16 GB still above llama.cpp.
+
+### 1.3 Qwen3.8-27B UD-Q4_K_XL – RTX 5090
+
+Dense model, the file the app downloads.
+
+| Discipline | Delta HydraGen | llama.cpp | Factor | Status |
+|---|---:|---:|---:|---|
+| Cold load to first answer (s) ¹ | 4.32 | 8.13 | 1.88× |  |
+| Warm load to first answer (s) ¹ | 3.53 | 6.33 | 1.79× |  |
+| Prefill 2K (tok/s) ² | 3,965.6 | 3,773.4 | 1.05× |  |
+| Prefill 16K (tok/s) ² | 3,525.3 | 3,308.8 | 1.07× |  |
+| Prefill 128K (tok/s) ¹ | 2,300.1 | 2,044.9 | 1.12× |  |
+| Same beginning again: time to first token (ms) ¹ | 47.4 | 696.3 | 14.69× |  |
+| Writing, 1 agent, with draft (tok/s) ² | 203.1 | 158.2 | 1.28× |  |
+| Finished answer 2K → 512 tokens (s) ² | 2.42 | 3.3 | 1.36× |  |
+| 8 agents at once (tok/s) ³ | 755.4 | 664.6 | 1.14× |  |
+| 16 agents at once (tok/s) ¹ | 757.6 | 737.4 | 1.03× |  |
+| 32 agents at once (tok/s) ¹ | 1,107.3 | 860.0 | 1.29× |  |
+| Agents with 8K each on the card (agents) ⁴ | 20 | 20 | 1.00× | preliminary |
+| Largest context for 1 agent on the card (tokens) ⁵ | 131,072 | 131,072 | 1.00× | preliminary |
+
+¹ Measured on 12 Dec 2026 with the app's file, llama.cpp with the same file, valid. Load rows re-measured on 12 Dec 2026; for warm load a newer version needed 4.28 instead of 7.36 s. Same beginning again: median of 6 runs. 16 and 32 agents: Delta without draft.
+
+² Delta server of 14 Dec 2026, RTX 5090 at 400 W, measured alternately on 14 Dec 2026, median of 3 runs, valid. Prefill 16K: time to first token 4,663 vs. 4,963 ms. Writing, 1 agent: both with MTP draft, mean over 4 kinds of text. Finished answer: both with draft.
+
+³ Delta server of 13 Dec 2026, measured alternately on 13 Dec 2026, median of 3 runs, valid.
+
+⁴ Agents with 8K each (7,680 + 512), all fully at once, measured fairly on 13 Dec 2026. Delta (13 Dec 2026; K/V int8 with several agents, accuracy check passed): 20 agents. llama.cpp: 20 (21 only if Windows moves graphics memory out to system memory). Level.
+
+⁵ 1 agent, context filled, by the definition of the table (writing at most 25 % slower). Delta (13 Dec 2026): K/V int8 131,072, f16 114,688; 147K/196K/262K with int8 fit on the card but write only 31/27/24.6 tok/s (of 129.6) and therefore do not count. llama.cpp: 131,072 fit, 196,608 do not.
+
+### 1.4 Gemma 4 31B – RTX 5090
+
+In 0.1.0-beta.8 the app still runs Gemma 4 on llama.cpp; it will run on Delta in a coming version. The table compares Delta's own
+server with llama.cpp and the same file.
+
+| Discipline | Delta HydraGen | llama.cpp | Factor | Status |
+|---|---:|---:|---:|---|
+| Cold load to first answer (s) ¹ | 10.7 | 10.7 | 1.00× | preliminary |
+| Prefill 2K (tok/s) ² | 2,842.1 | 2,501.7 | 1.14× |  |
+| Prefill 8K (tok/s) ² | 2,664.5 | 2,594.5 | 1.03× |  |
+| Prefill 16K (tok/s) ³ | 2,626.2 | 2,542.5 | 1.03× | preliminary |
+| Writing, 1 agent, with draft (tok/s) ² | 151.9 | 139.0 | 1.09× |  |
+| Finished answer 2K → 512 tokens (s) ² | 2.97 | 3.97 | 1.34× |  |
+| 8 agents at once (tok/s) ⁴ | 376.9 | 361.2 | 1.04× |  |
+| Distance to the original (KL, 512-token set) ⁵ | 0.1367 | 0.1762 | 1.29× |  |
+| Same first word as the original (%) ⁵ | 94.58 | 93.28 | 1.01× |  |
+
+¹ Server ready: 10.7 vs. 10.7 s, llama.cpp with draft (MTP); measured on 12 Dec 2026.
+
+² Delta server of 16 Dec 2026, measured on 16 Dec 2026 with a warm-up run and alternating order, median of 3 runs, valid. Writing and finished answer: both with MTP draft, Delta server with a shortlist for the MTP head; finished answer over 6 texts.
+
+³ Delta server with the new prefill rework (not yet in a shipped server package; it comes with the next one), measured on 18 Dec 2026 in two valid blocks with normal and reversed order: 2,626.2 vs. 2,542.5 tok/s (1.03×) and 2,628.1 vs. 2,546.5 tok/s (1.03×). Earlier (16 Dec 2026): 2,529.4 vs. 2,548.4 (0.99×). The lead is close to llama.cpp's variation between blocks (about ±1 %).
+
+⁴ llama.cpp in its faster setting (without draft). Delta server with the rework from the server package of 18 Dec 2026 (included in beta.8), measured on 17 Dec 2026 exactly like the table measurement (same order and switches) in the same block, valid; two more pairs 1.06×. Earlier (16 Dec 2026): 365.6 vs. 367.9 (0.99×). llama.cpp varies between blocks by about 5 %; the factor within the same block counts.
+
+⁵ Accuracy check with short texts (512 tokens), measured on 12 Dec 2026; passed on the fast path.
+
+### 1.5 Gemma 4 26B-A4B – RTX 5090
+
+As in 1.4: in 0.1.0-beta.8 the app still runs Gemma 4 on llama.cpp; it will run on Delta in a coming version.
+
+| Discipline | Delta HydraGen | llama.cpp | Factor | Status |
+|---|---:|---:|---:|---|
+| Cold load to first answer (s) ¹ | 8.671 | 9.236 | 1.07× |  |
+| Prefill 2K (tok/s) ² | 15,905.8 | 11,417.9 | 1.39× |  |
+| Prefill 8K (tok/s) ² | 14,023.2 | 12,761.5 | 1.10× |  |
+| Prefill 16K (tok/s) ² | 12,963.7 | 12,741.8 | 1.02× |  |
+| Writing, 1 agent, with draft (tok/s) ² | 353.3 | 339.8 | 1.04× |  |
+| Finished answer 2K → 512 tokens (s) ³ | 1.563 | 1.718 | 1.10× |  |
+| 8 agents at once (tok/s) ² | 696.1 | 665.0 | 1.05× |  |
+| Distance to the original (KL, 512-token set) ⁴ | 0.3376 | 0.3591 | 1.06× | preliminary |
+| Same first word as the original (%) ⁴ | 85.705 | 85.214 | 1.01× | preliminary |
+
+¹ Draft head loaded too, file cache cleared before every run. Delta server of 14 Dec 2026, measured alternately on 14 Dec 2026, median of 3 runs, valid.
+
+² Delta server of 16 Dec 2026, measured on 16 Dec 2026 with a warm-up run and alternating order, median of 3 runs, valid. Writing: both with MTP draft, Delta server with a shortlist for the MTP head. 8 agents: llama.cpp in its faster setting (without draft).
+
+³ Both with MTP draft. Delta server with the rework from the server package of 18 Dec 2026 (included in beta.8), measured interleaved on 17 Dec 2026, median of 3 runs per arm, 6 texts, valid. Earlier (16 Dec 2026): 1.71 vs. 1.62 s (0.95×).
+
+⁴ Fast path, accuracy check with 128 texts against llama.cpp with the same file. Distance: Delta server of 13 Dec 2026, 32,640 positions, PPL +0.87 % [−0.99; +2.72]; the 16K part will follow. Same first word: +0.49 points [+0.10; +0.89]; top-5 +0.34 points.
+
+## 2 Delta HydraGen compared with Basalt
+
+### Qwen4 with vision part, in Basalt's own format (bf16 with NVFP4 experts, K/V int8)
+
+The app does not offer Delta's NVFP4 line for the RTX 50 yet ([Known limitations](KNOWN_LIMITATIONS.md)).
+
+Conditions: Basalt commit 9c51e137 (`v0.6.2-560-g9c51e137`, 4 Dec 2026, from github.com/jesdga95/basalt, built
+ourselves on Windows); Qwen4-35B-A3B as a Basalt package from the bf16 weights with Basalt's own NVFP4 experts,
+K/V int8, MTP draft as default. Delta on the same line with NVFP4 experts. RTX 5090 with a power limit of 400 W,
+Windows. Rows marked preliminary: one run per cell on 12 Dec 2026; the others measured alternately on 14 Dec 2026,
+median of 3 runs.
+
+| Discipline | Delta HydraGen | Basalt | Factor | Status |
+|---|---:|---:|---:|---|
+| Cold load to first answer (s) ¹ | 6.24 | 9.94 | 1.59× | preliminary |
+| Warm load to first answer (s) ¹ | 5.07 | 12.98 | 2.56× | preliminary |
+| Prefill 512 tokens (tok/s) ¹ | 9,878.1 | 3,627.9 | 2.72× | preliminary |
+| Prefill 2K (tok/s) ¹ | 17,628.4 | 13,194.8 | 1.34× | preliminary |
+| Prefill 8K (tok/s) ¹ | 18,613.3 | 17,563.1 | 1.06× | preliminary |
+| Prefill 16K (tok/s) ¹ | 17,791.0 | 16,843.1 | 1.06× | preliminary |
+| Prefill 64K (tok/s) ² | 17,803.0 | 17,142.6 | 1.04× |  |
+| Prefill 128K (tok/s) ² | 16,937.9 | 16,377.4 | 1.03× |  |
+| Prefill 16K cold, new text (tok/s) ¹ | 17,448.5 | 10,932.0 | 1.60× | preliminary |
+| Prefill 16K strictly cold, after restart (tok/s) ¹ | 15,494.5 | 7,558.2 | 2.05× | preliminary |
+| 16K strictly cold: start to answer (s) ¹ | 7.09 | 16.3 | 2.30× | preliminary |
+| Writing, 1 agent, with draft (tok/s) ¹ | 542.7 | 511.0 | 1.06× | preliminary |
+| Finished answer 16K → 1,024 tokens (s) ² | 2.0985 | 2.1065 | 1.00× |  |
+| 8 agents at once, with draft (tok/s) ¹ | 1,278.6 | 986.5 | 1.30× | preliminary |
+| 16 agents at once, with draft (tok/s) ¹ | 1,737.9 | 1,247.3 | 1.39× | preliminary |
+| 32 agents at once, Delta with draft, Basalt without (tok/s) ¹ | 1,781.8 | 1,492.9 | 1.19× | preliminary |
+
+¹ Measured on 12 Dec 2026 with the Delta server of 12 Dec 2026, machine without other load, all values valid.
+
+² Delta server of 14 Dec 2026, measured alternately on 14 Dec 2026, median of 3 runs, valid. Prefill 64K: Delta computes more accurately than Basalt here. Finished answer: 2.099 vs. 2.107 s, just ahead of Basalt.
+
+## 3 New and highlights
+
+Measurements of their own, each with the conditions given in its text.
+
+### New
+
+- **Checked against the original weights: as accurate as llama.cpp.** Neutral reference from the BF16 original weights of Qwen4-35B-A3B (128 texts × 512 tokens), Delta on its default path with K/V int8 vs. llama.cpp (version b13050) with the same file, measured on 17 Dec 2026: KL distance UD-Q4_K_XL 0.0730 vs. 0.0737, huihui UD-IQ4_XS 0.1245 vs. 0.1255, dealignai Q4_K_M 0.1538 vs. 0.1529. Never worse than llama.cpp; on the exact path Delta is clearly closer to the original.
+- **Default model fully on the GPU: ≈ 450 tok/s.** Qwen4-35B-A3B Uncensored by huihui-ai in UD-IQ4_XS, the default model from beta.7 on, on an RTX 5090 (400 W) with the Windows desktop running, measured the way the app starts it (K/V int8, vision on, MTP on): 448 tok/s for one request, prefill 8K 11,841 tok/s, fully on the GPU with no borrowed experts, ready after 4.9 s (first start 15.9 s). With 2 slots no speed loss for a single conversation (450.1 vs. 447.5 tok/s). Median of 3 runs, 17 Dec 2026.
+- **Tools with the default model: 9 of 9.** huihui UD-IQ4_XS passes the live tool test (tool call, web search reading a page, several calls in a row, three times each): 9 of 9 through the app on an RTX A4000 under Windows and 9 of 9 on an RTX 4070 Ti under Linux, including three parallel calls in one answer (17 Dec 2026). In beta.7 tools are active at first start from 24 GB; on smaller GPUs pick huihui in the list.
+- **Default model on 12 GB under Linux: 120.6 tok/s.** huihui UD-IQ4_XS on an RTX 4070 Ti (12 GB, PCIe Gen4 x16) under Linux with the beta.7 Linux server: 120.6 tok/s with MTP; GPU memory limited to 10,240 MiB 78.5 tok/s, limited to 8,192 MiB 60.6 tok/s (there without drafting). Measured on 17 Dec 2026.
+
+### Highlights
+
+- **Computes like the original: 1.01×.** KL distance to the BF16 original relative to llama.cpp (passed at 16K). Basalt's NVFP4 expert format is at 2.4×.
+- **More accurate than Basalt in the same format: 0.76–0.83×.** KL distance to the BF16 original relative to Basalt, NVFP4 line: prefill 0.76×, generation 0.83× (checked against Basalt's own bound). Same format, less deviation.
+- **Ready fast: 1.6–2.6×.** Load to first answer vs. Basalt in the same format (NVFP4): cold 6.24 vs 9.94 s, warm 5.07 vs 12.98 s (preliminary, one run each on 12 Dec 2026). Vs. llama.cpp with the same file, warm 2.1× (measured on 10 Dec 2026). The vision part loads in the background after 'ready'.
+- **Drafting without side effects: 24 of 24.** With MTP drafting, answers at T 0 are identical to those without drafting on both lines (bit-identical with vision too; checked in every new version). llama.cpp: 12 of 24.
+- **Cold starts are Delta's home turf: 2.05×.** Prefill 16K after a restart vs Basalt (15,494.5 vs 7,558.2 tok/s, preliminary); Delta no longer reads from disk during prefill.
+- **Repeated preamble: 22–55 ms.** Answer to a known 15K preamble instead of 1.2 s (anchor kept in RAM).
+- **Context is never cut off: 1M tokens.** One million tokens for Qwen4 on a single RTX 5090: K/V lives in RAM, the GPU fetches only the blocks it needs (prefill 280 s).
+- **Not just Blackwell: RTX 30, 40, 50.** Basalt runs only on NVIDIA Blackwell. Delta also runs on RTX 30 and 40, there with the exact UD file; tested on RTX A4000 and RTX 4070 Ti, on Windows and Linux (Ubuntu).
+- **Works with little RAM too: −3%.** If RAM can't hold the whole lookup table (11.5 GB), Delta reads its rows ahead from SSD: generation is only about 3% slower, same output.
+- **Images without waiting: +0 s.** Vision is on by default and loads in the background after 'ready'; an early image waits briefly. UD is ready as fast as without vision (5.63 vs 5.57 s).
+- **Several agents with drafting: 1.30×.** 8 agents at once on the NVFP4 line vs. Basalt in the same run (1,278.6 vs 986.5 tok/s, preliminary); 32 agents 1.19× (Basalt without draft, its draft had no effect at 32 slots).
+- **Qwen4 with only 10 GB: 5.2×.** Qwen4-35B-A3B in UD-Q3_K_XL (unsloth) on an RTX 4070 Ti with GPU memory limited to exactly 10,240 MiB (RTX 3080 10 GB class), PCIe Gen4 x16, 32 GB RAM, Linux: Delta (build of 15 Dec 2026) writes 113.8 tok/s with MTP, llama.cpp (version b13050) with the same file 22.0 tok/s (in its best setting). Without draft 83.9 vs. 21.8 tok/s (3.8×), prefill 2K 584 vs. 1,352 ms (2.3×). Median of 3 runs, 15 Dec 2026. All experts fit on the card; when RAM is tight, Delta reads the large lookup table (11.5 GB) from the SSD, so much less RAM is needed.
+- **Qwen4 on 12 GB: 5.0×.** Qwen4-35B-A3B in UD-Q3_K_XL (unsloth) on an RTX 4070 Ti with 12 GB under Linux (PCIe Gen4 x16): Delta writes 119.9 tok/s with MTP, llama.cpp (version b13050) with the same file 23.8 tok/s (in its best setting). Without draft 81.1 tok/s (3.4×), prefill 2K 873 vs. 1,206 ms (1.38×). Median of 3 runs, 13 Dec 2026; experts that do not fit on the card are kept in system RAM. When RAM is tight, Delta reads the large lookup table (11.5 GB) from the SSD, so much less RAM is needed.
+- **Strong on small GPUs: 3.3×.** On an RTX 4070 Ti (12 GB, Linux) Delta writes 3.3× as fast as llama.cpp with the same UD file (98 vs 30 tok/s), the finished 2K→512 answer arrives after 5.8 s instead of 22.6 s, prefill 1.9–2.2×. First answer after start: warm 2.9 s instead of 4.9 s, cold 5.1 s instead of 11.1 s.
+- **More precise quantization on 12 GB: 3.0×.** Qwen4-35B-A3B in UD-Q4_K_XL (unsloth) on an RTX 4070 Ti with 12 GB under Linux (PCIe Gen4 x16, 32 GB RAM): Delta (13 Dec 2026) writes 104.5 tok/s with MTP, llama.cpp (version b13050) with the same file 35.4 tok/s (in its best setting). Without draft 78.6 vs. 31.2 tok/s (2.5×), prefill 2K 686 vs. 1,337 ms (1.95×). Median of 3 runs, 13 Dec 2026.
+- **8 agents on a 10 GB GPU: 3.2×.** Qwen4-35B-A3B in UD-Q3_K_XL (unsloth), RTX 4070 Ti limited to exactly 10,240 MiB (RTX 3080 10 GB class), PCIe Gen4 x16, 32 GB RAM, Linux: 8 concurrent requests, Delta (build of 15 Dec 2026) 203.0 tok/s vs. llama.cpp (version b13050) with the same file 64.3 tok/s. Median of 3 runs, 15 Dec 2026. On a real 12 GB card on 13 Dec 2026: 205.7 vs. 68.0 tok/s (3.0×).
+- **Even with little free RAM: 3.7×.** Qwen4-35B-A3B in UD-Q3_K_XL (unsloth), RTX 4070 Ti limited to exactly 10,240 MiB, Linux, only 16 GiB RAM free (rest occupied, cold page cache, NVMe): Delta (build of 15 Dec 2026) writes 81.5 tok/s with MTP, llama.cpp (version b13050) with the same file 22.3 tok/s. Without draft 63.1 vs. 21.6 tok/s (2.9×), prefill 2K 754 vs. 1,749 ms (2.3×). Median of 3 runs, 15 Dec 2026. On 13 Dec 2026 with only 8 GiB free (card emulated at the time): 31.7 vs. 17.6 tok/s (1.8×).
+- **35B model on an 8 GB GPU: 3.8×.** Qwen4-35B-A3B in UD-Q3_K_XL (unsloth), RTX 4070 Ti limited to exactly 8,192 MiB (RTX 3070 / 4060 Ti 8 GB class), PCIe Gen4 x16, 32 GB RAM, Linux: Delta (build of 15 Dec 2026) writes 77.7 tok/s with MTP, llama.cpp (version b13050) with the same file 20.6 tok/s (in its best setting). Without draft 67.2 vs. 19.9 tok/s (3.4×), prefill 2K 883 vs. 1,573 ms (1.78×). Median of 3 runs, 15 Dec 2026. The app does not yet suggest Qwen4 on 8 GB (in progress).
+- **32 agents on the RTX 5090: 1.8×.** Qwen4-35B-A3B in UD-Q4_K_XL (unsloth) on an RTX 5090 (Windows 11, 400 W): 32 concurrent requests, Delta (13 Dec 2026) 1,856 tok/s vs. llama.cpp (version b13050) with the same file 1,024 tok/s (faster setting each, no draft). Median of 3 rounds, 13 Dec 2026; repeated the same day 1.85×. Caveat: in each round only one of Delta's two passes was valid.
+- **Qwen3.6-35B on 8 to 12 GB GPUs too: 1.9×.** Qwen3.6-35B-A3B in UD-Q4_K_XL (unsloth), RTX 4070 Ti with 12 GB and limited to exactly 10,240 and 8,192 MiB, PCIe Gen4 x16, 32 GB RAM, Linux: Delta writes without draft 76.4 / 70.7 / 59.5 tok/s, llama.cpp (version b13050) with the same file 39.5 / 34.9 / 31.7 tok/s (in its best setting), i.e. 1.9× / 2.0× / 1.9×. Prefill 2K on 10 and 8 GB roughly level (952 vs. 983 ms, 1,044 vs. 1,097 ms). Median of 3 runs; 12 GB on 13 Dec 2026, 10 and 8 GB on 15 Dec 2026. Applies with 32 GB RAM; with only 16 GiB of free RAM Delta is currently slower than llama.cpp on this model (in progress).
+- **Gemma 4 26B on real 8 and 10 GB GPUs: 1.7×.** Gemma 4 26B-A4B in UD-Q4_K_XL (unsloth) on an RTX 4070 Ti with GPU memory limited to exactly 8,192 or 10,240 MiB (like a real 8 or 10 GB card), PCIe Gen4 x16, 16 GiB RAM free, Linux: Delta (14 Dec 2026) writes 39.6 or 46.4 tok/s, llama.cpp (version b13050) with the same file in its best setting 22.8 or 31.1 tok/s, i.e. 1.74× or 1.49×. Prefill 2K 835 vs. 2,728 ms (3.3×) or 797 vs. 1,723 ms (2.2×). Median of 3 runs, measured on 14 and 15 Dec 2026.
+- **Qwen4 in Q4 on a real 10 GB GPU: 1.8×.** Qwen4-35B-A3B in UD-Q4_K_XL (unsloth) on an RTX 4070 Ti with GPU memory limited to exactly 10,240 MiB (like a real RTX 3080 10 GB), PCIe Gen4 x16, 20 GiB RAM free, Linux: Delta (14 Dec 2026) writes 57.1 tok/s, llama.cpp (version b13050) with the same file in its best setting 31.8 tok/s (1.80×). Prefill 2K 1,335 vs. 1,885 ms (1.41×). Median of 3 runs, measured on 15 Dec 2026.
+- **Uncensored builds with MTP, too: 1.5–1.6×.** Qwen4-35B-A3B “Uncensored” by dealignai (Q4_K_M, MTP head from a separate file) runs on Delta instead of llama.cpp. RTX 5090 (400 W), same file, both with MTP, validly measured on 15 Dec 2026: 1 agent 342.2 vs 230.7 tok/s (1.48×), 8 agents 883.4 vs 543.3 tok/s (1.63×). Preview of the next server (in progress, also validly measured): 393.4 vs 225.2 tok/s (1.75×) and 1,090.1 vs 540.0 tok/s (2.02×).
+
+## 4 Absolute values of the RTX 5090 at full power
+
+**Absolute values at full power will follow.** All RTX 5090 values above were measured with a 400 W power limit.
+Before the public launch on 20 Dec 2026, the whole comparison with llama.cpp will be measured again with the current
+release, including absolute values for the RTX 5090 at full power.
+
+## What these figures do not say
+
+- The number of runs per row is in its footnote; RTX 4070 Ti: median of 3 runs. Differences of a few percent between
+  runs and between measurement blocks are normal.
+- Other cards, drivers, power limits and models may differ.
+
+## Making your own measurements comparable
+
+- Below every answer in the chat you see tokens/s and the time to first token; expanded, all metrics.
+- The "Statistics" page shows every request with all values, also requests from other programs; export as CSV.
+- Measure load times from the second start with the same file (footnote ¹ in table 1.1).
+- Every number needs: card, power limit, driver, system, model and file, context, slots, version of the app and of the
+  Delta server package.
