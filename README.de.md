@@ -322,6 +322,27 @@ ist Delta in 15 vorn, in einer gleichauf (Prefill 128K), und in einer liegt Basa
 
 ² Hier liegt Basalt vorn: 2,06 statt 2,14 s (Faktor 0,96×); die Spannen der drei Läufe überlappen nicht.
 
+### ⚡ Volle Leistung · 600 W
+
+Nur Delta HydraGen: die RTX 5090 ohne Leistungsgrenze (600 W) gegen dieselbe Messung mit 400 W, gemessen am
+18.12.2026 mit dem Server von 0.1.0-beta.8, Median aus 3 Läufen. Die Vergleiche mit llama.cpp und Basalt oben gelten
+mit 400 W.
+
+| Disziplin | 600 W | 400 W | Gewinn |
+|---|---:|---:|---|
+| Prefill 16K (Tok/s) | 21 348 | 17 790 | `███████░░░` +20 % |
+| Prefill 16K: Zeit bis zum ersten Token (ms) | 790 | 945 | `███████░░░` +20 % |
+| Prefill 64K (Tok/s) | 19 966 | 15 729 | `█████████░` +27 % |
+| Prefill 128K (Tok/s) | 18 709 | 15 455 | `███████░░░` +21 % |
+| Fertige Antwort 64K → 512 Tokens (s) | 4,38 | 5,18 | `██████░░░░` +18 % |
+| 16 Agents gleichzeitig (Tok/s) | 1 887 | 1 706 | `████░░░░░░` +11 % |
+| 32 Agents gleichzeitig (Tok/s) | 2 107 | 1 892 | `████░░░░░░` +11 % |
+| Schreiben, 1 Agent, mit Entwurf (Tok/s) | 485,1 | 477,7 | `█░░░░░░░░░` +2 % |
+
+Gewinn = wie viel schneller mit 600 W als mit 400 W; bei Zeiten (ms, s) die Zeit mit 400 W geteilt durch die mit 600 W.
+Volle Leistung lohnt sich vor allem im Prefill (+5 bis +27 %) und bei vielen Agents (+11 %); ein Agent und 8 Agents
+gewinnen nur 1 bis 2 %. Laden steht nur mit 400 W da. Alle 19 Zeilen: [Messwerte, Abschnitt 4](BENCHMARKS.de.md#4-absolute-werte-der-rtx-5090-bei-voller-leistung).
+
 **Neu**
 
 - **Vorgabe-Modell ganz auf der Karte: ≈ 450 Tok/s.** Qwen4-35B-A3B Uncensored von huihui-ai (UD-IQ4_XS) auf einer

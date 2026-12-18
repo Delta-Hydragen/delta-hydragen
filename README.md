@@ -300,6 +300,27 @@ in one (prefill 128K), and Basalt is ahead in one (finished answer 16K, 0.96×).
 
 ² Basalt is ahead here: 2.06 instead of 2.14 s (factor 0.96×); the ranges of the three runs do not overlap.
 
+### ⚡ Full power · 600 W
+
+Delta HydraGen only: the RTX 5090 without a power limit (600 W) against the same measurement at 400 W, measured on
+18 Dec 2026 with the server of 0.1.0-beta.8, median of 3 runs. The comparisons with llama.cpp and Basalt above apply
+at 400 W.
+
+| Discipline | 600 W | 400 W | Gain |
+|---|---:|---:|---|
+| Prefill 16K (tok/s) | 21,348 | 17,790 | `███████░░░` +20 % |
+| Prefill 16K: time to first token (ms) | 790 | 945 | `███████░░░` +20 % |
+| Prefill 64K (tok/s) | 19,966 | 15,729 | `█████████░` +27 % |
+| Prefill 128K (tok/s) | 18,709 | 15,455 | `███████░░░` +21 % |
+| Finished answer 64K → 512 tokens (s) | 4.38 | 5.18 | `██████░░░░` +18 % |
+| 16 agents at once (tok/s) | 1,887 | 1,706 | `████░░░░░░` +11 % |
+| 32 agents at once (tok/s) | 2,107 | 1,892 | `████░░░░░░` +11 % |
+| Writing, 1 agent, with draft (tok/s) | 485.1 | 477.7 | `█░░░░░░░░░` +2 % |
+
+Gain = how much faster at 600 W than at 400 W; for times (ms, s) the 400 W time divided by the 600 W time.
+Full power pays off above all in prefill (+5 to +27 %) and with many agents (+11 %); one agent and 8 agents gain only
+1 to 2 %. Loading is shown at 400 W only. All 19 rows: [Benchmarks, section 4](BENCHMARKS.md#4-absolute-values-of-the-rtx-5090-at-full-power).
+
 **New**
 
 - **Default model fully on the GPU: ≈ 450 tok/s.** Qwen4-35B-A3B Uncensored by huihui-ai (UD-IQ4_XS) on an RTX 5090
