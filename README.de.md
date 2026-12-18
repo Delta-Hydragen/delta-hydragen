@@ -60,13 +60,19 @@ braucht Delta kein Internet.
 
 | | |
 | --- | --- |
-| Betriebssystem | Windows 10 oder 11, 64 Bit (x64). Linux x86_64; Installation geprüft mit Ubuntu 22.04, 24.04 und 26.04. Kein macOS. |
+| Betriebssystem | Windows 10 oder 11, 64 Bit (x64). Linux x86_64; Installation geprüft mit Ubuntu 22.04, 24.04 und 26.04. Noch kein macOS, siehe [Geplant](#geplant). |
 | Grafikkarte | NVIDIA GeForce RTX 30, RTX 40 oder RTX 50 (Compute Capability 8.6, 8.9 oder 12.0) sowie die Profikarten derselben Generationen (z. B. RTX A4000, RTX 6000 Ada). Nicht unterstützt sind z. B. RTX 20, A100, H100 und GB10. Ohne passende Karte startet die App, aber kein Modell. |
 | Grafiktreiber | NVIDIA ab 580.88 (Windows) bzw. ab 580.65.06 (Linux), also Treiberreihe 580 oder neuer. Ein CUDA Toolkit brauchst du nicht. Die App prüft den Treiber und sagt, was zu tun ist. |
 | Grafikspeicher | Hängt vom Modell ab. Kleine Modelle (Qwen3.5-2B bis 9B) laufen schon auf Karten mit 8 GB. Das grosse Qwen4-35B-A3B läuft auf kleineren Karten in der kompakten Fassung (Q3). Qwen3.8-27B und Gemma 4 31B brauchen rund 24 GB. Die App rechnet für jede Datei, ob sie passt. |
 | Arbeitsspeicher | 16 GB reichen für kleine Modelle. Für Qwen4-35B-A3B 32 GB: Teile des Modells liegen dann im Arbeitsspeicher. Volles Tempo ab rund 26 GiB frei; bei 22 bis 26 GiB frei etwa ein Viertel langsamer. |
 | Platte | Je Modell 1,3 GB (Qwen3.5-2B) bis rund 37 GB (Qwen4-35B-A3B mit Bildteil). Dazu das Programm: unter Windows rund 380 MB, und rund 550 MB für llama.cpp, die die App nach der Installation im Hintergrund lädt. Eine SSD lädt Modelle deutlich schneller. |
 | Internet | Für Modell-Downloads, die Suche auf Hugging Face, die Websuche im Chat, die Update-Prüfung und unter Windows 10 einmal für WebView2. Chats selbst brauchen kein Internet. |
+
+## Geplant
+
+- **Weitere Plattformen, noch ohne Termin:** Apple Silicon (Mac), AMD-Grafikkarten und Intel-Grafikkarten sind
+  geplant. Heute läuft Delta HydraGen auf NVIDIA RTX 30, 40 und 50 unter Windows und Linux.
+- Ist die Systemsprache keine Sprache der App, startet die App auf Englisch statt auf Deutsch. (Die Sprache oder «Wie das System» lässt sich schon heute in den Einstellungen wählen.)
 
 ## Herunterladen und installieren
 
@@ -409,17 +415,14 @@ Weitere Stärken, jede mit ihren Bedingungen: [Messwerte](BENCHMARKS.de.md).
 Das Wichtigste; die ganze Liste steht unter [Bekannte Grenzen](KNOWN_LIMITATIONS.de.md).
 
 - Die Windows-Programme sind noch nicht signiert, daher die Warnung von SmartScreen beim Installieren.
-- Nur NVIDIA-Karten der Reihen RTX 30, 40 und 50 (und die Profikarten dieser Generationen); kein macOS.
+- Nur NVIDIA-Karten der Reihen RTX 30, 40 und 50 (und die Profikarten dieser Generationen). macOS, AMD und Intel
+  noch nicht – geplant (siehe [Geplant](#geplant)).
 - Delta hält ein Modell zur gleichen Zeit; ein Wechsel startet den Server neu.
 - Modelle mit «Nicht optimiert» laufen über llama.cpp und sind langsamer als optimierte. Gemma 4 läuft in der App
   derzeit über llama.cpp.
 - Ohne Werkzeuge bleibt nur Qwen3.6-12B.
 - Das Tempo in den Listen ist eine Schätzung aus der Messung beim ersten Start.
 - Die Sprachen ausser Deutsch und Englisch hat ein KI-Modell übersetzt; Hinweise auf holprige Stellen helfen.
-
-## Geplant
-
-- Ist die Systemsprache keine Sprache der App, startet die App auf Englisch statt auf Deutsch. (Die Sprache oder «Wie das System» lässt sich schon heute in den Einstellungen wählen.)
 
 ## Dokumente, Lizenz, Kontakt
 

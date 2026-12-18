@@ -8,8 +8,9 @@ Delta HydraGen 0.1.0-beta.8 ist eine Vorabversion. Das hier ist bekannt; Rückme
 ## Hardware und System
 
 - Nur NVIDIA-Grafikkarten mit Compute Capability 8.6, 8.9 oder 12.0 (RTX 30, RTX 40, RTX 50 und die Profikarten dieser
-  Generationen). Ohne passende Karte startet die App, aber kein Modell.
-- Nur Windows (x64) und Linux (x86_64); kein macOS. Unter Linux ist die Installation mit Ubuntu 22.04, 24.04 und 26.04
+  Generationen). Ohne passende Karte startet die App, aber kein Modell. AMD- und Intel-Grafikkarten gehen noch
+  nicht – geplant, siehe [Ausblick](#ausblick).
+- Nur Windows (x64) und Linux (x86_64); macOS noch nicht – geplant, siehe [Ausblick](#ausblick). Unter Linux ist die Installation mit Ubuntu 22.04, 24.04 und 26.04
   geprüft, mit anderen Distributionen nicht.
 - Rechner mit mehreren Karten: Die Rechnung, ob ein Modell passt, nimmt die grösste Karte, nicht unbedingt die, auf
   der das Modell startet.
@@ -113,3 +114,4 @@ Hier sind Rückmeldungen besonders willkommen:
 
 - Ist die Systemsprache keine Sprache der App, startet die App auf Englisch statt auf Deutsch. (Die Sprache oder «Wie das System» lässt sich schon heute in den Einstellungen wählen.)
 - NVFP4 für RTX 50 folgt nach 0.1.0.
+- Apple Silicon (Mac), AMD-Grafikkarten und Intel-Grafikkarten sind geplant, noch ohne Termin.
