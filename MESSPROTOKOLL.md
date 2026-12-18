@@ -1,0 +1,152 @@
+# Measurement protocol
+
+[Deutsch](MESSPROTOKOLL.de.md) · [Benchmarks](MESSWERTE.md) · [Raw data](ROHDATEN.md)
+
+How the figures in [MESSWERTE.md](MESSWERTE.md) were measured. All comparisons use the RTX 5090 with a **400 W power
+limit**. Absolute values at full power will follow.
+
+## 1 Hardware and system
+
+**Windows machine (table 1.1)**
+
+| Part | Value |
+|---|---|
+| CPU | AMD Ryzen 9 9950X3D2 (16 cores) |
+| RAM | 189 GB |
+| GPU | NVIDIA GeForce RTX 5090 (32 GB) |
+| Power limit | 400 W, checked for every run |
+| Driver | 621.40 |
+| System | Windows 11 Pro (build 26300) |
+| Display | connected to the same RTX 5090 (as for most users) |
+
+**Linux machine (table 1.2)**
+
+| Part | Value |
+|---|---|
+| GPU | NVIDIA GeForce RTX 4070 Ti (12 GB) |
+| RAM | 122 GB |
+| System | Linux (Ubuntu) |
+
+## 2 Programs
+
+| Program | Version |
+|---|---|
+| Delta HydraGen server, "Delta server of 14 Dec 2026" | server of Delta HydraGen 0.1.0-beta.5, measured on 14 Dec 2026 |
+| Delta HydraGen server, "Delta server of 14 Dec 2026, evening build" | newer build of the same day (only the row "8 agents") |
+| Delta HydraGen server, "Delta server of 12 Dec 2026" | server package of Delta HydraGen 0.1.0-beta.1 (Windows and Linux), measured on 12 Dec 2026 |
+| llama.cpp | release b13050 (7 Dec 2026), own build with CUDA |
+
+The server shipped with 0.1.0-beta.8 has not been measured for this table yet.
+
+## 3 Model and files
+
+| | |
+|---|---|
+| Model | Qwen4-35B-A3B (MoE) |
+| Source | Hugging Face, `unsloth/Qwen4-35B-A3B-GGUF` (Apache-2.0) |
+| Quantisation | UD-Q4_K_XL (GGUF) |
+| File, part 1 | `Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf`, 24,719,106,144 bytes, sha256 `c70ce391c1a6bb464837e52c5c5648292cb48b7ab38fb01b2238ed0676b97cb8` |
+| File, part 2 | `Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf`, 11,520,258,240 bytes, sha256 `419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4` |
+| Total | 36,239,364,384 bytes |
+| Downloaded | 4 Dec 2026, checksums matched the values published on Hugging Face |
+
+Both programs read **the same file**. The MTP draft head is part of this file; Delta and llama.cpp (with
+`--spec-type draft-mtp`) both use it. No separate draft file.
+
+## 4 Command lines
+
+Paths, host and port are left out. `<model>` is part 1 of the file above; part 2 is loaded automatically.
+
+**Delta HydraGen (RTX 5090):** default settings, only slots (`-np`) and context (`-c`, per slot) are set:
+
+```
+delta-hydragen-server serve --model <model> --device cuda:0 -np <slots> -c <context>
+```
+
+**llama.cpp b13050 (RTX 5090):** common flags for every row:
+
+```
+llama-server -m <model> -ngl 999 -fa on -ctk f16 -ctv f16 --cache-ram 0 --ctx-checkpoints 0 \
+  --lazy-mode auto -ot per_layer_token_embd=CPU -ub 4096 -b 4096 -np <slots> -c <context> [--no-kv-unified] [--spec-type draft-mtp]
+```
+
+`--spec-type draft-mtp` is the arm "with draft" (MTP). In llama.cpp `-c` is the total for all slots; with several
+slots `--no-kv-unified` gives each slot its own share.
+
+**Slots and context per row (measured on 14 Dec 2026):**
+
+| Row | Delta HydraGen | llama.cpp |
+|---|---|---|
+| Prefill 512 / 2K / 8K, 16K, 16K new text | `-np 1 -c 34816` | `-np 1 -c 34816` |
+| Prefill 64K, writing after 64K, finished answer 64K | `-np 1 -c 66560` | `-np 1 -c 66560` (finished answer 64K: better arm) |
+| Finished answer 16K → 1024 | `-np 1 -c 17408` | `-np 1 -c 17408 --spec-type draft-mtp` |
+| Writing, 1 agent | `-np 1 -c 4096` | `-np 1 -c 4096 --spec-type draft-mtp` |
+| 8 agents | `-np 8 -c 2688` | `-np 8 -c 21504 --no-kv-unified` (better arm: without draft) |
+| 16 agents | `-np 16 -c 2688 --entwurf aus` (footnote ² in MESSWERTE.md) | `-np 16 -c 43008 --no-kv-unified` (better arm: without draft) |
+
+The full command line of every run is in [`ROHDATEN_rtx5090_2026-12-14_runs.csv`](ROHDATEN_rtx5090_2026-12-14_runs.csv).
+The rows measured on 12 Dec 2026 used the same llama.cpp flags and Delta with its default settings.
+
+**RTX 4070 Ti, Linux (12 Dec 2026):**
+
+```
+Delta HydraGen:  -c 20480, 1 slot, --entwurf mtp --reserve 256
+llama.cpp:       -ngl 99 -fa on -b 2048 -ub 2048 --spec-type draft-mtp --n-cpu-moe 29, -c 20480, 1 slot
+```
+
+## 5 Workloads
+
+The same measuring client sends identical requests over the HTTP API to both servers.
+
+| Row | Workload |
+|---|---|
+| Load to first answer | from starting the server to the first finished answer; "warm" = model file already in the system file cache, "cold" from the second start with the same file |
+| Prefill N | prompt of N tokens, prompt processing speed in tokens/s; "time to first token" for 16K |
+| Prefill 16K, new text | each run with different text sections, so nothing can be reused from earlier prompts |
+| Prefill 16K after restart, file not cached | file cache emptied and server restarted before the request |
+| Finished answer 16K → 1024 | 16K-token prompt, answer of 1024 tokens, time until the answer is complete |
+| Finished answer 64K → 512 | 64K-token prompt, answer of 512 tokens |
+| Writing, 1 agent | generation speed; four kinds of text (conversation, structured output, prose, code), one prompt each, temperature 0, 256 tokens; geometric mean over the four kinds |
+| 8 / 16 / 32 agents | 8, 16 or 32 requests at the same time; total tokens/s; geometric mean over two kinds of text |
+
+## 6 Procedure
+
+- **Order:** both programs alternately in the pattern A B B A A B (for several arms extended in the same way), each run
+  with a fresh server start.
+- **Number of runs:**
+  - rows measured on 14 Dec 2026 (including the evening build): 3 valid runs per program; the table shows the median;
+  - rows measured on 12 Dec 2026: one run per cell ("preliminary");
+  - RTX 4070 Ti (Linux): median of 3 runs.
+- **Better arm:** for "finished answer 64K" and for several agents llama.cpp is measured with and without draft, and
+  its better arm counts. For writing with one agent and for "finished answer 16K" both programs use the draft.
+- **Measuring windows:** 14 Dec 2026, 14:24–16:15 and 17:33–17:39 (row "8 agents"); 12 Dec 2026 from 00:15, 32 agents
+  from 01:45 (CET).
+- **Factor:** computed from the unrounded medians; > 1 means Delta ahead.
+
+## 7 Validity rules
+
+A run counts only if these rules hold; otherwise it is repeated:
+
+- power limit 400 W at the start of the run;
+- the measuring client runs on reserved CPU cores, and the load on these cores does not change during the run;
+- the GPU memory used by other programs (mainly the display) is checked before each cell and recorded for every run;
+  above about 2.7 GB the measurement waits;
+- in cells with draft, Delta must really use the draft (the MTP draft must not yield); otherwise the cell has no value
+  or is measured explicitly without draft and labelled so (16 agents);
+- with several agents, all requests must be served at the same time (otherwise no value: 32 agents);
+- a value below half of the other program's value is treated as disturbed and repeated.
+
+## 8 Known disturbances and limits
+
+- **Display on the same card.** Other programs used 1.3–2.2 GB of GPU memory on 12 Dec and 1.6–1.8 GB on 14 Dec. This
+  is why Delta writes without draft at 16 agents and serves only 24 of 32 requests at once at 32 agents.
+- **Prefill 128K (12 Dec 2026):** GPU memory used by other programs about 2.5 GB in total for both programs.
+- **Repeated runs on 12 Dec 2026:** several first runs were invalid (load on the measurement cores changed) or
+  implausibly low (llama.cpp 128K) and were repeated; only the repetitions count.
+- **Rows of 12 Dec 2026** are single runs; values may move by a few percent in the full measurement.
+- **Power limit:** all comparisons at 400 W. Absolute values at full power will follow.
+
+## 9 Raw data
+
+[`ROHDATEN.md`](ROHDATEN.md) contains every valid run of the rows measured on 14 Dec 2026 and the single runs of the rows
+measured on 12 Dec 2026, cleaned of local paths and internal identifiers.

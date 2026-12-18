@@ -1,0 +1,7 @@
+date,cell,unit,delta_hydragen,llama_cpp,llama_cpp_arm,factor,runs_per_cell,power_limit_w,other_programs_on_gpu_mib_before_cell,note
+2026-12-12,Cold load to first answer,s,5.58,11.28,no draft,2.021,1,400,1794,from the second start with the same file (checksums already stored)
+2026-12-12,Warm load to first answer,s,3.81,8.89,no draft,2.336,1,400,1794,
+2026-12-12,Prefill 16K after restart (file not cached),tok/s,10077.9,7230.1,no draft,1.394,1,400,2029,first run of both programs invalid (load on the measurement cores changed) and repeated
+2026-12-12,Prefill 16K after restart: start to answer,s,7.19,13.57,no draft,1.888,1,400,2029,same runs as the row above
+2026-12-12,Prefill 128K,tok/s,15147.9,10445.0,no draft,1.450,1,400,1997,GPU memory used by other programs brought to about 2.5 GB in total for both programs (2540 / 2544 MiB); first llama.cpp run below half of the Delta value and repeated
+2026-12-12,32 agents at once,tok/s,,1036.6,no draft,,1,400,1284,no Delta value: with the display on the card Delta served only 24 of 32 requests at once; llama.cpp with MTP draft: 628.3 tok/s
