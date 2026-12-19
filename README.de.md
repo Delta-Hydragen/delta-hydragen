@@ -14,6 +14,11 @@
 > **Vorabversion 0.1.0-beta.9.** Diese Version ist zum Testen vor der Veröffentlichung von 0.1.0. Es fehlt noch
 > einiges, und es kann Fehler geben: [Bekannte Grenzen](KNOWN_LIMITATIONS.de.md).
 
+> [!TIP]
+> **Videos** auf dem YouTube-Kanal Delta-HydraGen: [Vergleich in Echtzeit mit llama.cpp](https://youtu.be/qtUHvmyrl28) ·
+> [Übersicht (46 s)](https://youtu.be/CiFihmaVOeI) · [Erklärvideo: Modell zu gross für die Grafikkarte](https://youtu.be/-hrjBAUqE28)
+> (zweite Grafikkarte ab 0.1.0-beta.10)
+
 1. [Was ist Delta HydraGen?](#was-ist-delta-hydragen)
 2. [Systemanforderungen](#systemanforderungen)
 3. [Herunterladen und installieren](#herunterladen-und-installieren)
