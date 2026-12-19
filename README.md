@@ -417,7 +417,9 @@ The most important ones; the full list is in [Known limitations](KNOWN_LIMITATIO
 - [Changelog](CHANGELOG.md)
 - [License](LICENSE)
 
-**License.** See [LICENSE](LICENSE). Models are not included; their own licenses apply. Third-party components and
+**License.** Free of charge for private, non-commercial use, for research and teaching, and for non-profit
+organisations in their non-commercial work; any commercial use needs a license (swissgiant@deltahydragen.com).
+The terms are in [LICENSE](LICENSE). Models are not included; their own licenses apply. Third-party components and
 their licenses are listed in the app under “About Delta HydraGen”.
 
 **Contact.** Bugs and wishes preferably as an issue ([Feedback](FEEDBACK.md)). Otherwise by email to

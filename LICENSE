@@ -1,64 +1,124 @@
-Delta HydraGen – License / Lizenz
+Delta HydraGen – Lizenz / License
 
-PLACEHOLDER – pre-release for testing only, license to follow at launch (20 December 2026).
-PLATZHALTER – Vorabversion nur zum Testen, Lizenz folgt zum Launch (20.12.2026).
+Version 1.0, 19.12.2026
+Version 1.0, 19 December 2026
 
-English: part B (below part A). Deutsch: Teil A.
+Copyright (c) 2026 Kohler Consulting, Walzenhausen, Schweiz / Switzerland (UID CHE-460.395.833). Alle Rechte vorbehalten. All rights reserved.
+
+Deutsch: Teil A. English: part B.
 
 ================================================================================
 A. DEUTSCH
 ================================================================================
 
-PLATZHALTER – Vorabversion nur zum Testen, Lizenz folgt zum Launch (20.12.2026).
+Version 1.0, 19.12.2026
 
-© 2026 Kohler Consulting, Walzenhausen, Schweiz (UID CHE-460.395.833). Alle Rechte vorbehalten.
+Lizenzgeber: Kohler Consulting (Einzelunternehmen), Moos 689, 9428 Walzenhausen, Schweiz
+UID: CHE-460.395.833
+Kontakt für kommerzielle Lizenzen: swissgiant@deltahydragen.com
 
-Diese Vorabversion von Delta HydraGen ist nur zum Testen überlassen. Die Lizenz erscheint
-zum Launch mit Version 0.1.0 am 20.12.2026.
+1. Gegenstand
+   Diese Lizenz gilt für die Programme «Delta HydraGen» und «Delta HydraGen Server» in
+   ausführbarer Form, mit Installationsprogrammen und Begleitdateien (zusammen «Software»).
+   Quellcode ist nicht Teil der Software.
 
-Modelle (Gewichte von KI-Modellen) sind nicht Teil von Delta HydraGen; für sie gelten ihre
-eigenen Lizenzen. Die Komponenten Dritter und ihre Lizenzen stehen in den Dateien
-THIRD_PARTY_NOTICES, in der App unter «Über Delta HydraGen».
+2. Kostenlose Nutzung
+   Die Software darf kostenlos genutzt werden:
+   a) privat, für nicht kommerzielle Zwecke;
+   b) für Forschung und Lehre;
+   c) durch gemeinnützige Organisationen (Non-Profits) für ihre nicht kommerzielle Tätigkeit.
 
-Kontakt: swissgiant@deltahydragen.com
+3. Kommerzielle Nutzung
+   Jede kommerzielle Nutzung braucht eine eigene Lizenz des Lizenzgebers.
+   Anfragen an: swissgiant@deltahydragen.com.
 
---------------------------------------------------------------------------------
-Nur zur Information – nicht Teil der Lizenzbedingungen oben
---------------------------------------------------------------------------------
+4. Weitergabe
+   Die Software darf nur unverändert weitergegeben werden, zusammen mit dieser Lizenz und den
+   Hinweisen zu Komponenten Dritter (THIRD_PARTY_NOTICES).
 
-Geplantes Lizenzmodell:
+5. Rückübersetzung
+   Die Software darf weder zurückübersetzt (dekompiliert) noch disassembliert noch auf andere
+   Weise zurückentwickelt werden, soweit das Gesetz es nicht zwingend erlaubt.
 
-- Gratis für private Nutzung, Forschung, Lehre und Ausbildung sowie für Non-Profit-Organisationen.
-- Unternehmen brauchen eine Lizenz.
+6. Modelle
+   Modelle (Gewichte von KI-Modellen) sind nicht enthalten. Für Modelle, die Nutzer selbst laden
+   und verwenden, gelten deren eigene Lizenzen.
 
-Die verbindlichen Lizenzbedingungen erscheinen zum Launch mit Version 0.1.0.
-Fragen zur Lizenz: swissgiant@deltahydragen.com
+7. Komponenten Dritter
+   Die Software enthält Komponenten Dritter. Für sie gelten deren eigene Lizenzen; sie stehen in
+   den Dateien THIRD_PARTY_NOTICES, in der App unter «Über Delta HydraGen». Soweit diese Lizenzen
+   etwas anderes bestimmen, gehen sie dieser Lizenz für die jeweilige Komponente vor.
+
+8. Keine Gewährleistung
+   Die Software wird bereitgestellt, wie sie ist. Jede Gewährleistung ist ausgeschlossen, soweit
+   das Gesetz es zulässt.
+
+9. Recht und Gerichtsstand
+   Es gilt schweizerisches Recht. Gerichtsstand ist der Sitz des Lizenzgebers (Walzenhausen AR, Schweiz).
+
+10. Rechtsnachfolge
+   Der Lizenzgeber darf seine Rechte und Pflichten aus dieser Lizenz ohne Zustimmung der
+   Lizenznehmer auf einen Rechtsnachfolger übertragen, zum Beispiel auf eine Gesellschaft, die
+   das Geschäft übernimmt. Bestehende Lizenzen gelten unverändert weiter.
+
+11. Sprache
+   Diese Lizenz liegt auf Deutsch und Englisch vor. Bei Abweichungen gilt die deutsche Fassung.
 
 ================================================================================
 B. ENGLISH
 ================================================================================
 
-PLACEHOLDER – pre-release for testing only, license to follow at launch (20 December 2026).
+Version 1.0, 19 December 2026
 
-© 2026 Kohler Consulting, Walzenhausen, Switzerland (UID CHE-460.395.833). All rights reserved.
+Licensor: Kohler Consulting (sole proprietorship), Moos 689, 9428 Walzenhausen, Switzerland
+UID: CHE-460.395.833
+Contact for commercial licenses: swissgiant@deltahydragen.com
 
-This pre-release of Delta HydraGen is provided for testing only. The license will be
-published at the launch with version 0.1.0 on 20 December 2026.
+1. Subject
+   This license applies to the programs "Delta HydraGen" and "Delta HydraGen Server" in
+   executable form, including installers and accompanying files (together the "Software").
+   Source code is not part of the Software.
 
-Models (weights of AI models) are not part of Delta HydraGen; their own licenses apply.
-The third-party components and their licenses are listed in the THIRD_PARTY_NOTICES files
-and in the app under "About Delta HydraGen".
+2. Free use
+   The Software may be used free of charge:
+   a) privately, for non-commercial purposes;
+   b) for research and teaching;
+   c) by non-profit organizations for their non-commercial activities.
 
-Contact: swissgiant@deltahydragen.com
+3. Commercial use
+   Any commercial use requires a separate license from the Licensor.
+   Requests to: swissgiant@deltahydragen.com.
 
---------------------------------------------------------------------------------
-For information only – not part of the license terms above
---------------------------------------------------------------------------------
+4. Redistribution
+   The Software may only be redistributed unmodified, together with this license and the
+   notices on third-party components (THIRD_PARTY_NOTICES).
 
-Planned license model:
+5. Reverse engineering
+   The Software must not be decompiled, disassembled or otherwise reverse engineered, except
+   where mandatory law expressly permits it.
 
-- Free for private use, research, teaching and education, and non-profit organisations.
-- Companies need a license.
+6. Models
+   Models (weights of AI models) are not included. Models that users download and use
+   themselves are subject to their own licenses.
 
-The binding license terms will be published at the launch with version 0.1.0.
-Questions about licensing: swissgiant@deltahydragen.com
+7. Third-party components
+   The Software contains third-party components. They are subject to their own licenses, listed
+   in the THIRD_PARTY_NOTICES files and in the app under "About Delta HydraGen". Where those
+   licenses provide otherwise, they take precedence over this license for the component
+   concerned.
+
+8. No warranty
+   The Software is provided as is. Any warranty is excluded to the extent permitted by law.
+
+9. Governing law and jurisdiction
+   This license is governed by Swiss law. Place of jurisdiction is the registered seat of the
+   Licensor (Walzenhausen AR, Switzerland).
+
+10. Succession
+   The Licensor may transfer its rights and obligations under this license to a legal
+   successor, for example a company that takes over the business, without the consent of the
+   licensees. Existing licenses remain in force unchanged.
+
+11. Language
+   This license is available in German and English. In case of discrepancies, the German
+   version prevails.

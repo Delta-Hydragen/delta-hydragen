@@ -41,7 +41,7 @@ steht unter «Über Delta HydraGen». Alle Änderungen seit der ersten Testfassu
 
 - Die Programme sind noch nicht signiert (SmartScreen-Hinweis unter Windows).
 - Gemma 4 läuft in der App weiter über llama.cpp.
-- Dies ist eine Vorabversion zum Testen. Bis zum Launch mit Version 0.1.0 gilt der Platzhalter in [LICENSE](LICENSE).
+- Dies ist eine Vorabversion zum Testen. Die Lizenzbedingungen stehen in der [Lizenz](LICENSE.de.md) (EULA, Version 1.0).
 
 ## Rückmeldungen
 
