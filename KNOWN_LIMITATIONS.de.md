@@ -16,10 +16,11 @@ Delta HydraGen 0.1.0-beta.9 ist eine Vorabversion. Das hier ist bekannt; Rückme
   der das Modell startet.
 - Das Tempo in den Modelllisten ist eine Schätzung aus der gemessenen Speicherbandbreite bzw. dem Datenblatt. Sind auf
   der Karte schon mehr als 4 GiB belegt, misst der Bench sie nicht.
-- Ab rund 10 GB Belegung der Karte durch andere Programme kann der Start mit einer Meldung abbrechen: Kontext auf
-  131 072 stellen oder das andere Programm schliessen. Mit K/V f16 von Hand im Expertenmodus und rund 14 GB Belegung
-  durch andere Programme kann die Modellliste zudem MTP und ein Tempo versprechen, das das Modell dann nicht erreicht;
-  der Start gelingt trotzdem. Beides soll mit der nächsten Version behoben sein.
+- Belegen andere Programme viel Grafikspeicher, startet der Server mit kleinerem Kontext; die App startet dann einmal
+  mit dem Vorschlag des Servers neu. In seltenen Grenzfällen weicht dabei der schnelle Entwurf (MTP). Mit K/V f16 von
+  Hand im Expertenmodus und rund 14 GB Belegung durch andere Programme kann die Modellliste zudem MTP und ein Tempo
+  versprechen, das das Modell dann nicht erreicht; der Start gelingt trotzdem. Das soll mit der nächsten Version
+  behoben sein.
 
 ## Installation und Updates
 

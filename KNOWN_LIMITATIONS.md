@@ -16,10 +16,10 @@ Delta HydraGen 0.1.0-beta.9 is a pre-release. The following is known; feedback o
   the model starts on.
 - The speed in the model lists is an estimate from the measured memory bandwidth or the datasheet. If more than 4 GiB
   are already used on the card, the benchmark does not measure it.
-- From about 10 GB of the card used by other programs, the start can stop with a message: set the context to 131,072
-  or close the other program. With K/V f16 set by hand in expert mode and about 14 GB used by other programs, the model
-  list may also promise MTP and a speed that the model then does not reach; the start still succeeds. Both are to be fixed
-  in the next version.
+- If other programs use a lot of graphics memory, the server starts with a smaller context; the app then restarts once
+  with the server's suggestion. In rare edge cases the fast drafting (MTP) is dropped. With K/V f16 set by hand in expert
+  mode and about 14 GB used by other programs, the model list may also promise MTP and a speed that the model then does
+  not reach; the start still succeeds. This is to be fixed in the next version.
 
 ## Installation and updates
 
