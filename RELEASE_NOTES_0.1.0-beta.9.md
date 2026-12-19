@@ -40,7 +40,8 @@ Pre-release, 19 December 2026. App and server are updated together; the included
 
 - The programs are not signed yet (SmartScreen notice on Windows).
 - Gemma 4 still runs on llama.cpp in the app.
-- This is a pre-release for testing. The license terms are in [LICENSE](LICENSE) (EULA, version 1.0).
+- This is a pre-release for testing. Until the launch with version 0.1.0, the placeholder in [LICENSE](LICENSE)
+  applies.
 
 ## Feedback
 

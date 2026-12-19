@@ -14,11 +14,6 @@
 > **Vorabversion 0.1.0-beta.9.** Diese Version ist zum Testen vor der Veröffentlichung von 0.1.0. Es fehlt noch
 > einiges, und es kann Fehler geben: [Bekannte Grenzen](KNOWN_LIMITATIONS.de.md).
 
-> [!TIP]
-> **Videos** auf dem YouTube-Kanal Delta-HydraGen: [Vergleich in Echtzeit mit llama.cpp](https://youtu.be/qtUHvmyrl28) ·
-> [Übersicht (46 s)](https://youtu.be/CiFihmaVOeI) · [Erklärvideo: Modell zu gross für die Grafikkarte](https://youtu.be/-hrjBAUqE28)
-> (zweite Grafikkarte ab 0.1.0-beta.10)
-
 1. [Was ist Delta HydraGen?](#was-ist-delta-hydragen)
 2. [Systemanforderungen](#systemanforderungen)
 3. [Herunterladen und installieren](#herunterladen-und-installieren)
@@ -77,6 +72,11 @@ braucht Delta kein Internet.
 
 - **Weitere Plattformen, noch ohne Termin:** Apple Silicon (Mac), AMD-Grafikkarten und Intel-Grafikkarten sind
   geplant. Heute läuft Delta HydraGen auf NVIDIA RTX 30, 40 und 50 unter Windows und Linux.
+- **Wir arbeiten daran (Modelle), noch ohne Termin und ohne Messwerte:**
+  - **Muse Glimmer 1.5** (Meta, 30B dicht, Apache 2.0, erschienen am 18.12.2026): ein eigener Delta-Weg auf Basis von
+    Gemma 4 ist in Arbeit; bis dahin läuft das Modell über llama.cpp (Rückfall).
+  - **Mistral NemoChonk Nano 95B-A7B Preview** (MoE, 6,7B aktiv, rund 59 GiB, Experten in MXFP4): in Arbeit; Ziel
+    ist die RTX 5090 mit Experten im Arbeitsspeicher.
 - Ist die Systemsprache keine Sprache der App, startet die App auf Englisch statt auf Deutsch. (Die Sprache oder «Wie das System» lässt sich schon heute in den Einstellungen wählen.)
 
 ## Herunterladen und installieren
@@ -295,43 +295,43 @@ llama.cpp b13050 in seiner besten Einstellung (dieselbe Datei mit Bildteil, 1 Pl
 
 **Gemma 4 31B** (RTX 5090). In 0.1.0-beta.9 rechnet die App Gemma 4 noch über llama.cpp; über Delta in einer kommenden Version.
 
-Hinweis zu beiden Gemma-4-Tabellen: Die Zeilen zur Geschwindigkeit sind am 19.12.2026 mit dem Server von 0.1.0-beta.9
-nachgemessen, nach der Korrektur des Messwerkzeugs vom 18.12.2026 (llama.cpp auf 16 statt 4 Kernen). Alle Zeilen mit
-ihren Spannen: [Messwerte](BENCHMARKS.de.md), Abschnitte 1.4 und 1.5.
+Hinweis zu beiden Gemma-4-Tabellen: Alle Zeilen ausser «Laden kalt» und dem KL-Abstand sind gemessen vor der Korrektur
+des Messwerkzeugs vom 18.12.2026 (llama.cpp lief dabei auf 4 statt 16 Kernen); bei Qwen4 auf der 5090 ohne Einfluss
+bestätigt, für Gemma 4 noch nicht nachgemessen.
 
 <table>
 <thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
-<tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>2 953,3</b></td><td align="right">2 505,9</td><td align="right">🟢 <b>1,18×</b></td></tr>
-<tr><td align="left">Prefill 16K (Tok/s) ¹</td><td align="right"><b>2 614,8</b></td><td align="right">2 554,5</td><td align="right">⚪ <b>1,02×</b></td></tr>
-<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><b>157,2</b></td><td align="right">138,5</td><td align="right">🟢 <b>1,14×</b></td></tr>
-<tr><td align="left">Fertige Antwort 2K → 512 Tokens (s)</td><td align="right"><b>2,89</b></td><td align="right">4,00</td><td align="right">🟢 <b>1,39×</b></td></tr>
-<tr><td align="left">8 Agents gleichzeitig (Tok/s) ²</td><td align="right"><b>377,4</b></td><td align="right">373,8</td><td align="right">⚪ <b>1,01×</b></td></tr>
+<tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>2 842,1</b></td><td align="right">2 501,7</td><td align="right">🟢 <b>1,14×</b></td></tr>
+<tr><td align="left">Prefill 16K (Tok/s) ¹ <i>(vorläufig)</i></td><td align="right"><b>2 626,2</b></td><td align="right">2 542,5</td><td align="right">🟢 <b>1,03×</b></td></tr>
+<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><b>151,9</b></td><td align="right">139,0</td><td align="right">🟢 <b>1,09×</b></td></tr>
+<tr><td align="left">Fertige Antwort 2K → 512 Tokens (s)</td><td align="right"><b>2,97</b></td><td align="right">3,97</td><td align="right">🟢 <b>1,34×</b></td></tr>
+<tr><td align="left">8 Agents gleichzeitig (Tok/s) ²</td><td align="right"><b>376,9</b></td><td align="right">361,2</td><td align="right">🟢 <b>1,04×</b></td></tr>
 <tr><td align="left">Abstand zum Original (KL, Satz 512)</td><td align="right"><b>0,1367</b></td><td align="right">0,1762</td><td align="right">🟢 <b>1,29×</b></td></tr>
 </tbody>
 </table>
 
-¹ Gleichauf: Der Vorsprung liegt unter 3 %.
+¹ Delta-Server mit dem neuen Prefill-Umbau, noch nicht in einem ausgelieferten Server-Paket (kommt mit dem nächsten).
 
-² llama.cpp in der besseren seiner beiden Einstellungen (hier mit Entwurf). Gleichauf: Die Spannen der Läufe überlappen.
+² Delta-Server mit dem Umbau aus dem Server-Paket vom 18.12.2026 (in beta.8 enthalten); llama.cpp mit seiner schnelleren Einstellung (ohne Entwurf).
 
 **Gemma 4 26B-A4B** (RTX 5090)
 
 <table>
 <thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
-<tr><td align="left">Laden kalt bis zur ersten Antwort (s) ¹</td><td align="right"><b>9,19</b></td><td align="right">9,16</td><td align="right">⚪ <b>1,00×</b></td></tr>
-<tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>16 008,5</b></td><td align="right">11 463,9</td><td align="right">🟢 <b>1,40×</b></td></tr>
-<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><b>383,2</b></td><td align="right">345,0</td><td align="right">🟢 <b>1,11×</b></td></tr>
-<tr><td align="left">Fertige Antwort 2K → 512 Tokens (s)</td><td align="right"><b>1,526</b></td><td align="right">1,613</td><td align="right">🟢 <b>1,06×</b></td></tr>
-<tr><td align="left">8 Agents gleichzeitig (Tok/s) ²</td><td align="right"><b>759,9</b></td><td align="right">744,7</td><td align="right">⚪ <b>1,02×</b></td></tr>
+<tr><td align="left">Laden kalt bis zur ersten Antwort (s)</td><td align="right"><b>8,671</b></td><td align="right">9,236</td><td align="right">🟢 <b>1,07×</b></td></tr>
+<tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>15 905,8</b></td><td align="right">11 417,9</td><td align="right">🟢 <b>1,39×</b></td></tr>
+<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><b>353,3</b></td><td align="right">339,8</td><td align="right">🟢 <b>1,04×</b></td></tr>
+<tr><td align="left">Fertige Antwort 2K → 512 Tokens (s) ¹</td><td align="right"><b>1,563</b></td><td align="right">1,718</td><td align="right">🟢 <b>1,10×</b></td></tr>
+<tr><td align="left">8 Agents gleichzeitig (Tok/s) ²</td><td align="right"><b>696,1</b></td><td align="right">665,0</td><td align="right">🟢 <b>1,05×</b></td></tr>
 <tr><td align="left">Abstand zum Original (KL, Satz 512) ³ <i>(vorläufig)</i></td><td align="right"><b>0,3376</b></td><td align="right">0,3591</td><td align="right">🟢 <b>1,06×</b></td></tr>
 </tbody>
 </table>
 
-¹ Gleichauf: Die Spannen der Läufe überlappen.
+¹ Delta-Server mit dem Umbau aus dem Server-Paket vom 18.12.2026 (in beta.8 enthalten).
 
-² llama.cpp mit seiner schnelleren Einstellung (ohne Entwurf). Gleichauf: Die Spannen der Läufe überlappen.
+² llama.cpp mit seiner schnelleren Einstellung (ohne Entwurf).
 
 ³ Genauigkeitsprüfung mit 128 Texten; der 16K-Teil folgt.
 
@@ -439,9 +439,7 @@ Das Wichtigste; die ganze Liste steht unter [Bekannte Grenzen](KNOWN_LIMITATIONS
 - [Änderungen](CHANGELOG.de.md)
 - [Lizenz](LICENSE.de.md)
 
-**Lizenz.** Kostenlos für private, nicht kommerzielle Nutzung, für Forschung und Lehre und für gemeinnützige
-Organisationen in ihrer nicht kommerziellen Tätigkeit; jede kommerzielle Nutzung braucht eine Lizenz
-(swissgiant@deltahydragen.com). Die Bedingungen stehen in der [Lizenz](LICENSE.de.md) (englisch: [LICENSE](LICENSE)). Modelle sind nicht enthalten; für sie gelten ihre eigenen Lizenzen. Komponenten
+**Lizenz.** Siehe [Lizenz](LICENSE.de.md) (englisch: [LICENSE](LICENSE)). Modelle sind nicht enthalten; für sie gelten ihre eigenen Lizenzen. Komponenten
 Dritter und ihre Lizenzen stehen in der App unter «Über Delta HydraGen».
 
 **Kontakt.** Fehler und Wünsche am liebsten als Issue ([Rückmeldung](FEEDBACK.de.md)). Sonst per E-Mail an

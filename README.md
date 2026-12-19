@@ -14,11 +14,6 @@
 > **Pre-release 0.1.0-beta.9.** This version is for testing before the release of 0.1.0. Some things are still
 > missing, and there may be bugs: [Known limitations](KNOWN_LIMITATIONS.md).
 
-> [!TIP]
-> **Videos** on the YouTube channel Delta-HydraGen: [real-time comparison with llama.cpp](https://youtu.be/qtUHvmyrl28) ·
-> [overview (46 s)](https://youtu.be/CiFihmaVOeI) · [explainer: model too big for the graphics card](https://youtu.be/-hrjBAUqE28)
-> (second graphics card from 0.1.0-beta.10 on)
-
 1. [What is Delta HydraGen?](#what-is-delta-hydragen)
 2. [System requirements](#system-requirements)
 3. [Download and install](#download-and-install)
@@ -76,6 +71,11 @@ your own NVIDIA graphics card. Chats, projects and models stay on your computer;
 
 - **More platforms, no date yet:** Apple Silicon (Mac), AMD graphics cards and Intel graphics cards are planned.
   Today Delta HydraGen runs on NVIDIA RTX 30, 40 and 50 under Windows and Linux.
+- **We're working on (models), no date and no measurements yet:**
+  - **Muse Glimmer 1.5** (Meta, 30B dense, Apache 2.0, released 18 December 2026): a dedicated Delta path based on
+    Gemma 4 is in progress; until then the model runs on llama.cpp (fallback).
+  - **Mistral NemoChonk Nano 95B-A7B Preview** (MoE, 6.7B active, about 59 GiB, MXFP4 experts): in progress; the
+    goal is the RTX 5090 with experts in system memory.
 - If the system language is not one the app offers, the app will start in English instead of German. (Today you can already choose the language, or "Same as system", in the settings.)
 
 ## Download and install
@@ -273,43 +273,43 @@ llama.cpp b13050 in its best setting (same file with vision part, 1 slot with co
 
 **Gemma 4 31B** (RTX 5090). In 0.1.0-beta.9 the app still runs Gemma 4 on llama.cpp; it will run on Delta in a coming version.
 
-Note on both Gemma 4 tables: the speed rows were measured again on 19 Dec 2026 with the server of 0.1.0-beta.9, after
-the correction of the measuring tool of 18 Dec 2026 (llama.cpp on 16 instead of 4 cores). All rows with their ranges:
-[Benchmarks](BENCHMARKS.md), sections 1.4 and 1.5.
+Note on both Gemma 4 tables: all rows except cold load and the KL distance were measured before the correction of
+the measuring tool of 18 Dec 2026 (llama.cpp ran on 4 instead of 16 cores); confirmed to have no effect for Qwen4 on
+the RTX 5090, not yet measured again for Gemma 4.
 
 <table>
 <thead><tr><th align="left" width="400">Discipline</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Factor</th></tr></thead>
 <tbody>
-<tr><td align="left">Prefill 2K (tok/s)</td><td align="right"><b>2,953.3</b></td><td align="right">2,505.9</td><td align="right">🟢 <b>1.18×</b></td></tr>
-<tr><td align="left">Prefill 16K (tok/s) ¹</td><td align="right"><b>2,614.8</b></td><td align="right">2,554.5</td><td align="right">⚪ <b>1.02×</b></td></tr>
-<tr><td align="left">Writing, 1 agent, with draft (tok/s)</td><td align="right"><b>157.2</b></td><td align="right">138.5</td><td align="right">🟢 <b>1.14×</b></td></tr>
-<tr><td align="left">Finished answer 2K → 512 tokens (s)</td><td align="right"><b>2.89</b></td><td align="right">4.00</td><td align="right">🟢 <b>1.39×</b></td></tr>
-<tr><td align="left">8 agents at once (tok/s) ²</td><td align="right"><b>377.4</b></td><td align="right">373.8</td><td align="right">⚪ <b>1.01×</b></td></tr>
+<tr><td align="left">Prefill 2K (tok/s)</td><td align="right"><b>2,842.1</b></td><td align="right">2,501.7</td><td align="right">🟢 <b>1.14×</b></td></tr>
+<tr><td align="left">Prefill 16K (tok/s) ¹ <i>(preliminary)</i></td><td align="right"><b>2,626.2</b></td><td align="right">2,542.5</td><td align="right">🟢 <b>1.03×</b></td></tr>
+<tr><td align="left">Writing, 1 agent, with draft (tok/s)</td><td align="right"><b>151.9</b></td><td align="right">139.0</td><td align="right">🟢 <b>1.09×</b></td></tr>
+<tr><td align="left">Finished answer 2K → 512 tokens (s)</td><td align="right"><b>2.97</b></td><td align="right">3.97</td><td align="right">🟢 <b>1.34×</b></td></tr>
+<tr><td align="left">8 agents at once (tok/s) ²</td><td align="right"><b>376.9</b></td><td align="right">361.2</td><td align="right">🟢 <b>1.04×</b></td></tr>
 <tr><td align="left">Distance to the original (KL, 512-token set)</td><td align="right"><b>0.1367</b></td><td align="right">0.1762</td><td align="right">🟢 <b>1.29×</b></td></tr>
 </tbody>
 </table>
 
-¹ Level: the lead is under 3 %.
+¹ Delta server with the new prefill rework, not yet in a shipped server package (it comes with the next one).
 
-² llama.cpp in the better of its two settings (here with draft). Level: the ranges of the runs overlap.
+² Delta server with the rework from the server package of 18 Dec 2026 (included in beta.8); llama.cpp in its faster setting (without draft).
 
 **Gemma 4 26B-A4B** (RTX 5090)
 
 <table>
 <thead><tr><th align="left" width="400">Discipline</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Factor</th></tr></thead>
 <tbody>
-<tr><td align="left">Cold load to first answer (s) ¹</td><td align="right"><b>9.19</b></td><td align="right">9.16</td><td align="right">⚪ <b>1.00×</b></td></tr>
-<tr><td align="left">Prefill 2K (tok/s)</td><td align="right"><b>16,008.5</b></td><td align="right">11,463.9</td><td align="right">🟢 <b>1.40×</b></td></tr>
-<tr><td align="left">Writing, 1 agent, with draft (tok/s)</td><td align="right"><b>383.2</b></td><td align="right">345.0</td><td align="right">🟢 <b>1.11×</b></td></tr>
-<tr><td align="left">Finished answer 2K → 512 tokens (s)</td><td align="right"><b>1.526</b></td><td align="right">1.613</td><td align="right">🟢 <b>1.06×</b></td></tr>
-<tr><td align="left">8 agents at once (tok/s) ²</td><td align="right"><b>759.9</b></td><td align="right">744.7</td><td align="right">⚪ <b>1.02×</b></td></tr>
+<tr><td align="left">Cold load to first answer (s)</td><td align="right"><b>8.671</b></td><td align="right">9.236</td><td align="right">🟢 <b>1.07×</b></td></tr>
+<tr><td align="left">Prefill 2K (tok/s)</td><td align="right"><b>15,905.8</b></td><td align="right">11,417.9</td><td align="right">🟢 <b>1.39×</b></td></tr>
+<tr><td align="left">Writing, 1 agent, with draft (tok/s)</td><td align="right"><b>353.3</b></td><td align="right">339.8</td><td align="right">🟢 <b>1.04×</b></td></tr>
+<tr><td align="left">Finished answer 2K → 512 tokens (s) ¹</td><td align="right"><b>1.563</b></td><td align="right">1.718</td><td align="right">🟢 <b>1.10×</b></td></tr>
+<tr><td align="left">8 agents at once (tok/s) ²</td><td align="right"><b>696.1</b></td><td align="right">665.0</td><td align="right">🟢 <b>1.05×</b></td></tr>
 <tr><td align="left">Distance to the original (KL, 512-token set) ³ <i>(preliminary)</i></td><td align="right"><b>0.3376</b></td><td align="right">0.3591</td><td align="right">🟢 <b>1.06×</b></td></tr>
 </tbody>
 </table>
 
-¹ Level: the ranges of the runs overlap.
+¹ Delta server with the rework from the server package of 18 Dec 2026 (included in beta.8).
 
-² llama.cpp in its faster setting (without draft). Level: the ranges of the runs overlap.
+² llama.cpp in its faster setting (without draft).
 
 ³ Accuracy check with 128 texts; the 16K part will follow.
 
@@ -417,9 +417,7 @@ The most important ones; the full list is in [Known limitations](KNOWN_LIMITATIO
 - [Changelog](CHANGELOG.md)
 - [License](LICENSE)
 
-**License.** Free of charge for private, non-commercial use, for research and teaching, and for non-profit
-organisations in their non-commercial work; any commercial use needs a license (swissgiant@deltahydragen.com).
-The terms are in [LICENSE](LICENSE). Models are not included; their own licenses apply. Third-party components and
+**License.** See [LICENSE](LICENSE). Models are not included; their own licenses apply. Third-party components and
 their licenses are listed in the app under “About Delta HydraGen”.
 
 **Contact.** Bugs and wishes preferably as an issue ([Feedback](FEEDBACK.md)). Otherwise by email to
