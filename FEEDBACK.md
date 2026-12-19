@@ -2,12 +2,25 @@
 
 [Deutsch](FEEDBACK.de.md)
 
-Thank you for testing. Bugs, questions and wishes about Delta HydraGen 0.1.0-beta.9:
+Thank you for testing. Bugs, questions and wishes about Delta HydraGen:
 
 Please report them as an [issue](../../issues), one issue per topic. Check first whether the topic already exists; if
-so, add to it. Everything you write there is visible to everyone invited to this repository.
+so, add to it. Everything you write there is visible to everyone.
 
 Otherwise you can reach the project at [swissgiant@deltahydragen.com](mailto:swissgiant@deltahydragen.com).
+
+## Discussions
+
+For everything that is not a bug, use the [discussions](../../discussions):
+
+| Category | For |
+| --- | --- |
+| [Announcements](../../discussions/categories/announcements) | New versions and news from the project (only the project posts here). |
+| [Q&A](../../discussions/categories/q-a) | Questions about installing and using Delta HydraGen. |
+| [Ideas](../../discussions/categories/ideas) | Wishes and suggestions for new features. |
+| [Show and tell](../../discussions/categories/show-and-tell) | What you built or measured with Delta HydraGen. |
+
+Security vulnerabilities belong neither in issues nor in discussions: see [SECURITY.md](SECURITY.md).
 
 ## What a good report contains
 

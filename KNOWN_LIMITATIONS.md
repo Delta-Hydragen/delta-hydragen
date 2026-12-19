@@ -2,7 +2,7 @@
 
 [Deutsch](KNOWN_LIMITATIONS.de.md)
 
-Delta HydraGen 0.1.0-beta.9 is a pre-release. The following is known; feedback on it still helps
+Delta HydraGen 0.1.0-beta.10 is a pre-release. The following is known; feedback on it still helps
 ([Feedback](FEEDBACK.md)).
 
 ## Hardware and system
@@ -17,22 +17,23 @@ Delta HydraGen 0.1.0-beta.9 is a pre-release. The following is known; feedback o
 - The speed in the model lists is an estimate from the measured memory bandwidth or the datasheet. If more than 4 GiB
   are already used on the card, the benchmark does not measure it.
 - If other programs use a lot of graphics memory, the server starts with a smaller context; the app then restarts once
-  with the server's suggestion. In rare edge cases the fast drafting (MTP) is dropped. With K/V f16 set by hand in expert
-  mode and about 14 GB used by other programs, the model list may also promise MTP and a speed that the model then does
-  not reach; the start still succeeds. This is to be fixed in the next version.
+  with the server's suggestion. With very tight graphics memory the server starts without the fast drafting (MTP); the check
+  now says so correctly beforehand.
 
+- On Linux, license key and tokens are stored only in a keyring (Secret Service, for example `gnome-keyring`).
+  Without one the app saves the other settings and says what to install.
 ## Installation and updates
 
-- The Windows programs are not signed because there is no certificate yet. Windows therefore shows the SmartScreen
-  warning ([guide](USER_GUIDE.md#1-installing-on-windows)).
+- The Windows programs are signed. For a newly signed program Windows can still show the SmartScreen warning until
+  it knows the program ([guide](USER_GUIDE.md#1-installing-on-windows)).
 - The MSI and the `.deb` do not update themselves; they show a link to the new version.
 
 ## Models
 
 - GGUF files only. The app marks architectures that Delta does not support.
 - One model at a time; switching restarts the server.
-- Models marked “Not optimized” run on the included llama.cpp and are slower than optimized ones. Gemma 4 (31B and
-  26B-A4B) currently runs on llama.cpp in the app.
+- Models marked “Not optimized” run on the included llama.cpp and are slower than optimized ones. Gemma 4 runs on Delta;
+  Gemma 4 now also understands images in Delta (12B, 26B-A4B, 31B).
 - Qwen3.8-27B and Gemma 4 31B need about 24 GB of graphics memory.
 - Qwen3.6-12B gets no tools; all other models in the catalog do.
 - A context you set yourself is limited to what fits safely on the graphics card. If the system memory is not enough
@@ -49,6 +50,10 @@ Delta HydraGen 0.1.0-beta.9 is a pre-release. The following is known; feedback o
   everything fits on the card; several agents at once then write more slowly in total. A single chat is not affected.
   Figures are in the [benchmarks](BENCHMARKS.md).
 - The app does not offer Delta's NVFP4 line for the RTX 50 yet, see [Outlook](#outlook).
+- Gemma 4 26B-A4B on slowly connected cards: with several chats at once after a
+  short prompt llama.cpp is faster (RTX A4000, 4 chats: 56.6 against 91.3 tok/s). With a very large context on cards
+  with 16 GB or less, more experts are in system memory and Delta writes more slowly.
+- With Gemma 4 and an image on cards with little graphics memory the first word comes slightly later than with llama.cpp; the answer as a whole is as fast or faster.
 
 ## Benchmarks
 
@@ -108,6 +113,10 @@ Feedback is especially welcome here:
 
 - Dragging files from Explorer or a file manager into the window.
 - “Choose folder…” and “Open folder” in the installed app, on Linux on a real desktop.
+
+- **Second graphics card (Gemma 4 26B-A4B):** experimental and off by default, switch in the app. It helps
+  only when the first card has very little room for the experts; otherwise Delta stays with one card. Tested on Windows
+  only.
 
 ## Outlook
 

@@ -11,8 +11,12 @@
 > Messwerte) zu Delta HydraGen frühestens dann veröffentlichen.
 
 > [!NOTE]
-> **Vorabversion 0.1.0-beta.9.** Diese Version ist zum Testen vor der Veröffentlichung von 0.1.0. Es fehlt noch
+> **Vorabversion 0.1.0-beta.10.** Diese Version ist zum Testen vor der Veröffentlichung von 0.1.0. Es fehlt noch
 > einiges, und es kann Fehler geben: [Bekannte Grenzen](KNOWN_LIMITATIONS.de.md).
+
+> [!TIP]
+> **Videos** auf dem YouTube-Kanal Delta-HydraGen: [Vergleich in Echtzeit mit llama.cpp](https://youtu.be/qtUHvmyrl28) ·
+> [Übersicht (46 s)](https://youtu.be/CiFihmaVOeI) · [Erklärvideo: Modell zu gross für die Grafikkarte](https://youtu.be/-hrjBAUqE28)
 
 1. [Was ist Delta HydraGen?](#was-ist-delta-hydragen)
 2. [Systemanforderungen](#systemanforderungen)
@@ -56,11 +60,25 @@ braucht Delta kein Internet.
   <img alt="Projektseite mit Chats, Ausgaben und Eingaben" src="images/project-page-de-light.png" width="800">
 </picture>
 
+## Neu in 0.1.0-beta.10
+
+- **Gemma 4 über Delta:** Alle Gemma-4-Modelle laufen in der App jetzt über Deltas eigenen Server; Gemma 4 versteht Bilder jetzt auch in Delta (12B, 26B-A4B, 31B).
+- **Gemma 4 26B-A4B auf langsam angebundenen Karten:** Experten, die nicht auf die
+  Karte passen, rechnet der Prozessor, statt sie für jedes Token zu kopieren; gleiche Antworten. RTX A4000 (PCIe 3.0
+  x4), ein Chat: 1,06–1,46× so schnell wie llama.cpp, auf 10 GB begrenzt 4,4–5,1× schneller als vorher. Mit vier Chats
+  nach kurzem Prompt liegt llama.cpp vorn (0,62×). Bei schneller Anbindung wie auf der RTX 5090 aus.
+- **Zweite Grafikkarte (Windows):** experimentell, ab Werk aus, Schalter in der App; hilft nur, wenn auf der
+  ersten Karte sehr wenig Platz für die Experten bleibt.
+- **Weniger Fehlalarm:** «Grafikspeicher knapp» erscheint nur noch, wenn der Kontext wirklich gekürzt werden musste.
+- **Linux:** Zum Speichern von Lizenzschlüssel und Tokens braucht es jetzt einen Schlüsselbund (zum Beispiel
+  `gnome-keyring`); die App sagt, was zu installieren ist.
+- Alle Änderungen: [Release-Notizen](RELEASE_NOTES_0.1.0-beta.10.de.md).
+
 ## Systemanforderungen
 
 | | |
 | --- | --- |
-| Betriebssystem | Windows 10 oder 11, 64 Bit (x64). Linux x86_64; Installation geprüft mit Ubuntu 22.04, 24.04 und 26.04. Noch kein macOS, siehe [Geplant](#geplant). |
+| Betriebssystem | Windows 10 oder 11, 64 Bit (x64). Linux x86_64; Installation geprüft mit Ubuntu 22.04, 24.04 und 26.04. Unter Linux braucht es einen Schlüsselbund (Secret Service, zum Beispiel `gnome-keyring`) für Lizenzschlüssel und Tokens. Noch kein macOS, siehe [Geplant](#geplant). |
 | Grafikkarte | NVIDIA GeForce RTX 30, RTX 40 oder RTX 50 (Compute Capability 8.6, 8.9 oder 12.0) sowie die Profikarten derselben Generationen (z. B. RTX A4000, RTX 6000 Ada). Nicht unterstützt sind z. B. RTX 20, A100, H100 und GB10. Ohne passende Karte startet die App, aber kein Modell. |
 | Grafiktreiber | NVIDIA ab 580.88 (Windows) bzw. ab 580.65.06 (Linux), also Treiberreihe 580 oder neuer. Ein CUDA Toolkit brauchst du nicht. Die App prüft den Treiber und sagt, was zu tun ist. |
 | Grafikspeicher | Hängt vom Modell ab. Kleine Modelle (Qwen3.5-2B bis 9B) laufen schon auf Karten mit 8 GB. Das grosse Qwen4-35B-A3B läuft auf kleineren Karten in der kompakten Fassung (Q3). Qwen3.8-27B und Gemma 4 31B brauchen rund 24 GB. Die App rechnet für jede Datei, ob sie passt. |
@@ -82,26 +100,26 @@ braucht Delta kein Internet.
 ## Herunterladen und installieren
 
 Das Repo ist privat: Nimm die Einladung an (E-Mail von GitHub), melde dich bei GitHub an und öffne
-[Releases](../../releases) → «Delta HydraGen 0.1.0-beta.9» (Vorabversion). Hier gibt es nur die Programme, keinen
+[Releases](../../releases) → «Delta HydraGen 0.1.0-beta.10» (Vorabversion). Hier gibt es nur die Programme, keinen
 Quellcode.
 
 | System | Datei |
 | --- | --- |
-| Windows 10 und 11 | `Delta-HydraGen_0.1.0-beta.9_x64-setup.exe` (empfohlen; für deinen Benutzer, ohne Adminrechte). Die MSI-Dateien (`…_de-DE.msi`, `…_en-US.msi`) nur für die Verteilung mit Adminrechten. |
-| Linux x86_64 | `delta-hydragen_0.1.0-beta.9_amd64.deb` oder `delta-hydragen_0.1.0-beta.9_amd64.AppImage` |
+| Windows 10 und 11 | `Delta-HydraGen_0.1.0-beta.10_x64-setup.exe` (empfohlen; für deinen Benutzer, ohne Adminrechte). Die MSI-Dateien (`…_de-DE.msi`, `…_en-US.msi`) nur für die Verteilung mit Adminrechten. |
+| Linux x86_64 | `delta-hydragen_0.1.0-beta.10_amd64.deb` oder `delta-hydragen_0.1.0-beta.10_amd64.AppImage` |
 | alle | `SHA256SUMS` mit den Prüfsummen aller Dateien |
 
 Die App bringt ihren Server mit; die Server-Pakete im Release brauchst du nicht eigens zu laden.
 
 **Prüfsumme (optional).** Windows, PowerShell im Download-Ordner:
-`Get-FileHash .\Delta-HydraGen_0.1.0-beta.9_x64-setup.exe -Algorithm SHA256`. Linux:
+`Get-FileHash .\Delta-HydraGen_0.1.0-beta.10_x64-setup.exe -Algorithm SHA256`. Linux:
 `sha256sum -c --ignore-missing SHA256SUMS`. Der Wert muss mit der Zeile in `SHA256SUMS` übereinstimmen.
 
 **Windows.**
 
 1. Warnt der Browser beim Herunterladen, die Datei im Menü «…» der Download-Liste mit «Beibehalten» behalten.
-2. Datei doppelklicken. Die Programme sind noch nicht signiert; Windows zeigt deshalb «Der Computer wurde durch Windows
-   geschützt». Klicke auf **«Weitere Informationen»** und dann auf **«Trotzdem ausführen»**.
+2. Datei doppelklicken. Die Programme sind signiert (Herausgeber: Kohler Consulting). Zeigt Windows trotzdem «Der Computer
+   wurde durch Windows geschützt», klicke auf **«Weitere Informationen»** und dann auf **«Trotzdem ausführen»**.
 3. Sprache wählen, Lizenzseite lesen und bestätigen.
 4. Installationsordner: Die Vorgabe (`%LOCALAPPDATA%\Delta HydraGen`) passt meistens. **Wichtig:** Modelle, die du in
    der App lädst, landen im Unterordner `Modelle` dieses Ordners und brauchen viel Platz (bis rund 37 GB je Modell).
@@ -111,9 +129,9 @@ Die App bringt ihren Server mit; die Server-Pakete im Release brauchst du nicht 
 
 **Linux.**
 
-- `.deb` (mit Eintrag im Anwendungsmenü): `sudo apt install ./delta-hydragen_0.1.0-beta.9_amd64.deb`, danach
+- `.deb` (mit Eintrag im Anwendungsmenü): `sudo apt install ./delta-hydragen_0.1.0-beta.10_amd64.deb`, danach
   «Delta HydraGen» im Anwendungsmenü starten.
-- AppImage (ohne Installation): `chmod +x delta-hydragen_0.1.0-beta.9_amd64.AppImage`, dann starten. Meldet sie einen
+- AppImage (ohne Installation): `chmod +x delta-hydragen_0.1.0-beta.10_amd64.AppImage`, dann starten. Meldet sie einen
   Fehler mit FUSE: `sudo apt install libfuse2t64` (Ubuntu 24.04 und neuer) bzw. `libfuse2` (22.04), oder mit
   `--appimage-extract-and-run` starten.
 - Unter Linux liegen Modelle in `~/modelle`.
@@ -201,7 +219,7 @@ Mehr in der [Anleitung](USER_GUIDE.de.md#7-werkzeuge-und-mcp-server).
 ## Messwerte
 
 Delta HydraGen gegen llama.cpp mit derselben Modelldatei, bei Qwen4 in NVFP4 gegen Basalt in seinem eigenen Format.
-Die Tabellen zeigen ausgewählte Zeilen. Alle 69 Zeilen der RTX 5090 mit allen Fussnoten, die RTX 4070 Ti (12 GB,
+Die Tabellen zeigen ausgewählte Zeilen. Alle 69 Zeilen, die allein auf der RTX 5090 gemessen sind, mit allen Fussnoten, die RTX 4070 Ti (12 GB,
 Linux) und alle Stärken stehen unter [Messwerte](BENCHMARKS.de.md), das Verfahren im
 [Messprotokoll](MEASUREMENT_PROTOCOL.de.md).
 
@@ -210,7 +228,7 @@ Linux) und alle Stärken stehen unter [Messwerte](BENCHMARKS.de.md), das Verfahr
 - Messrechner: Windows mit AMD Ryzen 9 9950X3D2 (16 Kerne) und 192 GB RAM (RTX 5090); Linux mit AMD Ryzen 9 5900X
   (12 Kerne) und 128 GB RAM (RTX 4070 Ti). Einzelheiten: [Messprotokoll](MEASUREMENT_PROTOCOL.de.md).
 - Qwen4-35B-A3B gegen llama.cpp (die ersten beiden Tabellen) und gegen Basalt (die letzte Tabelle): gemessen am
-  18.12.2026 mit dem Server von 0.1.0-beta.8 (0.1.0-beta.9 liefert einen neueren Server mit; Antworten unverändert). Die übrigen Tabellen: gemessen zwischen dem 12.
+  18.12.2026 mit dem Server von 0.1.0-beta.8 (0.1.0-beta.9 und 0.1.0-beta.10 liefern neuere Server mit; Antworten unverändert). Die übrigen Tabellen: gemessen zwischen dem 12.
   und 18.12.2026 mit den Delta-Servern dieser Tage.
 - Faktor > 1 heisst Delta vorn (Tokens/s: Delta ÷ anderes Programm; Zeiten und KL-Abstand: anderes Programm ÷ Delta).
   «vorläufig»: noch nicht endgültig.
@@ -293,45 +311,45 @@ llama.cpp b13050 in seiner besten Einstellung (dieselbe Datei mit Bildteil, 1 Pl
 
 ² 1 Agent, Kontext gefüllt; zählt nur, solange das Schreiben höchstens 25 % langsamer ist.
 
-**Gemma 4 31B** (RTX 5090). In 0.1.0-beta.9 rechnet die App Gemma 4 noch über llama.cpp; über Delta in einer kommenden Version.
+**Gemma 4 31B** (RTX 5090). Seit 0.1.0-beta.10 rechnet die App Gemma 4 über Delta; Gemma 4 versteht Bilder jetzt auch in Delta (12B, 26B-A4B, 31B).
 
-Hinweis zu beiden Gemma-4-Tabellen: Alle Zeilen ausser «Laden kalt» und dem KL-Abstand sind gemessen vor der Korrektur
-des Messwerkzeugs vom 18.12.2026 (llama.cpp lief dabei auf 4 statt 16 Kernen); bei Qwen4 auf der 5090 ohne Einfluss
-bestätigt, für Gemma 4 noch nicht nachgemessen.
+Hinweis zu beiden Gemma-4-Tabellen: Die Zeilen zur Geschwindigkeit sind am 19.12.2026 mit dem Server von 0.1.0-beta.9
+nachgemessen, nach der Korrektur des Messwerkzeugs vom 18.12.2026 (llama.cpp auf 16 statt 4 Kernen). Alle Zeilen mit
+ihren Spannen: [Messwerte](BENCHMARKS.de.md), Abschnitte 1.4 und 1.5.
 
 <table>
 <thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
-<tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>2 842,1</b></td><td align="right">2 501,7</td><td align="right">🟢 <b>1,14×</b></td></tr>
-<tr><td align="left">Prefill 16K (Tok/s) ¹ <i>(vorläufig)</i></td><td align="right"><b>2 626,2</b></td><td align="right">2 542,5</td><td align="right">🟢 <b>1,03×</b></td></tr>
-<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><b>151,9</b></td><td align="right">139,0</td><td align="right">🟢 <b>1,09×</b></td></tr>
-<tr><td align="left">Fertige Antwort 2K → 512 Tokens (s)</td><td align="right"><b>2,97</b></td><td align="right">3,97</td><td align="right">🟢 <b>1,34×</b></td></tr>
-<tr><td align="left">8 Agents gleichzeitig (Tok/s) ²</td><td align="right"><b>376,9</b></td><td align="right">361,2</td><td align="right">🟢 <b>1,04×</b></td></tr>
+<tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>2 953,3</b></td><td align="right">2 505,9</td><td align="right">🟢 <b>1,18×</b></td></tr>
+<tr><td align="left">Prefill 16K (Tok/s) ¹</td><td align="right"><b>2 614,8</b></td><td align="right">2 554,5</td><td align="right">⚪ <b>1,02×</b></td></tr>
+<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><b>157,2</b></td><td align="right">138,5</td><td align="right">🟢 <b>1,14×</b></td></tr>
+<tr><td align="left">Fertige Antwort 2K → 512 Tokens (s)</td><td align="right"><b>2,89</b></td><td align="right">4,00</td><td align="right">🟢 <b>1,39×</b></td></tr>
+<tr><td align="left">8 Agents gleichzeitig (Tok/s) ²</td><td align="right"><b>377,4</b></td><td align="right">373,8</td><td align="right">⚪ <b>1,01×</b></td></tr>
 <tr><td align="left">Abstand zum Original (KL, Satz 512)</td><td align="right"><b>0,1367</b></td><td align="right">0,1762</td><td align="right">🟢 <b>1,29×</b></td></tr>
 </tbody>
 </table>
 
-¹ Delta-Server mit dem neuen Prefill-Umbau, noch nicht in einem ausgelieferten Server-Paket (kommt mit dem nächsten).
+¹ Gleichauf: Der Vorsprung liegt unter 3 %.
 
-² Delta-Server mit dem Umbau aus dem Server-Paket vom 18.12.2026 (in beta.8 enthalten); llama.cpp mit seiner schnelleren Einstellung (ohne Entwurf).
+² llama.cpp in der besseren seiner beiden Einstellungen (hier mit Entwurf). Gleichauf: Die Spannen der Läufe überlappen.
 
 **Gemma 4 26B-A4B** (RTX 5090)
 
 <table>
 <thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
-<tr><td align="left">Laden kalt bis zur ersten Antwort (s)</td><td align="right"><b>8,671</b></td><td align="right">9,236</td><td align="right">🟢 <b>1,07×</b></td></tr>
-<tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>15 905,8</b></td><td align="right">11 417,9</td><td align="right">🟢 <b>1,39×</b></td></tr>
-<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><b>353,3</b></td><td align="right">339,8</td><td align="right">🟢 <b>1,04×</b></td></tr>
-<tr><td align="left">Fertige Antwort 2K → 512 Tokens (s) ¹</td><td align="right"><b>1,563</b></td><td align="right">1,718</td><td align="right">🟢 <b>1,10×</b></td></tr>
-<tr><td align="left">8 Agents gleichzeitig (Tok/s) ²</td><td align="right"><b>696,1</b></td><td align="right">665,0</td><td align="right">🟢 <b>1,05×</b></td></tr>
+<tr><td align="left">Laden kalt bis zur ersten Antwort (s) ¹</td><td align="right"><b>9,19</b></td><td align="right">9,16</td><td align="right">⚪ <b>1,00×</b></td></tr>
+<tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>16 008,5</b></td><td align="right">11 463,9</td><td align="right">🟢 <b>1,40×</b></td></tr>
+<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><b>383,2</b></td><td align="right">345,0</td><td align="right">🟢 <b>1,11×</b></td></tr>
+<tr><td align="left">Fertige Antwort 2K → 512 Tokens (s)</td><td align="right"><b>1,526</b></td><td align="right">1,613</td><td align="right">🟢 <b>1,06×</b></td></tr>
+<tr><td align="left">8 Agents gleichzeitig (Tok/s) ²</td><td align="right"><b>759,9</b></td><td align="right">744,7</td><td align="right">⚪ <b>1,02×</b></td></tr>
 <tr><td align="left">Abstand zum Original (KL, Satz 512) ³ <i>(vorläufig)</i></td><td align="right"><b>0,3376</b></td><td align="right">0,3591</td><td align="right">🟢 <b>1,06×</b></td></tr>
 </tbody>
 </table>
 
-¹ Delta-Server mit dem Umbau aus dem Server-Paket vom 18.12.2026 (in beta.8 enthalten).
+¹ Gleichauf: Die Spannen der Läufe überlappen.
 
-² llama.cpp mit seiner schnelleren Einstellung (ohne Entwurf).
+² llama.cpp mit seiner schnelleren Einstellung (ohne Entwurf). Gleichauf: Die Spannen der Läufe überlappen.
 
 ³ Genauigkeitsprüfung mit 128 Texten; der 16K-Teil folgt.
 
@@ -343,7 +361,7 @@ gebaut unter Windows); Qwen4-35B-A3B als Basalt-Paket aus den bf16-Gewichten mit
 K/V int8, MTP-Entwurf nach Vorgabe. Delta: Server von 0.1.0-beta.8 auf derselben Linie mit NVFP4-Experten. RTX 5090
 mit Leistungsgrenze 400 W, PCIe Gen5 x16, Treiber 621.40, Windows; beide Programme auf derselben CPU-Hälfte
 (16 logische Kerne). Abwechselnd gemessen am 18.12.2026, Median aus 3 Läufen, alle Zeilen gültig. Über alle 17 Zeilen
-ist Delta in 15 vorn, in einer gleichauf (Prefill 128K), und in einer liegt Basalt vorn (fertige Antwort 16K, 0,96×).
+ist Delta in 15 vorn, in zwei gleichauf (Prefill 128K; fertige Antwort 16K, am 19.12.2026 für 0.1.0-beta.10 nachgemessen).
 
 <table>
 <thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">Basalt</th><th align="right" width="140">Faktor</th></tr></thead>
@@ -353,14 +371,14 @@ ist Delta in 15 vorn, in einer gleichauf (Prefill 128K), und in einer liegt Basa
 <tr><td align="left">Prefill 128K (Tok/s) ¹</td><td align="right"><b>17 373</b></td><td align="right">16 901</td><td align="right">⚪ <b>1,03×</b></td></tr>
 <tr><td align="left">Prefill 16K streng kalt, nach Neustart (Tok/s)</td><td align="right"><b>16 132</b></td><td align="right">7 811</td><td align="right">🟢 <b>2,07×</b></td></tr>
 <tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><b>540,3</b></td><td align="right">521,3</td><td align="right">🟢 <b>1,04×</b></td></tr>
-<tr><td align="left">Fertige Antwort 16K → 1 024 Tokens (s) ²</td><td align="right"><b>2,14</b></td><td align="right">2,06</td><td align="right">🔴 <b>0,96×</b></td></tr>
+<tr><td align="left">Fertige Antwort 16K → 1 024 Tokens (s) ²</td><td align="right"><b>2,064</b></td><td align="right">2,065</td><td align="right">⚪ <b>1,00×</b></td></tr>
 <tr><td align="left">8 Agents gleichzeitig, mit Entwurf (Tok/s)</td><td align="right"><b>1 373</b></td><td align="right">1 037</td><td align="right">🟢 <b>1,32×</b></td></tr>
 </tbody>
 </table>
 
 ¹ Gleichauf: Die Spannen der drei Läufe überlappen, ein Unterschied ist also nicht belegt. Für beide Programme waren 2 560 MiB der Karte fremd belegt.
 
-² Hier liegt Basalt vorn: 2,06 statt 2,14 s (Faktor 0,96×); die Spannen der drei Läufe überlappen nicht.
+² Gleichauf: 2,064 gegen 2,065 s (Faktor 1,00×); die Spannen der drei Läufe überlappen (Delta 2,042–2,077, Basalt 2,063–2,069 s). Am 19.12.2026 mit einem Entwicklungsbau des Servers von 0.1.0-beta.10 nachgemessen, gleiches Verfahren; am 18.12.2026 mit dem Server von 0.1.0-beta.8 lag Basalt vorn (2,06 gegen 2,14 s, 0,96×).
 
 ### ⚡ Volle Leistung · 600 W
 
@@ -419,12 +437,11 @@ Weitere Stärken, jede mit ihren Bedingungen: [Messwerte](BENCHMARKS.de.md).
 
 Das Wichtigste; die ganze Liste steht unter [Bekannte Grenzen](KNOWN_LIMITATIONS.de.md).
 
-- Die Windows-Programme sind noch nicht signiert, daher die Warnung von SmartScreen beim Installieren.
 - Nur NVIDIA-Karten der Reihen RTX 30, 40 und 50 (und die Profikarten dieser Generationen). macOS, AMD und Intel
   noch nicht – geplant (siehe [Geplant](#geplant)).
 - Delta hält ein Modell zur gleichen Zeit; ein Wechsel startet den Server neu.
-- Modelle mit «Nicht optimiert» laufen über llama.cpp und sind langsamer als optimierte. Gemma 4 läuft in der App
-  derzeit über llama.cpp.
+- Modelle mit «Nicht optimiert» laufen über llama.cpp und sind langsamer als optimierte. Gemma 4 läuft über Delta;
+  Gemma 4 versteht Bilder jetzt auch in Delta (12B, 26B-A4B, 31B).
 - Ohne Werkzeuge bleibt nur Qwen3.6-12B.
 - Das Tempo in den Listen ist eine Schätzung aus der Messung beim ersten Start.
 - Die Sprachen ausser Deutsch und Englisch hat ein KI-Modell übersetzt; Hinweise auf holprige Stellen helfen.
@@ -439,7 +456,9 @@ Das Wichtigste; die ganze Liste steht unter [Bekannte Grenzen](KNOWN_LIMITATIONS
 - [Änderungen](CHANGELOG.de.md)
 - [Lizenz](LICENSE.de.md)
 
-**Lizenz.** Siehe [Lizenz](LICENSE.de.md) (englisch: [LICENSE](LICENSE)). Modelle sind nicht enthalten; für sie gelten ihre eigenen Lizenzen. Komponenten
+**Lizenz.** Kostenlos für private, nicht kommerzielle Nutzung, für Forschung und Lehre und für gemeinnützige
+Organisationen in ihrer nicht kommerziellen Tätigkeit; jede kommerzielle Nutzung braucht eine Lizenz
+(swissgiant@deltahydragen.com). Die Bedingungen stehen in der [Lizenz](LICENSE.de.md) (englisch: [LICENSE](LICENSE)). Modelle sind nicht enthalten; für sie gelten ihre eigenen Lizenzen. Komponenten
 Dritter und ihre Lizenzen stehen in der App unter «Über Delta HydraGen».
 
 **Kontakt.** Fehler und Wünsche am liebsten als Issue ([Rückmeldung](FEEDBACK.de.md)). Sonst per E-Mail an

@@ -2,7 +2,7 @@
 
 [English](KNOWN_LIMITATIONS.md)
 
-Delta HydraGen 0.1.0-beta.9 ist eine Vorabversion. Das hier ist bekannt; Rückmeldungen dazu helfen trotzdem
+Delta HydraGen 0.1.0-beta.10 ist eine Vorabversion. Das hier ist bekannt; Rückmeldungen dazu helfen trotzdem
 ([Rückmeldung](FEEDBACK.de.md)).
 
 ## Hardware und System
@@ -17,23 +17,23 @@ Delta HydraGen 0.1.0-beta.9 ist eine Vorabversion. Das hier ist bekannt; Rückme
 - Das Tempo in den Modelllisten ist eine Schätzung aus der gemessenen Speicherbandbreite bzw. dem Datenblatt. Sind auf
   der Karte schon mehr als 4 GiB belegt, misst der Bench sie nicht.
 - Belegen andere Programme viel Grafikspeicher, startet der Server mit kleinerem Kontext; die App startet dann einmal
-  mit dem Vorschlag des Servers neu. In seltenen Grenzfällen weicht dabei der schnelle Entwurf (MTP). Mit K/V f16 von
-  Hand im Expertenmodus und rund 14 GB Belegung durch andere Programme kann die Modellliste zudem MTP und ein Tempo
-  versprechen, das das Modell dann nicht erreicht; der Start gelingt trotzdem. Das soll mit der nächsten Version
-  behoben sein.
+  mit dem Vorschlag des Servers neu. Bei sehr knappem Grafikspeicher startet der Server ohne Entwurf (MTP); die
+  Prüfung sagt das jetzt vorher richtig an.
 
+- Unter Linux liegen Lizenzschlüssel und Tokens nur in einem Schlüsselbund (Secret Service, zum Beispiel
+  `gnome-keyring`). Ohne ihn speichert die App die übrigen Einstellungen und sagt, was zu installieren ist.
 ## Installation und Updates
 
-- Die Windows-Programme sind nicht signiert, weil es noch kein Zertifikat gibt. Windows zeigt deshalb die Warnung von
-  SmartScreen ([Anleitung](USER_GUIDE.de.md#1-installation-unter-windows)).
+- Die Windows-Programme sind signiert. Bei einem neu signierten Programm kann Windows die Warnung von SmartScreen
+  trotzdem zeigen, bis es das Programm kennt ([Anleitung](USER_GUIDE.de.md#1-installation-unter-windows)).
 - MSI und `.deb` aktualisieren sich nicht selbst, sie zeigen einen Link zur neuen Version.
 
 ## Modelle
 
 - Nur GGUF-Dateien. Bauarten, die Delta nicht unterstützt, kennzeichnet die App.
 - Ein Modell zur gleichen Zeit; ein Wechsel startet den Server neu.
-- Modelle mit «Nicht optimiert» laufen über das mitgelieferte llama.cpp und sind langsamer als optimierte. Gemma 4
-  (31B und 26B-A4B) läuft in der App derzeit über llama.cpp.
+- Modelle mit «Nicht optimiert» laufen über das mitgelieferte llama.cpp und sind langsamer als optimierte. Gemma 4 läuft über
+  Delta; Gemma 4 versteht Bilder jetzt auch in Delta (12B, 26B-A4B, 31B).
 - Qwen3.8-27B und Gemma 4 31B brauchen rund 24 GB Grafikspeicher.
 - Qwen3.6-12B bekommt keine Werkzeuge; alle anderen Modelle im Katalog schon.
 - Einen selbst gesetzten Kontext begrenzt die App auf das, was sicher auf die Grafikkarte passt. Reicht der
@@ -50,6 +50,10 @@ Delta HydraGen 0.1.0-beta.9 ist eine Vorabversion. Das hier ist bekannt; Rückme
   abschalten, damit alles auf die Karte passt; mehrere Agents zugleich schreiben dann zusammen langsamer. Ein
   einzelner Chat ist nicht betroffen. Zahlen stehen in den [Messwerten](BENCHMARKS.de.md).
 - Deltas NVFP4-Linie für die RTX 50 bietet die App noch nicht an, siehe [Ausblick](#ausblick).
+- Gemma 4 26B-A4B auf langsam angebundenen Karten: Mit mehreren Chats gleichzeitig
+  ist llama.cpp nach kurzem Prompt schneller (RTX A4000, 4 Chats: 56,6 gegen 91,3 Tok/s). Bei sehr grossem Kontext auf
+  Karten mit 16 GB und weniger liegen mehr Experten im Arbeitsspeicher; Delta schreibt dann langsamer.
+- Bei Gemma 4 mit Bild auf Karten mit wenig Grafikspeicher kommt das erste Wort etwas später als mit llama.cpp; die Antwort ist insgesamt gleich schnell oder schneller.
 
 ## Messwerte
 
@@ -110,6 +114,10 @@ Hier sind Rückmeldungen besonders willkommen:
 
 - Dateien aus dem Explorer bzw. Dateimanager ins Fenster ziehen.
 - «Ordner wählen…» und «Ordner öffnen» in der installierten App, unter Linux auf einem echten Desktop.
+
+- **Zweite Grafikkarte (Gemma 4 26B-A4B):** experimentell und ab Werk aus, Schalter in der App. Sie hilft nur,
+  wenn auf der ersten Karte sehr wenig Platz für die Experten bleibt; sonst bleibt Delta bei einer Karte. Nur unter
+  Windows geprüft.
 
 ## Ausblick
 

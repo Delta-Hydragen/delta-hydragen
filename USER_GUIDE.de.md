@@ -2,7 +2,7 @@
 
 [English](USER_GUIDE.md)
 
-Delta HydraGen 0.1.0-beta.9 (Vorabversion). Überblick und Systemanforderungen: [README](README.de.md).
+Delta HydraGen 0.1.0-beta.10 (Vorabversion). Überblick und Systemanforderungen: [README](README.de.md).
 
 1. [Installation unter Windows](#1-installation-unter-windows)
 2. [Installation unter Linux](#2-installation-unter-linux)
@@ -20,20 +20,21 @@ Die Dateien stehen unter [Releases](../../releases):
 
 | Datei | Wofür |
 | --- | --- |
-| `Delta-HydraGen_0.1.0-beta.9_x64-setup.exe` | empfohlen: Installation für den eigenen Benutzer, ohne Adminrechte |
-| `Delta-HydraGen_0.1.0-beta.9_x64_de-DE.msi`, `…_en-US.msi` | Verteilung im Unternehmen, mit Adminrechten |
+| `Delta-HydraGen_0.1.0-beta.10_x64-setup.exe` | empfohlen: Installation für den eigenen Benutzer, ohne Adminrechte |
+| `Delta-HydraGen_0.1.0-beta.10_x64_de-DE.msi`, `…_en-US.msi` | Verteilung im Unternehmen, mit Adminrechten |
 | `SHA256SUMS` | Prüfsummen aller Dateien |
 
 Die App bringt ihren Server mit; die Server-Pakete im Release brauchst du nicht.
 
-**Warum Windows warnt:** Die Programme sind noch nicht signiert, weil es für Delta HydraGen noch kein Zertifikat für
-die Code-Signatur gibt. Windows kennt den Herausgeber deshalb nicht und zeigt die Warnung von SmartScreen. Wer sicher
+**Falls Windows warnt:** Die Programme sind mit einem Zertifikat für die Code-Signatur signiert (Herausgeber: Kohler
+Consulting). Bei einem neu signierten Programm kann Windows die Warnung von SmartScreen trotzdem zeigen, bis es das
+Programm kennt. Wer sicher
 sein will, dass die Datei unverändert ist, vergleicht vorher die Prüfsumme (Schritt 1).
 
 1. Optional: Prüfsumme vergleichen. In PowerShell im Download-Ordner:
 
    ```powershell
-   Get-FileHash .\Delta-HydraGen_0.1.0-beta.9_x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\Delta-HydraGen_0.1.0-beta.10_x64-setup.exe -Algorithm SHA256
    ```
 
    Der Wert muss mit der Zeile für diese Datei in `SHA256SUMS` übereinstimmen (Gross- und Kleinschreibung zählt
@@ -61,7 +62,7 @@ sha256sum -c --ignore-missing SHA256SUMS
 **.deb** (mit Eintrag im Anwendungsmenü):
 
 ```bash
-sudo apt install ./delta-hydragen_0.1.0-beta.9_amd64.deb
+sudo apt install ./delta-hydragen_0.1.0-beta.10_amd64.deb
 ```
 
 Danach «Delta HydraGen» im Anwendungsmenü starten; das Paket öffnet die App nicht selbst.
@@ -69,8 +70,8 @@ Danach «Delta HydraGen» im Anwendungsmenü starten; das Paket öffnet die App 
 **AppImage** (ohne Installation):
 
 ```bash
-chmod +x delta-hydragen_0.1.0-beta.9_amd64.AppImage
-./delta-hydragen_0.1.0-beta.9_amd64.AppImage
+chmod +x delta-hydragen_0.1.0-beta.10_amd64.AppImage
+./delta-hydragen_0.1.0-beta.10_amd64.AppImage
 ```
 
 Meldet die AppImage einen Fehler mit FUSE: `sudo apt install libfuse2` (22.04) bzw. `sudo apt install libfuse2t64`

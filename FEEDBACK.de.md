@@ -2,12 +2,25 @@
 
 [English](FEEDBACK.md)
 
-Danke fürs Testen. Fehler, Fragen und Wünsche zu Delta HydraGen 0.1.0-beta.9:
+Danke fürs Testen. Fehler, Fragen und Wünsche zu Delta HydraGen:
 
 Bitte als [Issue](../../issues) melden, ein Issue je Thema. Schau vorher kurz, ob es das Thema schon gibt; dann dort
-ergänzen. Alles, was du dort schreibst, sehen alle, die zu diesem Repo eingeladen sind.
+ergänzen. Alles, was du dort schreibst, sehen alle.
 
 Sonst erreichst du das Projekt unter [swissgiant@deltahydragen.com](mailto:swissgiant@deltahydragen.com).
+
+## Diskussionen
+
+Für alles, was kein Fehler ist, gibt es die [Diskussionen](../../discussions):
+
+| Kategorie | Wofür |
+| --- | --- |
+| [Announcements](../../discussions/categories/announcements) | Neue Versionen und Neuigkeiten des Projekts (hier schreibt nur das Projekt). |
+| [Q&A](../../discussions/categories/q-a) | Fragen zur Installation und Bedienung. |
+| [Ideas](../../discussions/categories/ideas) | Wünsche und Vorschläge für neue Funktionen. |
+| [Show and tell](../../discussions/categories/show-and-tell) | Was du mit Delta HydraGen gebaut oder gemessen hast. |
+
+Sicherheitslücken gehören weder in Issues noch in Diskussionen: siehe [SECURITY.de.md](SECURITY.de.md).
 
 ## Was in eine gute Meldung gehört
 

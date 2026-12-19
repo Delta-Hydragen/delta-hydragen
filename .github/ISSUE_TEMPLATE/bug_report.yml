@@ -1,0 +1,98 @@
+name: Bug report
+description: Something in Delta HydraGen does not work as expected.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting. One issue per topic; please check first whether it already exists.
+
+        **Do not post license keys, tokens, passwords or personal data.** Logs and screenshots can show paths with your
+        user name and content from your chats; please check them before attaching.
+
+        **Security vulnerabilities:** do not report them here. Write to swissgiant@deltahydragen.com instead
+        (see [SECURITY.md](https://github.com/Delta-Hydragen/delta-hydragen/blob/main/SECURITY.md)).
+  - type: input
+    id: version
+    attributes:
+      label: Delta HydraGen version
+      description: "Settings → General → “About Delta HydraGen”: version of the app and of the Delta HydraGen Server."
+      placeholder: "e.g. app 0.1.0-beta.9, server 0.1.0-beta.9"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows 11
+        - Windows 10
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: os_detail
+    attributes:
+      label: Windows build or Linux distribution
+      description: "Windows: build from `winver`. Linux: distribution and version, and whether you use the .deb or the AppImage."
+      placeholder: "e.g. Windows 11 24H2 (26100) or Ubuntu 24.04, AppImage"
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU(s) and VRAM
+      description: "Graphics card(s) with graphics memory, driver version if you know it (“Bench” page or `nvidia-smi`)."
+      placeholder: "e.g. RTX 4070 Ti 12 GB, driver 590.xx"
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: Model name and quantization (file name), and whether it was downloaded in the app or is your own file.
+      placeholder: "e.g. Qwen4-35B-A3B-UD-Q4_K_XL, downloaded in the app"
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: What you saw, including the exact error message if there was one.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Precise enough that someone else can reproduce it.
+      placeholder: |
+        1. …
+        2. …
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and diagnostics (optional)
+      description: |
+        Attach the diagnostics file (Settings → “Export diagnostics”; Delta removes keys, tokens, user and computer
+        names; drag the file into this field) or paste the server log (Settings → “Expert mode” → tab “Expert” →
+        “Server log”). Check it before posting.
+    validations:
+      required: false
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots (optional)
+      description: For error messages, with “Details” expanded. Drag images into this field.
+    validations:
+      required: false

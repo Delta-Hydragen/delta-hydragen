@@ -6,18 +6,21 @@
 > **Embargo until 20 Dec 2026, 12:00 CET (11:00 UTC).** Please publish reviews, videos and numbers (for example
 > benchmark results) about Delta HydraGen no earlier than that.
 
-> **As of 19 Dec 2026, for Delta HydraGen 0.1.0-beta.9.** The measurements were made with the server of 0.1.0-beta.8;
-> 0.1.0-beta.9 ships a newer server (answers unchanged).
+> **As of 19 Dec 2026, for Delta HydraGen 0.1.0-beta.10.** Most measurements were made with the server of 0.1.0-beta.8;
+> 0.1.0-beta.9 and 0.1.0-beta.10 ship newer servers (answers unchanged).
+> - New for 0.1.0-beta.10, measured on 19 Dec 2026 with a development build of its server: tables 1.7 and 1.8 and the
+>   row "finished answer 16K" against Basalt (section 2).
 > - Qwen4-35B-A3B UD-Q4_K_XL against llama.cpp on the RTX 5090 (table 1.1), the default model of the app (1.6) and
 >   Qwen4 with vision part against Basalt (section 2) were measured on 18 Dec 2026 with the server of
 >   0.1.0-beta.8.
+> - Gemma 4 on the RTX 5090 (tables 1.4 and 1.5) was measured again on 19 Dec 2026 with the server of 0.1.0-beta.9,
+>   after the correction of the measuring tool of 18 Dec 2026 (llama.cpp on 16 instead of 4 cores).
 > - The other rows were measured between 12 and 18 Dec 2026 with the Delta servers of those days; the footnote of each
->   row names the day and the server. Gemma 4 has not been measured again yet after the correction of the measuring
->   tool of 18 Dec 2026 (see 1.4).
+>   row names the day and the server.
 > - The comparisons on the RTX 5090 were measured with a power limit of **400 W**. Delta's own values at full power
 >   (600 W, without factors) are in section 4.
 > - Rows marked "preliminary" are not final yet.
-> - In 0.1.0-beta.9 the app still runs Gemma 4 on llama.cpp; it will run on Delta in a coming version.
+> - Since 0.1.0-beta.10 the app runs Gemma 4 on Delta; Gemma 4 now also understands images in Delta (12B, 26B-A4B, 31B).
 
 ## Summary
 
@@ -30,15 +33,15 @@
 - **Qwen4-35B-A3B on the RTX 4070 Ti (12 GB, Linux):** 1.69× to 3.89×. Delta is **behind** on the first token when a
   very long prompt arrives right after start (13.5 s instead of 7.8 s); the finished answer still comes earlier
   (19.8 s instead of 32.9 s).
-- **Qwen3.8-27B UD-Q4_K_XL:** ahead in 11 of 13 rows, from 1.03× (16 agents) to 1.88× (cold load); the same beginning
-  again is answered after 47.4 instead of 696.3 ms. Level in the two context rows.
-- **Gemma 4 31B:** ahead in 8 of 9 rows, from 1.01× (same first word) to 1.34× (finished answer 2K → 512 tokens);
-  level on cold load.
-- **Gemma 4 26B-A4B:** ahead in all 9 rows, from 1.01× (same first word) to 1.39× (prefill 2K).
-- **Gemma 4:** the rows of 16 to 18 Dec 2026 were measured before the correction of the measuring tool and have not
-  been measured again yet (see 1.4 and 1.5).
+- **Qwen3.8-27B UD-Q4_K_XL:** ahead in 10 of 13 rows, from 1.05× (prefill 2K) to 1.88× (cold load); the same beginning
+  again is answered after 47.4 instead of 696.3 ms. Level in the two context rows and with 16 agents (1.03×, below 3 %).
+- **Gemma 4 31B:** ahead in 7 of 9 rows, from 1.01× (same first word) to 1.39× (finished answer 2K → 512 tokens);
+  level on prefill 16K and with 8 agents.
+- **Gemma 4 26B-A4B:** ahead in 7 of 9 rows, from 1.01× (same first word) to 1.40× (prefill 2K); level on cold load
+  and with 8 agents.
+- **Gemma 4:** the speed rows were measured again on 19 Dec 2026 with llama.cpp on 16 cores (see 1.4 and 1.5).
 - **Qwen4 with vision part against Basalt in its own format (NVFP4), measured on 18 Dec 2026 with the shipped
-  server:** ahead in 15 of 17 rows, level in one (prefill 128K), Basalt ahead in one (finished answer 16K, 0.96×).
+  server:** ahead in 15 of 17 rows, level in two (prefill 128K; finished answer 16K, measured again on 19 Dec 2026 for 0.1.0-beta.10).
   Where Delta is ahead: from 1.04× (prefill 64K, writing with one agent) to 3.05× (prefill 512).
 
 ## Conditions
@@ -153,7 +156,7 @@ Dense model, the file the app downloads.
 <tr><td align="left">Writing, 1 agent, with draft (tok/s) ²</td><td align="right"><b>203.1</b></td><td align="right">158.2</td><td align="right">🟢 <b>1.28×</b></td></tr>
 <tr><td align="left">Finished answer 2K → 512 tokens (s) ²</td><td align="right"><b>2.42</b></td><td align="right">3.3</td><td align="right">🟢 <b>1.36×</b></td></tr>
 <tr><td align="left">8 agents at once (tok/s) ³</td><td align="right"><b>755.4</b></td><td align="right">664.6</td><td align="right">🟢 <b>1.14×</b></td></tr>
-<tr><td align="left">16 agents at once (tok/s) ¹</td><td align="right"><b>757.6</b></td><td align="right">737.4</td><td align="right">🟢 <b>1.03×</b></td></tr>
+<tr><td align="left">16 agents at once (tok/s) ¹</td><td align="right"><b>757.6</b></td><td align="right">737.4</td><td align="right">⚪ <b>1.03×</b></td></tr>
 <tr><td align="left">32 agents at once (tok/s) ¹</td><td align="right"><b>1,107.3</b></td><td align="right">860.0</td><td align="right">🟢 <b>1.29×</b></td></tr>
 <tr><td align="left">Agents with 8K each on the card (agents) ⁴ <i>(preliminary)</i></td><td align="right"><b>20</b></td><td align="right">20</td><td align="right">⚪ <b>1.00×</b></td></tr>
 <tr><td align="left">Largest context for 1 agent on the card (tokens) ⁵ <i>(preliminary)</i></td><td align="right"><b>131,072</b></td><td align="right">131,072</td><td align="right">⚪ <b>1.00×</b></td></tr>
@@ -172,66 +175,63 @@ Dense model, the file the app downloads.
 
 ### 1.4 Gemma 4 31B – RTX 5090
 
-In 0.1.0-beta.9 the app still runs Gemma 4 on llama.cpp; it will run on Delta in a coming version. The table compares Delta's own
+Since 0.1.0-beta.10 the app runs Gemma 4 on Delta; Gemma 4 now also understands images in Delta (12B, 26B-A4B, 31B). The table compares Delta's own
 server with llama.cpp and the same file.
 
-**Note on the rows with footnotes ² to ⁴ (measured 16 to 18 Dec 2026):** measured before the correction of the
-measuring tool of 18 Dec 2026 (llama.cpp ran on 4 instead of 16 cores); confirmed to have no effect for Qwen4 on the
-RTX 5090, not yet measured again for Gemma 4.
+**Measured again on 19 Dec 2026** with the server of 0.1.0-beta.9, after the correction of the measuring tool of
+18 Dec 2026 (llama.cpp now runs on 16 instead of 4 cores). The two accuracy rows are unchanged; they do not depend on
+the number of cores.
 
 <table>
 <thead><tr><th align="left" width="400">Discipline</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Factor</th></tr></thead>
 <tbody>
-<tr><td align="left">Cold load to first answer (s) ¹ <i>(preliminary)</i></td><td align="right"><b>10.7</b></td><td align="right">10.7</td><td align="right">⚪ <b>1.00×</b></td></tr>
-<tr><td align="left">Prefill 2K (tok/s) ²</td><td align="right"><b>2,842.1</b></td><td align="right">2,501.7</td><td align="right">🟢 <b>1.14×</b></td></tr>
-<tr><td align="left">Prefill 8K (tok/s) ²</td><td align="right"><b>2,664.5</b></td><td align="right">2,594.5</td><td align="right">🟢 <b>1.03×</b></td></tr>
-<tr><td align="left">Prefill 16K (tok/s) ³ <i>(preliminary)</i></td><td align="right"><b>2,626.2</b></td><td align="right">2,542.5</td><td align="right">🟢 <b>1.03×</b></td></tr>
-<tr><td align="left">Writing, 1 agent, with draft (tok/s) ²</td><td align="right"><b>151.9</b></td><td align="right">139.0</td><td align="right">🟢 <b>1.09×</b></td></tr>
-<tr><td align="left">Finished answer 2K → 512 tokens (s) ²</td><td align="right"><b>2.97</b></td><td align="right">3.97</td><td align="right">🟢 <b>1.34×</b></td></tr>
-<tr><td align="left">8 agents at once (tok/s) ⁴</td><td align="right"><b>376.9</b></td><td align="right">361.2</td><td align="right">🟢 <b>1.04×</b></td></tr>
-<tr><td align="left">Distance to the original (KL, 512-token set) ⁵</td><td align="right"><b>0.1367</b></td><td align="right">0.1762</td><td align="right">🟢 <b>1.29×</b></td></tr>
-<tr><td align="left">Same first word as the original (%) ⁵</td><td align="right"><b>94.58</b></td><td align="right">93.28</td><td align="right">🟢 <b>1.01×</b></td></tr>
+<tr><td align="left">Cold load to first answer (s) ¹ <i>(preliminary)</i></td><td align="right"><b>9.44</b></td><td align="right">10.44</td><td align="right">🟢 <b>1.11×</b></td></tr>
+<tr><td align="left">Prefill 2K (tok/s) ²</td><td align="right"><b>2,953.3</b></td><td align="right">2,505.9</td><td align="right">🟢 <b>1.18×</b></td></tr>
+<tr><td align="left">Prefill 8K (tok/s) ²</td><td align="right"><b>2,771.2</b></td><td align="right">2,599.9</td><td align="right">🟢 <b>1.07×</b></td></tr>
+<tr><td align="left">Prefill 16K (tok/s) ²</td><td align="right"><b>2,614.8</b></td><td align="right">2,554.5</td><td align="right">⚪ <b>1.02×</b></td></tr>
+<tr><td align="left">Writing, 1 agent, with draft (tok/s) ²</td><td align="right"><b>157.2</b></td><td align="right">138.5</td><td align="right">🟢 <b>1.14×</b></td></tr>
+<tr><td align="left">Finished answer 2K → 512 tokens (s) ²</td><td align="right"><b>2.89</b></td><td align="right">4.00</td><td align="right">🟢 <b>1.39×</b></td></tr>
+<tr><td align="left">8 agents at once (tok/s) ³</td><td align="right"><b>377.4</b></td><td align="right">373.8</td><td align="right">⚪ <b>1.01×</b></td></tr>
+<tr><td align="left">Distance to the original (KL, 512-token set) ⁴</td><td align="right"><b>0.1367</b></td><td align="right">0.1762</td><td align="right">🟢 <b>1.29×</b></td></tr>
+<tr><td align="left">Same first word as the original (%) ⁴</td><td align="right"><b>94.58</b></td><td align="right">93.28</td><td align="right">🟢 <b>1.01×</b></td></tr>
 </tbody>
 </table>
 
-¹ Server ready: 10.7 vs. 10.7 s, llama.cpp with draft (MTP); measured on 12 Dec 2026.
+¹ llama.cpp with draft (MTP); 4 valid cold starts each (file read from the drive), server of 0.1.0-beta.9, measured on 19 Dec 2026: 9.44 s [8.90–10.70] vs. 10.44 s [10.35–10.56]; server ready after 8.97 vs. 10.07 s. Preliminary: during two of the Delta starts something else was reading from the same drive, which is why the ranges overlap; the two undisturbed Delta starts took 8.90 and 9.07 s, the llama.cpp starts 10.35–10.56 s. Earlier (12 Dec 2026, server ready): 10.7 vs. 10.7 s (1.00×).
 
-² Delta server of 16 Dec 2026, measured on 16 Dec 2026 with a warm-up run and alternating order, median of 3 runs, valid. Writing and finished answer: both with MTP draft, Delta server with a shortlist for the MTP head; finished answer over 6 texts.
+² Server of 0.1.0-beta.9, llama.cpp b13050 on 16 cores, measured on 19 Dec 2026 with a warm-up run and alternating order, median of 3 runs, valid. Writing and finished answer: both with MTP draft. Prefill 16K: level, because the lead is under 3 % (the ranges are separate).
 
-³ Delta server with the new prefill rework (not yet in a shipped server package; it comes with the next one), measured on 18 Dec 2026 in two valid blocks with normal and reversed order: 2,626.2 vs. 2,542.5 tok/s (1.03×) and 2,628.1 vs. 2,546.5 tok/s (1.03×). Earlier (16 Dec 2026): 2,529.4 vs. 2,548.4 (0.99×). The lead is close to llama.cpp's variation between blocks (about ±1 %).
+³ Delta with draft against the better of llama.cpp's two settings by median, here with draft (MTP): 373.8 tok/s [333.4–389.4]; without draft 363.0 [357.9–395.0]. Delta 377.4 [375.8–378.9]; otherwise as ². Level: the ranges overlap. llama.cpp varies by about ±5 % between runs here. Earlier (17 Dec 2026, llama.cpp on 4 cores): 376.9 vs. 361.2 (1.04×).
 
-⁴ llama.cpp in its faster setting (without draft). Delta server with the rework from the server package of 18 Dec 2026 (included in beta.8), measured on 17 Dec 2026 exactly like the table measurement (same order and switches) in the same block, valid; two more pairs 1.06×. Earlier (16 Dec 2026): 365.6 vs. 367.9 (0.99×). llama.cpp varies between blocks by about 5 %; the factor within the same block counts.
-
-⁵ Accuracy check with short texts (512 tokens), measured on 12 Dec 2026; passed on the fast path.
+⁴ Accuracy check with short texts (512 tokens), measured on 12 Dec 2026; passed on the fast path.
 
 ### 1.5 Gemma 4 26B-A4B – RTX 5090
 
-As in 1.4: in 0.1.0-beta.9 the app still runs Gemma 4 on llama.cpp; it will run on Delta in a coming version.
+As in 1.4: since 0.1.0-beta.10 the app runs Gemma 4 on Delta; Gemma 4 now also understands images in Delta (12B, 26B-A4B, 31B).
 
-**Note on the rows with footnotes ² and ³ (measured 16 and 17 Dec 2026):** measured before the correction of the
-measuring tool of 18 Dec 2026 (llama.cpp ran on 4 instead of 16 cores); confirmed to have no effect for Qwen4 on the
-RTX 5090, not yet measured again for Gemma 4.
+**Measured again on 19 Dec 2026** with the server of 0.1.0-beta.9 and llama.cpp on 16 cores (see 1.4). The two
+accuracy rows are from 13 Dec 2026 and still preliminary; they do not depend on the number of cores.
 
 <table>
 <thead><tr><th align="left" width="400">Discipline</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Factor</th></tr></thead>
 <tbody>
-<tr><td align="left">Cold load to first answer (s) ¹</td><td align="right"><b>8.671</b></td><td align="right">9.236</td><td align="right">🟢 <b>1.07×</b></td></tr>
-<tr><td align="left">Prefill 2K (tok/s) ²</td><td align="right"><b>15,905.8</b></td><td align="right">11,417.9</td><td align="right">🟢 <b>1.39×</b></td></tr>
-<tr><td align="left">Prefill 8K (tok/s) ²</td><td align="right"><b>14,023.2</b></td><td align="right">12,761.5</td><td align="right">🟢 <b>1.10×</b></td></tr>
-<tr><td align="left">Prefill 16K (tok/s) ²</td><td align="right"><b>12,963.7</b></td><td align="right">12,741.8</td><td align="right">🟢 <b>1.02×</b></td></tr>
-<tr><td align="left">Writing, 1 agent, with draft (tok/s) ²</td><td align="right"><b>353.3</b></td><td align="right">339.8</td><td align="right">🟢 <b>1.04×</b></td></tr>
-<tr><td align="left">Finished answer 2K → 512 tokens (s) ³</td><td align="right"><b>1.563</b></td><td align="right">1.718</td><td align="right">🟢 <b>1.10×</b></td></tr>
-<tr><td align="left">8 agents at once (tok/s) ²</td><td align="right"><b>696.1</b></td><td align="right">665.0</td><td align="right">🟢 <b>1.05×</b></td></tr>
+<tr><td align="left">Cold load to first answer (s) ¹</td><td align="right"><b>9.19</b></td><td align="right">9.16</td><td align="right">⚪ <b>1.00×</b></td></tr>
+<tr><td align="left">Prefill 2K (tok/s) ²</td><td align="right"><b>16,008.5</b></td><td align="right">11,463.9</td><td align="right">🟢 <b>1.40×</b></td></tr>
+<tr><td align="left">Prefill 8K (tok/s) ²</td><td align="right"><b>14,128.6</b></td><td align="right">12,802.0</td><td align="right">🟢 <b>1.10×</b></td></tr>
+<tr><td align="left">Prefill 16K (tok/s) ²</td><td align="right"><b>13,224.1</b></td><td align="right">12,655.9</td><td align="right">🟢 <b>1.04×</b></td></tr>
+<tr><td align="left">Writing, 1 agent, with draft (tok/s) ²</td><td align="right"><b>383.2</b></td><td align="right">345.0</td><td align="right">🟢 <b>1.11×</b></td></tr>
+<tr><td align="left">Finished answer 2K → 512 tokens (s) ²</td><td align="right"><b>1.526</b></td><td align="right">1.613</td><td align="right">🟢 <b>1.06×</b></td></tr>
+<tr><td align="left">8 agents at once (tok/s) ³</td><td align="right"><b>759.9</b></td><td align="right">744.7</td><td align="right">⚪ <b>1.02×</b></td></tr>
 <tr><td align="left">Distance to the original (KL, 512-token set) ⁴ <i>(preliminary)</i></td><td align="right"><b>0.3376</b></td><td align="right">0.3591</td><td align="right">🟢 <b>1.06×</b></td></tr>
 <tr><td align="left">Same first word as the original (%) ⁴ <i>(preliminary)</i></td><td align="right"><b>85.705</b></td><td align="right">85.214</td><td align="right">🟢 <b>1.01×</b></td></tr>
 </tbody>
 </table>
 
-¹ Draft head loaded too, file cache cleared before every run. Delta server of 14 Dec 2026, measured alternately on 14 Dec 2026, median of 3 runs, valid.
+¹ Draft head loaded too (llama.cpp with MTP), file cache cleared before every run and at least 80 % read from the drive. Server of 0.1.0-beta.9, measured on 19 Dec 2026, valid: 9.19 s [8.95–9.64] (4 starts) vs. 9.16 s [8.97–10.33] (5 starts). Level: the ranges overlap. Earlier (14 Dec 2026): 8.671 vs. 9.236 s (1.07×).
 
-² Delta server of 16 Dec 2026, measured on 16 Dec 2026 with a warm-up run and alternating order, median of 3 runs, valid. Writing: both with MTP draft, Delta server with a shortlist for the MTP head. 8 agents: llama.cpp in its faster setting (without draft).
+² Server of 0.1.0-beta.9, llama.cpp b13050 on 16 cores, measured on 19 Dec 2026 with a warm-up run and alternating order, median of 3 runs, valid. Writing and finished answer: both with MTP draft.
 
-³ Both with MTP draft. Delta server with the rework from the server package of 18 Dec 2026 (included in beta.8), measured interleaved on 17 Dec 2026, median of 3 runs per arm, 6 texts, valid. Earlier (16 Dec 2026): 1.71 vs. 1.62 s (0.95×).
+³ Delta with draft against the better of llama.cpp's two settings by median, here without draft: 744.7 tok/s [670.6–759.5]; with draft 565.0. Delta 759.9 [758.4–761.7]; otherwise as ². Level: the ranges overlap. With 16 cores llama.cpp is about 12 % faster here than with 4 (744.7 instead of 665.0 tok/s). Earlier (16 Dec 2026, llama.cpp on 4 cores): 696.1 vs. 665.0 (1.05×).
 
 ⁴ Fast path, accuracy check with 128 texts against llama.cpp with the same file. Distance: Delta server of 13 Dec 2026, 32,640 positions, PPL +0.87 % [−0.99; +2.72]; the 16K part will follow. Same first word: +0.49 points [+0.10; +0.89]; top-5 +0.34 points.
 
@@ -252,6 +252,75 @@ and 3 runs (llama.cpp), all valid.
 
 ¹ Factor from the unrounded values; the rounded values would give 2.65.
 
+### 1.7 Gemma 4 26B-A4B with experts in system memory – RTX A4000
+
+New in 0.1.0-beta.10: when not all experts fit on the card and the connection to the card is slower than 5 GB/s, Delta
+computes the experts in system memory on the processor (CPU path) instead of copying them to the card.
+
+Conditions: Gemma 4 26B-A4B UD-Q4_K_XL, RTX A4000 (16 GB, PCIe 3.0 x4, measured 3.2–3.9 GB/s), Windows, card limited to
+16 GiB or 10 GB, MTP draft on, 128 tokens written after the prompt. Development build of the 0.1.0-beta.10 server,
+measured on 19 Dec 2026, median of 3 runs, valid; the answers with the CPU path are the same as without. llama.cpp
+b13050 with the same file (with vision part), `-ngl 999 --n-cpu-moe N` with the best N for each setting (10 for 16 GiB,
+22 for 10 GB), 16 cores.
+
+<table>
+<thead><tr><th align="left" width="400">Discipline</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Factor</th></tr></thead>
+<tbody>
+<tr><td align="left">16 GiB, 1 chat: writing after 1K prompt (tok/s)</td><td align="right"><b>59.5</b></td><td align="right">49.4</td><td align="right">🟢 <b>1.20×</b></td></tr>
+<tr><td align="left">16 GiB, 1 chat: writing after 8K prompt (tok/s)</td><td align="right"><b>71.3</b></td><td align="right">49.0</td><td align="right">🟢 <b>1.46×</b></td></tr>
+<tr><td align="left">16 GiB, 1 chat: writing after 32K prompt (tok/s)</td><td align="right"><b>48.3</b></td><td align="right">45.6</td><td align="right">🟢 <b>1.06×</b></td></tr>
+<tr><td align="left">16 GiB, 4 chats at once: writing after 1K prompt (tok/s, sum) ¹</td><td align="right"><b>56.6</b></td><td align="right">91.3</td><td align="right">🔴 <b>0.62×</b></td></tr>
+<tr><td align="left">16 GiB, 4 chats at once: writing after 8K prompt (tok/s, sum) ¹</td><td align="right"><b>42.2</b></td><td align="right">35.6</td><td align="right">🟢 <b>1.19×</b></td></tr>
+<tr><td align="left">10 GB, 1 chat: writing after 1K prompt (tok/s) ²</td><td align="right"><b>36.8</b></td><td align="right">32.4</td><td align="right">⚪ <b>1.14×</b></td></tr>
+<tr><td align="left">10 GB, 1 chat: writing after 8K prompt (tok/s)</td><td align="right"><b>42.3</b></td><td align="right">35.6</td><td align="right">🟢 <b>1.19×</b></td></tr>
+<tr><td align="left">10 GB, 1 chat: writing after 32K prompt (tok/s)</td><td align="right"><b>33.8</b></td><td align="right">31.8</td><td align="right">🟢 <b>1.06×</b></td></tr>
+<tr><td align="left">10 GB, 4 chats at once: writing after 1K prompt (tok/s, sum) ¹</td><td align="right"><b>35.4</b></td><td align="right">not measured</td><td align="right">–</td></tr>
+</tbody>
+</table>
+
+¹ 4 slots (`-np 4`), context 9,216, tokens per second of all four chats together.
+
+² Level: the ranges touch (Delta 36.5–37.5, llama.cpp 32.3–36.5 tok/s).
+
+Ranges of the other rows (Delta / llama.cpp, tok/s): 16 GiB 1 chat 56.2–66.8 / 48.4–51.7, 61.4–80.9 / 46.4–52.2,
+46.0–53.1 / 44.1–45.7; 4 chats 55.0–59.9 / 86.7–91.8, 40.7–42.2 / 35.2–35.7; 10 GB 37.0–46.9 / 32.7–36.0, 32.8–35.3 /
+31.8–32.0.
+
+Compared with Delta without the CPU path (experts copied to the card, same rows in the same order): 45.1, 52.8, 38.8,
+27.5, 27.9, 7.2, 8.6, 8.0 and 7.1 tok/s; the CPU path is 1.25×, 1.35×, 1.24×, 2.18×, 1.51×, 5.09×, 4.94×, 4.41× and
+5.09× as fast (median of the ratio per run).
+
+Prefill is the same with and without the CPU path (8K prompt, 16 GiB: 891 against 894 tok/s; llama.cpp 356). 64K was
+not measured. On an RTX 5090 (PCIe 5.0 x16) the CPU path is about 32 % slower than copying to the card (158 against
+233 tok/s); there it stays off.
+
+### 1.8 Gemma 4 26B-A4B on two graphics cards – RTX 5090 + RTX A4000
+
+New in 0.1.0-beta.10, **experimental and off by default**, only Gemma 4 26B-A4B, tested
+on Windows only: experts that do not fit on the first card are placed on a second card. Both programs on the same two
+cards.
+
+Conditions: Gemma 4 26B-A4B UD-Q4_K_XL, context 32,768, 128 tokens written after the prompt. RTX 5090 at 400 W as first
+card with an **artificial reserve**, so that by plan only about 10 % of the experts (386 of 3,712) fit on it (11.6–12.5 % during the runs); RTX A4000 as
+second card, otherwise free. Windows. Development build of the 0.1.0-beta.10 server, measured on 19 Dec 2026, median of
+3 paired runs, valid; same answers with one and with two cards. llama.cpp b13050 with the same file on both cards,
+`-ts 2,3` (better than `-ts 1,2`: 89.6 and 86.3 tok/s). Graphics memory used on the RTX 5090 at the end of each run,
+including 2.2–2.3 GiB for the desktop: Delta 10.4–10.6 GiB, llama.cpp 10.1 GiB.
+
+<table>
+<thead><tr><th align="left" width="400">Discipline</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Factor</th></tr></thead>
+<tbody>
+<tr><td align="left">1 chat: writing after 1K prompt (tok/s)</td><td align="right"><b>132.4</b></td><td align="right">93.6</td><td align="right">🟢 <b>1.41×</b></td></tr>
+<tr><td align="left">1 chat: writing after 8K prompt (tok/s)</td><td align="right"><b>103.1</b></td><td align="right">90.7</td><td align="right">🟢 <b>1.14×</b></td></tr>
+</tbody>
+</table>
+
+Ranges (Delta / llama.cpp, tok/s): 102.7–136.8 / 91.3–93.8 and 94.2–109.1 / 87.9–91.1.
+
+Against Delta with one card (same reserve, experts copied to the card): 105.9 [91.9–111.4] and 93.6 [89.5–96.0] tok/s.
+The ranges overlap, so a gain over one card alone is **not proven yet**. Prefill 1K / 8K: Delta with two cards 3,375 /
+5,627, llama.cpp 2,795 / 4,213 tok/s.
+
 ## 2 Delta HydraGen compared with Basalt
 
 ### Qwen4 with vision part, in Basalt's own format (bf16 with NVFP4 experts, K/V int8)
@@ -265,8 +334,7 @@ power limit of 400 W, PCIe Gen5 x16, driver 621.40, Windows; both programs on th
 Same prompts and procedure for both, measured alternately on 18 Dec 2026, median of 3 runs; all 17 rows valid (3 of
 3 runs per program). These values replace those of 12 and 14 Dec 2026.
 
-Delta is ahead in 15 of 17 rows, level in one (prefill 128K), and Basalt is ahead in one (finished answer 16K,
-0.96×). In every row except prefill 128K the ranges of the three runs of the two programs do not overlap.
+Delta is ahead in 15 of 17 rows, level in two (prefill 128K; finished answer 16K, measured again on 19 Dec 2026 for 0.1.0-beta.10). In every row except prefill 128K and finished answer 16K the ranges of the three runs of the two programs do not overlap.
 
 <table>
 <thead><tr><th align="left" width="400">Discipline</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">Basalt</th><th align="right" width="140">Factor</th></tr></thead>
@@ -284,7 +352,7 @@ Delta is ahead in 15 of 17 rows, level in one (prefill 128K), and Basalt is ahea
 <tr><td align="left">Prefill 16K strictly cold, after restart (tok/s)</td><td align="right"><b>16,132</b></td><td align="right">7,811</td><td align="right">🟢 <b>2.07×</b></td></tr>
 <tr><td align="left">16K strictly cold: start to answer (s)</td><td align="right"><b>6.94</b></td><td align="right">16.20</td><td align="right">🟢 <b>2.33×</b></td></tr>
 <tr><td align="left">Writing, 1 agent, with draft (tok/s)</td><td align="right"><b>540.3</b></td><td align="right">521.3</td><td align="right">🟢 <b>1.04×</b></td></tr>
-<tr><td align="left">Finished answer 16K → 1,024 tokens (s) ²</td><td align="right"><b>2.14</b></td><td align="right">2.06</td><td align="right">🔴 <b>0.96×</b></td></tr>
+<tr><td align="left">Finished answer 16K → 1,024 tokens (s) ²</td><td align="right"><b>2.064</b></td><td align="right">2.065</td><td align="right">⚪ <b>1.00×</b></td></tr>
 <tr><td align="left">8 agents at once, with draft (tok/s)</td><td align="right"><b>1,373</b></td><td align="right">1,037</td><td align="right">🟢 <b>1.32×</b></td></tr>
 <tr><td align="left">16 agents at once, with draft (tok/s)</td><td align="right"><b>1,711</b></td><td align="right">1,312</td><td align="right">🟢 <b>1.30×</b></td></tr>
 <tr><td align="left">32 agents at once, with draft (tok/s)</td><td align="right"><b>1,877</b></td><td align="right">1,532</td><td align="right">🟢 <b>1.23×</b></td></tr>
@@ -293,7 +361,7 @@ Delta is ahead in 15 of 17 rows, level in one (prefill 128K), and Basalt is ahea
 
 ¹ Level: the ranges of the three runs overlap (Delta 16,762–17,393, Basalt 16,408–16,969 tok/s), so there is no proven difference. For both programs 2,560 MiB of GPU memory were occupied by other processes.
 
-² Basalt is ahead here: 2.06 instead of 2.14 s (factor 0.96×); the ranges of the three runs do not overlap.
+² Level: 2.064 against 2.065 s (factor 1.00×); the ranges of the three runs overlap (Delta 2.042–2.077, Basalt 2.063–2.069 s). Measured again on 19 Dec 2026 with a development build of the 0.1.0-beta.10 server, same procedure; on 18 Dec 2026 with the server of 0.1.0-beta.8 Basalt was ahead (2.06 against 2.14 s, 0.96×).
 
 ## 3 New and highlights
 
