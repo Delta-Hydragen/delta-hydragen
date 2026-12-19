@@ -2,7 +2,7 @@
 
 [Deutsch](FEEDBACK.de.md)
 
-Thank you for testing. Bugs, questions and wishes about Delta HydraGen 0.1.0-beta.8:
+Thank you for testing. Bugs, questions and wishes about Delta HydraGen 0.1.0-beta.9:
 
 Please report them as an [issue](../../issues), one issue per topic. Check first whether the topic already exists; if
 so, add to it. Everything you write there is visible to everyone invited to this repository.

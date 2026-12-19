@@ -2,7 +2,7 @@
 
 [Deutsch](USER_GUIDE.de.md)
 
-Delta HydraGen 0.1.0-beta.8 (pre-release). Overview and system requirements: [README](README.md).
+Delta HydraGen 0.1.0-beta.9 (pre-release). Overview and system requirements: [README](README.md).
 
 1. [Installing on Windows](#1-installing-on-windows)
 2. [Installing on Linux](#2-installing-on-linux)
@@ -20,8 +20,8 @@ The files are under [Releases](../../releases):
 
 | File | Purpose |
 | --- | --- |
-| `Delta-HydraGen_0.1.0-beta.8_x64-setup.exe` | recommended: installs for your own user, no admin rights |
-| `Delta-HydraGen_0.1.0-beta.8_x64_de-DE.msi`, `…_en-US.msi` | deployment in companies, with admin rights |
+| `Delta-HydraGen_0.1.0-beta.9_x64-setup.exe` | recommended: installs for your own user, no admin rights |
+| `Delta-HydraGen_0.1.0-beta.9_x64_de-DE.msi`, `…_en-US.msi` | deployment in companies, with admin rights |
 | `SHA256SUMS` | checksums of all files |
 
 The app brings its own server; you do not need the server packages in the release.
@@ -33,7 +33,7 @@ the file is unmodified, compare the checksum first (step 1).
 1. Optional: compare the checksum. In PowerShell, in the download folder:
 
    ```powershell
-   Get-FileHash .\Delta-HydraGen_0.1.0-beta.8_x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\Delta-HydraGen_0.1.0-beta.9_x64-setup.exe -Algorithm SHA256
    ```
 
    The value must match the line for this file in `SHA256SUMS` (upper and lower case do not matter).
@@ -59,7 +59,7 @@ sha256sum -c --ignore-missing SHA256SUMS
 **.deb** (with an entry in the application menu):
 
 ```bash
-sudo apt install ./delta-hydragen_0.1.0-beta.8_amd64.deb
+sudo apt install ./delta-hydragen_0.1.0-beta.9_amd64.deb
 ```
 
 Then start “Delta HydraGen” from the application menu; the package does not open the app by itself.
@@ -67,8 +67,8 @@ Then start “Delta HydraGen” from the application menu; the package does not 
 **AppImage** (no installation):
 
 ```bash
-chmod +x delta-hydragen_0.1.0-beta.8_amd64.AppImage
-./delta-hydragen_0.1.0-beta.8_amd64.AppImage
+chmod +x delta-hydragen_0.1.0-beta.9_amd64.AppImage
+./delta-hydragen_0.1.0-beta.9_amd64.AppImage
 ```
 
 If the AppImage reports a FUSE error: `sudo apt install libfuse2` (22.04) or `sudo apt install libfuse2t64` (24.04 and

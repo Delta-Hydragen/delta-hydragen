@@ -11,7 +11,7 @@
 > benchmark results) about Delta HydraGen no earlier than that.
 
 > [!NOTE]
-> **Pre-release 0.1.0-beta.8.** This version is for testing before the release of 0.1.0. Some things are still
+> **Pre-release 0.1.0-beta.9.** This version is for testing before the release of 0.1.0. Some things are still
 > missing, and there may be bugs: [Known limitations](KNOWN_LIMITATIONS.md).
 
 1. [What is Delta HydraGen?](#what-is-delta-hydragen)
@@ -76,19 +76,19 @@ your own NVIDIA graphics card. Chats, projects and models stay on your computer;
 ## Download and install
 
 The repository is private: accept the invitation (email from GitHub), sign in to GitHub and open
-[Releases](../../releases) → “Delta HydraGen 0.1.0-beta.8” (pre-release). Only the programs are published here, no
+[Releases](../../releases) → “Delta HydraGen 0.1.0-beta.9” (pre-release). Only the programs are published here, no
 source code.
 
 | System | File |
 | --- | --- |
-| Windows 10 and 11 | `Delta-HydraGen_0.1.0-beta.8_x64-setup.exe` (recommended; installs for your own user, no admin rights). The MSI files (`…_de-DE.msi`, `…_en-US.msi`) are only for deployment with admin rights. |
-| Linux x86_64 | `delta-hydragen_0.1.0-beta.8_amd64.deb` or `delta-hydragen_0.1.0-beta.8_amd64.AppImage` |
+| Windows 10 and 11 | `Delta-HydraGen_0.1.0-beta.9_x64-setup.exe` (recommended; installs for your own user, no admin rights). The MSI files (`…_de-DE.msi`, `…_en-US.msi`) are only for deployment with admin rights. |
+| Linux x86_64 | `delta-hydragen_0.1.0-beta.9_amd64.deb` or `delta-hydragen_0.1.0-beta.9_amd64.AppImage` |
 | all | `SHA256SUMS` with the checksums of all files |
 
 The app brings its own server; you do not need to download the server packages in the release separately.
 
 **Checksum (optional).** Windows, PowerShell in the download folder:
-`Get-FileHash .\Delta-HydraGen_0.1.0-beta.8_x64-setup.exe -Algorithm SHA256`. Linux:
+`Get-FileHash .\Delta-HydraGen_0.1.0-beta.9_x64-setup.exe -Algorithm SHA256`. Linux:
 `sha256sum -c --ignore-missing SHA256SUMS`. The value must match the line in `SHA256SUMS`.
 
 **Windows.**
@@ -105,9 +105,9 @@ The app brings its own server; you do not need to download the server packages i
 
 **Linux.**
 
-- `.deb` (with an entry in the application menu): `sudo apt install ./delta-hydragen_0.1.0-beta.8_amd64.deb`, then
+- `.deb` (with an entry in the application menu): `sudo apt install ./delta-hydragen_0.1.0-beta.9_amd64.deb`, then
   start “Delta HydraGen” from the application menu.
-- AppImage (no installation): `chmod +x delta-hydragen_0.1.0-beta.8_amd64.AppImage`, then start it. If it reports a
+- AppImage (no installation): `chmod +x delta-hydragen_0.1.0-beta.9_amd64.AppImage`, then start it. If it reports a
   FUSE error: `sudo apt install libfuse2t64` (Ubuntu 24.04 and newer) or `libfuse2` (22.04), or start it with
   `--appimage-extract-and-run`.
 - On Linux, models are stored in `~/modelle`.
@@ -184,7 +184,7 @@ all highlights are in [Benchmarks](BENCHMARKS.md), the procedure in the [measure
 - Measurement machines: Windows with AMD Ryzen 9 9950X3D2 (16 cores) and 192 GB RAM (RTX 5090); Linux with
   AMD Ryzen 9 5900X (12 cores) and 128 GB RAM (RTX 4070 Ti). Details: [measurement protocol](MEASUREMENT_PROTOCOL.md).
 - Qwen4-35B-A3B against llama.cpp (the first two tables) and against Basalt (the last table): measured on 18 Dec 2026
-  with the shipped server (server of 0.1.0-beta.8). The other tables: measured between 12 and 18 Dec 2026 with the
+  with the server of 0.1.0-beta.8 (0.1.0-beta.9 ships a newer server; answers unchanged). The other tables: measured between 12 and 18 Dec 2026 with the
   Delta servers of those days.
 - Factor > 1 means Delta ahead (tokens/s: Delta ÷ other program; times and KL distance: other program ÷ Delta).
   "preliminary": not final yet.
@@ -266,7 +266,7 @@ llama.cpp b13050 in its best setting (same file with vision part, 1 slot with co
 
 ² 1 agent, context filled; counts only while writing is at most 25 % slower.
 
-**Gemma 4 31B** (RTX 5090). In 0.1.0-beta.8 the app still runs Gemma 4 on llama.cpp; it will run on Delta in a coming version.
+**Gemma 4 31B** (RTX 5090). In 0.1.0-beta.9 the app still runs Gemma 4 on llama.cpp; it will run on Delta in a coming version.
 
 Note on both Gemma 4 tables: all rows except cold load and the KL distance were measured before the correction of
 the measuring tool of 18 Dec 2026 (llama.cpp ran on 4 instead of 16 cores); confirmed to have no effect for Qwen4 on

@@ -2,7 +2,7 @@
 
 [English](FEEDBACK.md)
 
-Danke fürs Testen. Fehler, Fragen und Wünsche zu Delta HydraGen 0.1.0-beta.8:
+Danke fürs Testen. Fehler, Fragen und Wünsche zu Delta HydraGen 0.1.0-beta.9:
 
 Bitte als [Issue](../../issues) melden, ein Issue je Thema. Schau vorher kurz, ob es das Thema schon gibt; dann dort
 ergänzen. Alles, was du dort schreibst, sehen alle, die zu diesem Repo eingeladen sind.

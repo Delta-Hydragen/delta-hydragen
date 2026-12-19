@@ -6,17 +6,18 @@
 > **Sperrfrist bis 20.12.2026, 12:00 Uhr MEZ (11:00 UTC).** Bitte Tests, Videos und Zahlen (zum Beispiel
 > Messwerte) zu Delta HydraGen frühestens dann veröffentlichen.
 
-> **Stand 18.12.2026, für Delta HydraGen 0.1.0-beta.8.**
+> **Stand 19.12.2026, für Delta HydraGen 0.1.0-beta.9.** Gemessen ist mit dem Server von 0.1.0-beta.8; 0.1.0-beta.9
+> liefert einen neueren Server mit (Antworten unverändert).
 > - Qwen4-35B-A3B UD-Q4_K_XL gegen llama.cpp auf der RTX 5090 (Tabelle 1.1), das Vorgabe-Modell der App (1.6) und
->   Qwen4 mit Bildteil gegen Basalt (Abschnitt 2) sind am 18.12.2026 mit dem ausgelieferten Server gemessen (Server von
->   0.1.0-beta.8).
+>   Qwen4 mit Bildteil gegen Basalt (Abschnitt 2) sind am 18.12.2026 mit dem Server von
+>   0.1.0-beta.8 gemessen.
 > - Die übrigen Zeilen sind zwischen dem 12. und 18.12.2026 mit den Delta-Servern dieser Tage gemessen; die Fussnote
 >   jeder Zeile nennt Tag und Server. Gemma 4 ist nach der Korrektur des Messwerkzeugs vom 18.12.2026 noch nicht
 >   nachgemessen (siehe 1.4).
 > - Die Vergleiche auf der RTX 5090 sind mit einer Leistungsgrenze von **400 W** gemessen. Deltas eigene Werte bei voller
 >   Leistung (600 W, ohne Faktoren) stehen in Abschnitt 4.
 > - Zeilen mit «vorläufig» sind noch nicht endgültig.
-> - In 0.1.0-beta.8 rechnet die App Gemma 4 noch über llama.cpp; über Delta in einer kommenden Version.
+> - In 0.1.0-beta.9 rechnet die App Gemma 4 noch über llama.cpp; über Delta in einer kommenden Version.
 
 ## Kurzfassung
 
@@ -68,7 +69,7 @@ llama.cpp Version b13050 mit derselben Datei wie Delta HydraGen.
 
 ### 1.1 Qwen4-35B-A3B UD-Q4_K_XL – RTX 5090, Windows
 
-Server von 0.1.0-beta.8 (der ausgelieferte Server), gemessen am 18.12.2026, RTX 5090 mit 400 W, llama.cpp b13050 mit
+Server von 0.1.0-beta.8, gemessen am 18.12.2026, RTX 5090 mit 400 W, llama.cpp b13050 mit
 derselben Datei, dieselbe CPU-Hälfte (16 logische Kerne), Median aus 3 Läufen, abwechselnd gemessen. Alle 19 Zeilen
 gültig. Leistungsgrenze vor und nach jedem Lauf gelesen; PCIe Gen5 x16, Treiber 621.40, Windows. Die Werte
 ersetzen die vom 12. bis 16.12.2026.
@@ -174,7 +175,7 @@ Dichtes Modell, die Datei, die die App herunterlädt.
 
 ### 1.4 Gemma 4 31B – RTX 5090
 
-In 0.1.0-beta.8 rechnet die App Gemma 4 noch über llama.cpp; über Delta in einer kommenden Version. Die Tabelle vergleicht Deltas
+In 0.1.0-beta.9 rechnet die App Gemma 4 noch über llama.cpp; über Delta in einer kommenden Version. Die Tabelle vergleicht Deltas
 eigenen Server mit llama.cpp und derselben Datei.
 
 **Hinweis zu den Zeilen mit den Fussnoten ² bis ⁴ (gemessen vom 16. bis 18.12.2026):** gemessen vor der Korrektur des
@@ -208,7 +209,7 @@ bestätigt, für Gemma 4 noch nicht nachgemessen.
 
 ### 1.5 Gemma 4 26B-A4B – RTX 5090
 
-Wie in 1.4: In 0.1.0-beta.8 rechnet die App Gemma 4 noch über llama.cpp; über Delta in einer kommenden Version.
+Wie in 1.4: In 0.1.0-beta.9 rechnet die App Gemma 4 noch über llama.cpp; über Delta in einer kommenden Version.
 
 **Hinweis zu den Zeilen mit den Fussnoten ² und ³ (gemessen am 16. und 17.12.2026):** gemessen vor der Korrektur des
 Messwerkzeugs vom 18.12.2026 (llama.cpp lief dabei auf 4 statt 16 Kernen); bei Qwen4 auf der 5090 ohne Einfluss

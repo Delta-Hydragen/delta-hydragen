@@ -6,17 +6,18 @@
 > **Embargo until 20 Dec 2026, 12:00 CET (11:00 UTC).** Please publish reviews, videos and numbers (for example
 > benchmark results) about Delta HydraGen no earlier than that.
 
-> **As of 18 Dec 2026, for Delta HydraGen 0.1.0-beta.8.**
+> **As of 19 Dec 2026, for Delta HydraGen 0.1.0-beta.9.** The measurements were made with the server of 0.1.0-beta.8;
+> 0.1.0-beta.9 ships a newer server (answers unchanged).
 > - Qwen4-35B-A3B UD-Q4_K_XL against llama.cpp on the RTX 5090 (table 1.1), the default model of the app (1.6) and
->   Qwen4 with vision part against Basalt (section 2) were measured on 18 Dec 2026 with the shipped server (server of
->   0.1.0-beta.8).
+>   Qwen4 with vision part against Basalt (section 2) were measured on 18 Dec 2026 with the server of
+>   0.1.0-beta.8.
 > - The other rows were measured between 12 and 18 Dec 2026 with the Delta servers of those days; the footnote of each
 >   row names the day and the server. Gemma 4 has not been measured again yet after the correction of the measuring
 >   tool of 18 Dec 2026 (see 1.4).
 > - The comparisons on the RTX 5090 were measured with a power limit of **400 W**. Delta's own values at full power
 >   (600 W, without factors) are in section 4.
 > - Rows marked "preliminary" are not final yet.
-> - In 0.1.0-beta.8 the app still runs Gemma 4 on llama.cpp; it will run on Delta in a coming version.
+> - In 0.1.0-beta.9 the app still runs Gemma 4 on llama.cpp; it will run on Delta in a coming version.
 
 ## Summary
 
@@ -171,7 +172,7 @@ Dense model, the file the app downloads.
 
 ### 1.4 Gemma 4 31B – RTX 5090
 
-In 0.1.0-beta.8 the app still runs Gemma 4 on llama.cpp; it will run on Delta in a coming version. The table compares Delta's own
+In 0.1.0-beta.9 the app still runs Gemma 4 on llama.cpp; it will run on Delta in a coming version. The table compares Delta's own
 server with llama.cpp and the same file.
 
 **Note on the rows with footnotes ² to ⁴ (measured 16 to 18 Dec 2026):** measured before the correction of the
@@ -205,7 +206,7 @@ RTX 5090, not yet measured again for Gemma 4.
 
 ### 1.5 Gemma 4 26B-A4B – RTX 5090
 
-As in 1.4: in 0.1.0-beta.8 the app still runs Gemma 4 on llama.cpp; it will run on Delta in a coming version.
+As in 1.4: in 0.1.0-beta.9 the app still runs Gemma 4 on llama.cpp; it will run on Delta in a coming version.
 
 **Note on the rows with footnotes ² and ³ (measured 16 and 17 Dec 2026):** measured before the correction of the
 measuring tool of 18 Dec 2026 (llama.cpp ran on 4 instead of 16 cores); confirmed to have no effect for Qwen4 on the

@@ -2,7 +2,7 @@
 
 [Deutsch](KNOWN_LIMITATIONS.de.md)
 
-Delta HydraGen 0.1.0-beta.8 is a pre-release. The following is known; feedback on it still helps
+Delta HydraGen 0.1.0-beta.9 is a pre-release. The following is known; feedback on it still helps
 ([Feedback](FEEDBACK.md)).
 
 ## Hardware and system

@@ -11,7 +11,7 @@
 > Messwerte) zu Delta HydraGen frühestens dann veröffentlichen.
 
 > [!NOTE]
-> **Vorabversion 0.1.0-beta.8.** Diese Version ist zum Testen vor der Veröffentlichung von 0.1.0. Es fehlt noch
+> **Vorabversion 0.1.0-beta.9.** Diese Version ist zum Testen vor der Veröffentlichung von 0.1.0. Es fehlt noch
 > einiges, und es kann Fehler geben: [Bekannte Grenzen](KNOWN_LIMITATIONS.de.md).
 
 1. [Was ist Delta HydraGen?](#was-ist-delta-hydragen)
@@ -77,19 +77,19 @@ braucht Delta kein Internet.
 ## Herunterladen und installieren
 
 Das Repo ist privat: Nimm die Einladung an (E-Mail von GitHub), melde dich bei GitHub an und öffne
-[Releases](../../releases) → «Delta HydraGen 0.1.0-beta.8» (Vorabversion). Hier gibt es nur die Programme, keinen
+[Releases](../../releases) → «Delta HydraGen 0.1.0-beta.9» (Vorabversion). Hier gibt es nur die Programme, keinen
 Quellcode.
 
 | System | Datei |
 | --- | --- |
-| Windows 10 und 11 | `Delta-HydraGen_0.1.0-beta.8_x64-setup.exe` (empfohlen; für deinen Benutzer, ohne Adminrechte). Die MSI-Dateien (`…_de-DE.msi`, `…_en-US.msi`) nur für die Verteilung mit Adminrechten. |
-| Linux x86_64 | `delta-hydragen_0.1.0-beta.8_amd64.deb` oder `delta-hydragen_0.1.0-beta.8_amd64.AppImage` |
+| Windows 10 und 11 | `Delta-HydraGen_0.1.0-beta.9_x64-setup.exe` (empfohlen; für deinen Benutzer, ohne Adminrechte). Die MSI-Dateien (`…_de-DE.msi`, `…_en-US.msi`) nur für die Verteilung mit Adminrechten. |
+| Linux x86_64 | `delta-hydragen_0.1.0-beta.9_amd64.deb` oder `delta-hydragen_0.1.0-beta.9_amd64.AppImage` |
 | alle | `SHA256SUMS` mit den Prüfsummen aller Dateien |
 
 Die App bringt ihren Server mit; die Server-Pakete im Release brauchst du nicht eigens zu laden.
 
 **Prüfsumme (optional).** Windows, PowerShell im Download-Ordner:
-`Get-FileHash .\Delta-HydraGen_0.1.0-beta.8_x64-setup.exe -Algorithm SHA256`. Linux:
+`Get-FileHash .\Delta-HydraGen_0.1.0-beta.9_x64-setup.exe -Algorithm SHA256`. Linux:
 `sha256sum -c --ignore-missing SHA256SUMS`. Der Wert muss mit der Zeile in `SHA256SUMS` übereinstimmen.
 
 **Windows.**
@@ -106,9 +106,9 @@ Die App bringt ihren Server mit; die Server-Pakete im Release brauchst du nicht 
 
 **Linux.**
 
-- `.deb` (mit Eintrag im Anwendungsmenü): `sudo apt install ./delta-hydragen_0.1.0-beta.8_amd64.deb`, danach
+- `.deb` (mit Eintrag im Anwendungsmenü): `sudo apt install ./delta-hydragen_0.1.0-beta.9_amd64.deb`, danach
   «Delta HydraGen» im Anwendungsmenü starten.
-- AppImage (ohne Installation): `chmod +x delta-hydragen_0.1.0-beta.8_amd64.AppImage`, dann starten. Meldet sie einen
+- AppImage (ohne Installation): `chmod +x delta-hydragen_0.1.0-beta.9_amd64.AppImage`, dann starten. Meldet sie einen
   Fehler mit FUSE: `sudo apt install libfuse2t64` (Ubuntu 24.04 und neuer) bzw. `libfuse2` (22.04), oder mit
   `--appimage-extract-and-run` starten.
 - Unter Linux liegen Modelle in `~/modelle`.
@@ -205,7 +205,7 @@ Linux) und alle Stärken stehen unter [Messwerte](BENCHMARKS.de.md), das Verfahr
 - Messrechner: Windows mit AMD Ryzen 9 9950X3D2 (16 Kerne) und 192 GB RAM (RTX 5090); Linux mit AMD Ryzen 9 5900X
   (12 Kerne) und 128 GB RAM (RTX 4070 Ti). Einzelheiten: [Messprotokoll](MEASUREMENT_PROTOCOL.de.md).
 - Qwen4-35B-A3B gegen llama.cpp (die ersten beiden Tabellen) und gegen Basalt (die letzte Tabelle): gemessen am
-  18.12.2026 mit dem ausgelieferten Server (Server von 0.1.0-beta.8). Die übrigen Tabellen: gemessen zwischen dem 12.
+  18.12.2026 mit dem Server von 0.1.0-beta.8 (0.1.0-beta.9 liefert einen neueren Server mit; Antworten unverändert). Die übrigen Tabellen: gemessen zwischen dem 12.
   und 18.12.2026 mit den Delta-Servern dieser Tage.
 - Faktor > 1 heisst Delta vorn (Tokens/s: Delta ÷ anderes Programm; Zeiten und KL-Abstand: anderes Programm ÷ Delta).
   «vorläufig»: noch nicht endgültig.
@@ -214,7 +214,7 @@ Linux) und alle Stärken stehen unter [Messwerte](BENCHMARKS.de.md), das Verfahr
 
 **Qwen4-35B-A3B UD-Q4_K_XL** (RTX 5090)
 
-Server von 0.1.0-beta.8 (der ausgelieferte Server), gemessen am 18.12.2026, RTX 5090 mit 400 W, llama.cpp b13050 mit
+Server von 0.1.0-beta.8, gemessen am 18.12.2026, RTX 5090 mit 400 W, llama.cpp b13050 mit
 derselben Datei, dieselbe CPU-Hälfte (16 logische Kerne), Median aus 3 Läufen, abwechselnd gemessen. Alle Zeilen
 gültig.
 
@@ -288,7 +288,7 @@ llama.cpp b13050 in seiner besten Einstellung (dieselbe Datei mit Bildteil, 1 Pl
 
 ² 1 Agent, Kontext gefüllt; zählt nur, solange das Schreiben höchstens 25 % langsamer ist.
 
-**Gemma 4 31B** (RTX 5090). In 0.1.0-beta.8 rechnet die App Gemma 4 noch über llama.cpp; über Delta in einer kommenden Version.
+**Gemma 4 31B** (RTX 5090). In 0.1.0-beta.9 rechnet die App Gemma 4 noch über llama.cpp; über Delta in einer kommenden Version.
 
 Hinweis zu beiden Gemma-4-Tabellen: Alle Zeilen ausser «Laden kalt» und dem KL-Abstand sind gemessen vor der Korrektur
 des Messwerkzeugs vom 18.12.2026 (llama.cpp lief dabei auf 4 statt 16 Kernen); bei Qwen4 auf der 5090 ohne Einfluss

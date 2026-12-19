@@ -2,7 +2,7 @@
 
 [English](KNOWN_LIMITATIONS.md)
 
-Delta HydraGen 0.1.0-beta.8 ist eine Vorabversion. Das hier ist bekannt; Rückmeldungen dazu helfen trotzdem
+Delta HydraGen 0.1.0-beta.9 ist eine Vorabversion. Das hier ist bekannt; Rückmeldungen dazu helfen trotzdem
 ([Rückmeldung](FEEDBACK.de.md)).
 
 ## Hardware und System
