@@ -268,43 +268,43 @@ llama.cpp b13050 in its best setting (same file with vision part, 1 slot with co
 
 **Gemma 4 31B** (RTX 5090). In 0.1.0-beta.9 the app still runs Gemma 4 on llama.cpp; it will run on Delta in a coming version.
 
-Note on both Gemma 4 tables: all rows except cold load and the KL distance were measured before the correction of
-the measuring tool of 18 Dec 2026 (llama.cpp ran on 4 instead of 16 cores); confirmed to have no effect for Qwen4 on
-the RTX 5090, not yet measured again for Gemma 4.
+Note on both Gemma 4 tables: the speed rows were measured again on 19 Dec 2026 with the server of 0.1.0-beta.9, after
+the correction of the measuring tool of 18 Dec 2026 (llama.cpp on 16 instead of 4 cores). All rows with their ranges:
+[Benchmarks](BENCHMARKS.md), sections 1.4 and 1.5.
 
 <table>
 <thead><tr><th align="left" width="400">Discipline</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Factor</th></tr></thead>
 <tbody>
-<tr><td align="left">Prefill 2K (tok/s)</td><td align="right"><b>2,842.1</b></td><td align="right">2,501.7</td><td align="right">🟢 <b>1.14×</b></td></tr>
-<tr><td align="left">Prefill 16K (tok/s) ¹ <i>(preliminary)</i></td><td align="right"><b>2,626.2</b></td><td align="right">2,542.5</td><td align="right">🟢 <b>1.03×</b></td></tr>
-<tr><td align="left">Writing, 1 agent, with draft (tok/s)</td><td align="right"><b>151.9</b></td><td align="right">139.0</td><td align="right">🟢 <b>1.09×</b></td></tr>
-<tr><td align="left">Finished answer 2K → 512 tokens (s)</td><td align="right"><b>2.97</b></td><td align="right">3.97</td><td align="right">🟢 <b>1.34×</b></td></tr>
-<tr><td align="left">8 agents at once (tok/s) ²</td><td align="right"><b>376.9</b></td><td align="right">361.2</td><td align="right">🟢 <b>1.04×</b></td></tr>
+<tr><td align="left">Prefill 2K (tok/s)</td><td align="right"><b>2,953.3</b></td><td align="right">2,505.9</td><td align="right">🟢 <b>1.18×</b></td></tr>
+<tr><td align="left">Prefill 16K (tok/s) ¹</td><td align="right"><b>2,614.8</b></td><td align="right">2,554.5</td><td align="right">⚪ <b>1.02×</b></td></tr>
+<tr><td align="left">Writing, 1 agent, with draft (tok/s)</td><td align="right"><b>157.2</b></td><td align="right">138.5</td><td align="right">🟢 <b>1.14×</b></td></tr>
+<tr><td align="left">Finished answer 2K → 512 tokens (s)</td><td align="right"><b>2.89</b></td><td align="right">4.00</td><td align="right">🟢 <b>1.39×</b></td></tr>
+<tr><td align="left">8 agents at once (tok/s) ²</td><td align="right"><b>377.4</b></td><td align="right">373.8</td><td align="right">⚪ <b>1.01×</b></td></tr>
 <tr><td align="left">Distance to the original (KL, 512-token set)</td><td align="right"><b>0.1367</b></td><td align="right">0.1762</td><td align="right">🟢 <b>1.29×</b></td></tr>
 </tbody>
 </table>
 
-¹ Delta server with the new prefill rework, not yet in a shipped server package (it comes with the next one).
+¹ Level: the lead is under 3 %.
 
-² Delta server with the rework from the server package of 18 Dec 2026 (included in beta.8); llama.cpp in its faster setting (without draft).
+² llama.cpp in the better of its two settings (here with draft). Level: the ranges of the runs overlap.
 
 **Gemma 4 26B-A4B** (RTX 5090)
 
 <table>
 <thead><tr><th align="left" width="400">Discipline</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Factor</th></tr></thead>
 <tbody>
-<tr><td align="left">Cold load to first answer (s)</td><td align="right"><b>8.671</b></td><td align="right">9.236</td><td align="right">🟢 <b>1.07×</b></td></tr>
-<tr><td align="left">Prefill 2K (tok/s)</td><td align="right"><b>15,905.8</b></td><td align="right">11,417.9</td><td align="right">🟢 <b>1.39×</b></td></tr>
-<tr><td align="left">Writing, 1 agent, with draft (tok/s)</td><td align="right"><b>353.3</b></td><td align="right">339.8</td><td align="right">🟢 <b>1.04×</b></td></tr>
-<tr><td align="left">Finished answer 2K → 512 tokens (s) ¹</td><td align="right"><b>1.563</b></td><td align="right">1.718</td><td align="right">🟢 <b>1.10×</b></td></tr>
-<tr><td align="left">8 agents at once (tok/s) ²</td><td align="right"><b>696.1</b></td><td align="right">665.0</td><td align="right">🟢 <b>1.05×</b></td></tr>
+<tr><td align="left">Cold load to first answer (s) ¹</td><td align="right"><b>9.19</b></td><td align="right">9.16</td><td align="right">⚪ <b>1.00×</b></td></tr>
+<tr><td align="left">Prefill 2K (tok/s)</td><td align="right"><b>16,008.5</b></td><td align="right">11,463.9</td><td align="right">🟢 <b>1.40×</b></td></tr>
+<tr><td align="left">Writing, 1 agent, with draft (tok/s)</td><td align="right"><b>383.2</b></td><td align="right">345.0</td><td align="right">🟢 <b>1.11×</b></td></tr>
+<tr><td align="left">Finished answer 2K → 512 tokens (s)</td><td align="right"><b>1.526</b></td><td align="right">1.613</td><td align="right">🟢 <b>1.06×</b></td></tr>
+<tr><td align="left">8 agents at once (tok/s) ²</td><td align="right"><b>759.9</b></td><td align="right">744.7</td><td align="right">⚪ <b>1.02×</b></td></tr>
 <tr><td align="left">Distance to the original (KL, 512-token set) ³ <i>(preliminary)</i></td><td align="right"><b>0.3376</b></td><td align="right">0.3591</td><td align="right">🟢 <b>1.06×</b></td></tr>
 </tbody>
 </table>
 
-¹ Delta server with the rework from the server package of 18 Dec 2026 (included in beta.8).
+¹ Level: the ranges of the runs overlap.
 
-² llama.cpp in its faster setting (without draft).
+² llama.cpp in its faster setting (without draft). Level: the ranges of the runs overlap.
 
 ³ Accuracy check with 128 texts; the 16K part will follow.
 

@@ -290,43 +290,43 @@ llama.cpp b13050 in seiner besten Einstellung (dieselbe Datei mit Bildteil, 1 Pl
 
 **Gemma 4 31B** (RTX 5090). In 0.1.0-beta.9 rechnet die App Gemma 4 noch über llama.cpp; über Delta in einer kommenden Version.
 
-Hinweis zu beiden Gemma-4-Tabellen: Alle Zeilen ausser «Laden kalt» und dem KL-Abstand sind gemessen vor der Korrektur
-des Messwerkzeugs vom 18.12.2026 (llama.cpp lief dabei auf 4 statt 16 Kernen); bei Qwen4 auf der 5090 ohne Einfluss
-bestätigt, für Gemma 4 noch nicht nachgemessen.
+Hinweis zu beiden Gemma-4-Tabellen: Die Zeilen zur Geschwindigkeit sind am 19.12.2026 mit dem Server von 0.1.0-beta.9
+nachgemessen, nach der Korrektur des Messwerkzeugs vom 18.12.2026 (llama.cpp auf 16 statt 4 Kernen). Alle Zeilen mit
+ihren Spannen: [Messwerte](BENCHMARKS.de.md), Abschnitte 1.4 und 1.5.
 
 <table>
 <thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
-<tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>2 842,1</b></td><td align="right">2 501,7</td><td align="right">🟢 <b>1,14×</b></td></tr>
-<tr><td align="left">Prefill 16K (Tok/s) ¹ <i>(vorläufig)</i></td><td align="right"><b>2 626,2</b></td><td align="right">2 542,5</td><td align="right">🟢 <b>1,03×</b></td></tr>
-<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><b>151,9</b></td><td align="right">139,0</td><td align="right">🟢 <b>1,09×</b></td></tr>
-<tr><td align="left">Fertige Antwort 2K → 512 Tokens (s)</td><td align="right"><b>2,97</b></td><td align="right">3,97</td><td align="right">🟢 <b>1,34×</b></td></tr>
-<tr><td align="left">8 Agents gleichzeitig (Tok/s) ²</td><td align="right"><b>376,9</b></td><td align="right">361,2</td><td align="right">🟢 <b>1,04×</b></td></tr>
+<tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>2 953,3</b></td><td align="right">2 505,9</td><td align="right">🟢 <b>1,18×</b></td></tr>
+<tr><td align="left">Prefill 16K (Tok/s) ¹</td><td align="right"><b>2 614,8</b></td><td align="right">2 554,5</td><td align="right">⚪ <b>1,02×</b></td></tr>
+<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><b>157,2</b></td><td align="right">138,5</td><td align="right">🟢 <b>1,14×</b></td></tr>
+<tr><td align="left">Fertige Antwort 2K → 512 Tokens (s)</td><td align="right"><b>2,89</b></td><td align="right">4,00</td><td align="right">🟢 <b>1,39×</b></td></tr>
+<tr><td align="left">8 Agents gleichzeitig (Tok/s) ²</td><td align="right"><b>377,4</b></td><td align="right">373,8</td><td align="right">⚪ <b>1,01×</b></td></tr>
 <tr><td align="left">Abstand zum Original (KL, Satz 512)</td><td align="right"><b>0,1367</b></td><td align="right">0,1762</td><td align="right">🟢 <b>1,29×</b></td></tr>
 </tbody>
 </table>
 
-¹ Delta-Server mit dem neuen Prefill-Umbau, noch nicht in einem ausgelieferten Server-Paket (kommt mit dem nächsten).
+¹ Gleichauf: Der Vorsprung liegt unter 3 %.
 
-² Delta-Server mit dem Umbau aus dem Server-Paket vom 18.12.2026 (in beta.8 enthalten); llama.cpp mit seiner schnelleren Einstellung (ohne Entwurf).
+² llama.cpp in der besseren seiner beiden Einstellungen (hier mit Entwurf). Gleichauf: Die Spannen der Läufe überlappen.
 
 **Gemma 4 26B-A4B** (RTX 5090)
 
 <table>
 <thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
-<tr><td align="left">Laden kalt bis zur ersten Antwort (s)</td><td align="right"><b>8,671</b></td><td align="right">9,236</td><td align="right">🟢 <b>1,07×</b></td></tr>
-<tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>15 905,8</b></td><td align="right">11 417,9</td><td align="right">🟢 <b>1,39×</b></td></tr>
-<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><b>353,3</b></td><td align="right">339,8</td><td align="right">🟢 <b>1,04×</b></td></tr>
-<tr><td align="left">Fertige Antwort 2K → 512 Tokens (s) ¹</td><td align="right"><b>1,563</b></td><td align="right">1,718</td><td align="right">🟢 <b>1,10×</b></td></tr>
-<tr><td align="left">8 Agents gleichzeitig (Tok/s) ²</td><td align="right"><b>696,1</b></td><td align="right">665,0</td><td align="right">🟢 <b>1,05×</b></td></tr>
+<tr><td align="left">Laden kalt bis zur ersten Antwort (s) ¹</td><td align="right"><b>9,19</b></td><td align="right">9,16</td><td align="right">⚪ <b>1,00×</b></td></tr>
+<tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>16 008,5</b></td><td align="right">11 463,9</td><td align="right">🟢 <b>1,40×</b></td></tr>
+<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><b>383,2</b></td><td align="right">345,0</td><td align="right">🟢 <b>1,11×</b></td></tr>
+<tr><td align="left">Fertige Antwort 2K → 512 Tokens (s)</td><td align="right"><b>1,526</b></td><td align="right">1,613</td><td align="right">🟢 <b>1,06×</b></td></tr>
+<tr><td align="left">8 Agents gleichzeitig (Tok/s) ²</td><td align="right"><b>759,9</b></td><td align="right">744,7</td><td align="right">⚪ <b>1,02×</b></td></tr>
 <tr><td align="left">Abstand zum Original (KL, Satz 512) ³ <i>(vorläufig)</i></td><td align="right"><b>0,3376</b></td><td align="right">0,3591</td><td align="right">🟢 <b>1,06×</b></td></tr>
 </tbody>
 </table>
 
-¹ Delta-Server mit dem Umbau aus dem Server-Paket vom 18.12.2026 (in beta.8 enthalten).
+¹ Gleichauf: Die Spannen der Läufe überlappen.
 
-² llama.cpp mit seiner schnelleren Einstellung (ohne Entwurf).
+² llama.cpp mit seiner schnelleren Einstellung (ohne Entwurf). Gleichauf: Die Spannen der Läufe überlappen.
 
 ³ Genauigkeitsprüfung mit 128 Texten; der 16K-Teil folgt.
 
