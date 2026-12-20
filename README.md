@@ -6,10 +6,6 @@
 
 [Deutsch](README.de.md)
 
-> [!IMPORTANT]
-> **Embargo until 20 Dec 2026, 12:00 CET (11:00 UTC).** Please publish reviews, videos and numbers (for example
-> benchmark results) about Delta HydraGen no earlier than that.
-
 > [!NOTE]
 > **Pre-release 0.1.0-beta.11.** This version is for testing before the release of 0.1.0. Some things are still
 > missing, and there may be bugs: [Known limitations](KNOWN_LIMITATIONS.md).

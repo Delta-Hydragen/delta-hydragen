@@ -2,10 +2,6 @@
 
 [English](BENCHMARKS.md) · [Messprotokoll](MEASUREMENT_PROTOCOL.de.md) · [Rohdaten](RAW_DATA.md)
 
-> [!IMPORTANT]
-> **Sperrfrist bis 20.12.2026, 12:00 Uhr MEZ (11:00 UTC).** Bitte Tests, Videos und Zahlen (zum Beispiel
-> Messwerte) zu Delta HydraGen frühestens dann veröffentlichen.
-
 > **Stand 20.12.2026, für Delta HydraGen 0.1.0-beta.11.** Neu für 0.1.0-beta.11, am 20.12.2026 mit seinem Server
 > gemessen: Tabelle 1.9.
 >

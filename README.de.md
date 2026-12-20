@@ -6,10 +6,6 @@
 
 [English](README.md)
 
-> [!IMPORTANT]
-> **Sperrfrist bis 20.12.2026, 12:00 Uhr MEZ (11:00 UTC).** Bitte Tests, Videos und Zahlen (zum Beispiel
-> Messwerte) zu Delta HydraGen frühestens dann veröffentlichen.
-
 > [!NOTE]
 > **Vorabversion 0.1.0-beta.11.** Diese Version ist zum Testen vor der Veröffentlichung von 0.1.0. Es fehlt noch
 > einiges, und es kann Fehler geben: [Bekannte Grenzen](KNOWN_LIMITATIONS.de.md).

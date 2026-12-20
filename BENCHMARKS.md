@@ -2,10 +2,6 @@
 
 [Deutsch](BENCHMARKS.de.md) · [Measurement protocol](MEASUREMENT_PROTOCOL.md) · [Raw data](RAW_DATA.md)
 
-> [!IMPORTANT]
-> **Embargo until 20 Dec 2026, 12:00 CET (11:00 UTC).** Please publish reviews, videos and numbers (for example
-> benchmark results) about Delta HydraGen no earlier than that.
-
 > **As of 20 Dec 2026, for Delta HydraGen 0.1.0-beta.11.** New for 0.1.0-beta.11, measured on 20 Dec 2026 with its
 > server: table 1.9.
 >
