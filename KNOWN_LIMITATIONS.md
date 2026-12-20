@@ -2,7 +2,7 @@
 
 [Deutsch](KNOWN_LIMITATIONS.de.md)
 
-Delta HydraGen 0.1.0-beta.10 is a pre-release. The following is known; feedback on it still helps
+Delta HydraGen 0.1.0-beta.11 is a pre-release. The following is known; feedback on it still helps
 ([Feedback](FEEDBACK.md)).
 
 ## Hardware and system
@@ -33,7 +33,7 @@ Delta HydraGen 0.1.0-beta.10 is a pre-release. The following is known; feedback 
 - GGUF files only. The app marks architectures that Delta does not support.
 - One model at a time; switching restarts the server.
 - Models marked “Not optimized” run on the included llama.cpp and are slower than optimized ones. Gemma 4 runs on Delta;
-  Gemma 4 now also understands images in Delta (12B, 26B-A4B, 31B).
+  Gemma 4 now also understands images in Delta (E2B, E4B, 12B, 26B-A4B, 31B).
 - Qwen3.8-27B and Gemma 4 31B need about 24 GB of graphics memory.
 - Qwen3.6-12B gets no tools; all other models in the catalog do.
 - A context you set yourself is limited to what fits safely on the graphics card. If the system memory is not enough
@@ -115,8 +115,8 @@ Feedback is especially welcome here:
 - “Choose folder…” and “Open folder” in the installed app, on Linux on a real desktop.
 
 - **Second graphics card (Gemma 4 26B-A4B):** experimental and off by default, switch in the app. It helps
-  only when the first card has very little room for the experts; otherwise Delta stays with one card. Tested on Windows
-  only.
+  when the first card has little room for the experts, with several chats also with a bit more room; otherwise Delta
+  stays with one card. Tested on Windows only.
 
 ## Outlook
 

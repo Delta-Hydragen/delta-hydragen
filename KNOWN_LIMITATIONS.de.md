@@ -2,7 +2,7 @@
 
 [English](KNOWN_LIMITATIONS.md)
 
-Delta HydraGen 0.1.0-beta.10 ist eine Vorabversion. Das hier ist bekannt; Rückmeldungen dazu helfen trotzdem
+Delta HydraGen 0.1.0-beta.11 ist eine Vorabversion. Das hier ist bekannt; Rückmeldungen dazu helfen trotzdem
 ([Rückmeldung](FEEDBACK.de.md)).
 
 ## Hardware und System
@@ -33,7 +33,7 @@ Delta HydraGen 0.1.0-beta.10 ist eine Vorabversion. Das hier ist bekannt; Rückm
 - Nur GGUF-Dateien. Bauarten, die Delta nicht unterstützt, kennzeichnet die App.
 - Ein Modell zur gleichen Zeit; ein Wechsel startet den Server neu.
 - Modelle mit «Nicht optimiert» laufen über das mitgelieferte llama.cpp und sind langsamer als optimierte. Gemma 4 läuft über
-  Delta; Gemma 4 versteht Bilder jetzt auch in Delta (12B, 26B-A4B, 31B).
+  Delta; Gemma 4 versteht Bilder jetzt auch in Delta (E2B, E4B, 12B, 26B-A4B, 31B).
 - Qwen3.8-27B und Gemma 4 31B brauchen rund 24 GB Grafikspeicher.
 - Qwen3.6-12B bekommt keine Werkzeuge; alle anderen Modelle im Katalog schon.
 - Einen selbst gesetzten Kontext begrenzt die App auf das, was sicher auf die Grafikkarte passt. Reicht der
@@ -116,8 +116,8 @@ Hier sind Rückmeldungen besonders willkommen:
 - «Ordner wählen…» und «Ordner öffnen» in der installierten App, unter Linux auf einem echten Desktop.
 
 - **Zweite Grafikkarte (Gemma 4 26B-A4B):** experimentell und ab Werk aus, Schalter in der App. Sie hilft nur,
-  wenn auf der ersten Karte sehr wenig Platz für die Experten bleibt; sonst bleibt Delta bei einer Karte. Nur unter
-  Windows geprüft.
+  wenn auf der ersten Karte wenig Platz für die Experten bleibt, mit mehreren Chats auch bei etwas mehr Platz; sonst
+  bleibt Delta bei einer Karte. Nur unter Windows geprüft.
 
 ## Ausblick
 

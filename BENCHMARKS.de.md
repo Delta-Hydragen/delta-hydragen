@@ -6,6 +6,9 @@
 > **Sperrfrist bis 20.12.2026, 12:00 Uhr MEZ (11:00 UTC).** Bitte Tests, Videos und Zahlen (zum Beispiel
 > Messwerte) zu Delta HydraGen frühestens dann veröffentlichen.
 
+> **Stand 20.12.2026, für Delta HydraGen 0.1.0-beta.11.** Neu für 0.1.0-beta.11, am 20.12.2026 mit seinem Server
+> gemessen: Tabelle 1.9.
+>
 > **Stand 19.12.2026, für Delta HydraGen 0.1.0-beta.10.** Gemessen ist meist mit dem Server von 0.1.0-beta.8;
 > 0.1.0-beta.9 und 0.1.0-beta.10 liefern neuere Server mit (Antworten unverändert).
 > - Neu für 0.1.0-beta.10, am 19.12.2026 mit einem Entwicklungsbau seines Servers gemessen: Tabellen 1.7 und 1.8 und
@@ -323,6 +326,60 @@ Spannen (Delta / llama.cpp, Tok/s): 102,7–136,8 / 91,3–93,8 und 94,2–109,1
 Gegen Delta mit einer Karte (gleiche Reserve, Experten auf die Karte kopiert): 105,9 [91,9–111,4] und 93,6 [89,5–96,0]
 Tok/s. Die Spannen überlappen; ein Gewinn gegen eine Karte allein ist darum **noch nicht belegt**. Prefill 1K / 8K: Delta
 mit zwei Karten 3 375 / 5 627, llama.cpp 2 795 / 4 213 Tok/s.
+
+### 1.9 Gemma 4 E4B und E2B gegen llama.cpp – RTX A4000
+
+Neu in 0.1.0-beta.11: Die beiden kleinen Gemma-4-Modelle rechnen über Delta, ab Werk mit Bildern und mit MTP-Entwurf.
+
+Bedingungen: Gemma 4 E4B und E2B, je UD-Q4_K_XL von unsloth mit Bildteil `mmproj-F16`; RTX A4000 (16 GB), allein auf
+der Karte; Windows; ein Chat, Kontext 8 192, Denken aus, Temperatur 0. Vorabbau des Servers von 0.1.0-beta.11 mit
+demselben Servercode wie das ausgelieferte Paket, ab Werk ohne Schalter, **mit MTP-Entwurf** (Vorgabe). llama.cpp b13050,
+so gestartet wie in der App, **ohne Entwurf** (`-c 8192 -np 1 --jinja -ngl 999`, mit Bild dazu `--mmproj`). Gemessen am
+20.12.2026: jeder Lauf mit frisch gestartetem Server und einer Aufwärmfrage, Delta und llama.cpp abwechselnd, Median aus
+3 Läufen. Kurze Frage: 28 Prompt-Tokens; langer Text: 2 842 Prompt-Tokens; je 256 Tokens Antwort. Bilder: PNG 512×288
+(klein) und 1280×720 (gross) mit derselben Frage, 128 Tokens Antwort. Andere Karten sind für diese Modelle nicht gemessen.
+
+**Gemma 4 E4B**
+
+<table>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th><th align="right" width="140">mindestens ¹</th></tr></thead>
+<tbody>
+<tr><td align="left">Schreiben, kurze Frage (Tok/s)</td><td align="right"><b>105,4</b></td><td align="right">83,0</td><td align="right">🟢 <b>1,27×</b></td><td align="right">1,26×</td></tr>
+<tr><td align="left">Schreiben nach 2,8K-Text (Tok/s)</td><td align="right"><b>129,7</b></td><td align="right">80,5</td><td align="right">🟢 <b>1,61×</b></td><td align="right">1,59×</td></tr>
+<tr><td align="left">Prefill 2,8K-Text (Tok/s)</td><td align="right"><b>5 211</b></td><td align="right">5 026</td><td align="right">⚪ <b>1,04×</b></td><td align="right">1,03×</td></tr>
+<tr><td align="left">Fertige Antwort, kurze Frage, 256 Tokens (s)</td><td align="right"><b>2,46</b></td><td align="right">3,21</td><td align="right">🟢 <b>1,30×</b></td><td align="right">1,29×</td></tr>
+<tr><td align="left">Fertige Antwort nach 2,8K-Text, 256 Tokens (s)</td><td align="right"><b>2,52</b></td><td align="right">3,73</td><td align="right">🟢 <b>1,48×</b></td><td align="right">1,48×</td></tr>
+<tr><td align="left">Kleines Bild: erstes Token (ms)</td><td align="right"><b>90</b></td><td align="right">119</td><td align="right">🟢 <b>1,32×</b></td><td align="right">1,15×</td></tr>
+<tr><td align="left">Grosses Bild: erstes Token (ms) ²</td><td align="right"><b>216</b></td><td align="right">208</td><td align="right">🔴 <b>0,96×</b></td><td align="right">0,95×</td></tr>
+<tr><td align="left">Schreiben nach kleinem Bild (Tok/s)</td><td align="right"><b>131,9</b></td><td align="right">83,1</td><td align="right">🟢 <b>1,59×</b></td><td align="right">1,59×</td></tr>
+<tr><td align="left">Schreiben nach grossem Bild (Tok/s)</td><td align="right"><b>126,4</b></td><td align="right">82,6</td><td align="right">🟢 <b>1,53×</b></td><td align="right">1,53×</td></tr>
+</tbody>
+</table>
+
+**Gemma 4 E2B**
+
+<table>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th><th align="right" width="140">mindestens ¹</th></tr></thead>
+<tbody>
+<tr><td align="left">Schreiben, kurze Frage (Tok/s)</td><td align="right"><b>158,3</b></td><td align="right">138,4</td><td align="right">🟢 <b>1,14×</b></td><td align="right">1,13×</td></tr>
+<tr><td align="left">Schreiben nach 2,8K-Text (Tok/s)</td><td align="right"><b>203,0</b></td><td align="right">134,8</td><td align="right">🟢 <b>1,51×</b></td><td align="right">1,48×</td></tr>
+<tr><td align="left">Prefill 2,8K-Text (Tok/s)</td><td align="right"><b>14 517</b></td><td align="right">12 422</td><td align="right">🟢 <b>1,17×</b></td><td align="right">1,11×</td></tr>
+<tr><td align="left">Fertige Antwort, kurze Frage, 256 Tokens (s)</td><td align="right"><b>1,64</b></td><td align="right">1,98</td><td align="right">🟢 <b>1,21×</b></td><td align="right">1,19×</td></tr>
+<tr><td align="left">Fertige Antwort nach 2,8K-Text, 256 Tokens (s)</td><td align="right"><b>1,46</b></td><td align="right">2,13</td><td align="right">🟢 <b>1,46×</b></td><td align="right">1,44×</td></tr>
+<tr><td align="left">Kleines Bild: erstes Token (ms)</td><td align="right"><b>65</b></td><td align="right">84</td><td align="right">🟢 <b>1,29×</b></td><td align="right">1,06×</td></tr>
+<tr><td align="left">Grosses Bild: erstes Token (ms) ²</td><td align="right"><b>163</b></td><td align="right">155</td><td align="right">🔴 <b>0,95×</b></td><td align="right">0,93×</td></tr>
+<tr><td align="left">Schreiben nach kleinem Bild (Tok/s)</td><td align="right"><b>191,6</b></td><td align="right">138,7</td><td align="right">🟢 <b>1,38×</b></td><td align="right">1,34×</td></tr>
+<tr><td align="left">Schreiben nach grossem Bild (Tok/s)</td><td align="right"><b>168,0</b></td><td align="right">138,0</td><td align="right">🟢 <b>1,22×</b></td><td align="right">1,20×</td></tr>
+</tbody>
+</table>
+
+Bei Zeiten ist der Faktor llama.cpp ÷ Delta; über 1 ist Delta schneller.
+
+¹ Schlechtester Delta-Lauf gegen besten llama.cpp-Lauf. Prefill E4B: gleichauf, weil der Vorsprung dort unter 3 % liegt.
+
+² Nach einem grossen Bild kommt das erste Wort mit Delta etwas später (8 ms); geschrieben wird danach schneller.
+
+Spannen (Delta / llama.cpp, in der Reihenfolge der Zeilen): E4B 104,8–106,8 / 82,8–83,2, 129,0–131,5 / 80,3–80,9, 5 169–5 244 / 4 994–5 032, 2,43–2,48 / 3,20–3,21, 2,48–2,52 / 3,72–3,74, 88–103 / 118–125, 214–218 / 207–209, 131,9–132,0 / 83,0–83,1, 126,4–126,4 / 82,6–82,7; E2B 157,4–158,6 / 138,0–139,3, 201,9–203,3 / 134,4–136,3, 14 049–14 620 / 11 973–12 638, 1,63–1,65 / 1,97–1,98, 1,45–1,46 / 2,10–2,13, 64–66 / 70–89, 162–167 / 155–160, 189,5–192,0 / 138,3–141,7, 167,9–168,2 / 137,6–140,5.
 
 ## 2 Delta HydraGen im Vergleich mit Basalt
 

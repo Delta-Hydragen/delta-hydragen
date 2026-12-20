@@ -11,7 +11,7 @@
 > benchmark results) about Delta HydraGen no earlier than that.
 
 > [!NOTE]
-> **Pre-release 0.1.0-beta.10.** This version is for testing before the release of 0.1.0. Some things are still
+> **Pre-release 0.1.0-beta.11.** This version is for testing before the release of 0.1.0. Some things are still
 > missing, and there may be bugs: [Known limitations](KNOWN_LIMITATIONS.md).
 
 > [!TIP]
@@ -59,19 +59,16 @@ your own NVIDIA graphics card. Chats, projects and models stay on your computer;
   <img alt="Project page with chats, outputs and inputs" src="images/project-page-en-light.png" width="800">
 </picture>
 
-## What's new in 0.1.0-beta.10
+## What's new in 0.1.0-beta.11
 
-- **Gemma 4 on Delta:** all Gemma 4 models now run on Delta's own server in the app; Gemma 4 now also understands images in Delta (12B, 26B-A4B, 31B).
-- **Gemma 4 26B-A4B on slowly connected cards:** experts that do not fit on the card are
-  computed on the processor instead of being copied for every token; same answers. RTX A4000 (PCIe 3.0 x4), one chat:
-  1.06–1.46× as fast as llama.cpp, limited to 10 GB 4.4–5.1× faster than before. With four chats after a short prompt
-  llama.cpp is ahead (0.62×). Off on fast connections such as the RTX 5090.
-- **Second graphics card (Windows):** experimental, off by default, switch in the app; helps only when the
-  first card has very little room for the experts.
-- **Fewer false alarms:** “Graphics memory tight” only appears when the context really had to be shortened.
-- **Linux:** a keyring (for example `gnome-keyring`) is now required to store license key and tokens; the app says
-  what to install.
-- All changes: [release notes](RELEASE_NOTES_0.1.0-beta.10.md).
+- **Gemma 4 E4B and E2B on Delta:** the two small Gemma 4 models are in the model list and run on Delta's own server,
+  with images on by default.
+- **Second graphics card (Windows, experimental, off by default):** with several chats at once it now also helps when
+  the first card has more room.
+- **Experts on the CPU:** one thread per core by default; images are prepared faster.
+- **Fixed:** updating across two versions; “of which image part” for Gemma 4; context shown with draft for Gemma 4 12B
+  and 31B.
+- All changes: [release notes](RELEASE_NOTES_0.1.0-beta.11.md).
 
 ## System requirements
 
@@ -99,19 +96,19 @@ your own NVIDIA graphics card. Chats, projects and models stay on your computer;
 ## Download and install
 
 The repository is private: accept the invitation (email from GitHub), sign in to GitHub and open
-[Releases](../../releases) → “Delta HydraGen 0.1.0-beta.10” (pre-release). Only the programs are published here, no
+[Releases](../../releases) → “Delta HydraGen 0.1.0-beta.11” (pre-release). Only the programs are published here, no
 source code.
 
 | System | File |
 | --- | --- |
-| Windows 10 and 11 | `Delta-HydraGen_0.1.0-beta.10_x64-setup.exe` (recommended; installs for your own user, no admin rights). The MSI files (`…_de-DE.msi`, `…_en-US.msi`) are only for deployment with admin rights. |
-| Linux x86_64 | `delta-hydragen_0.1.0-beta.10_amd64.deb` or `delta-hydragen_0.1.0-beta.10_amd64.AppImage` |
+| Windows 10 and 11 | `Delta-HydraGen_0.1.0-beta.11_x64-setup.exe` (recommended; installs for your own user, no admin rights). The MSI files (`…_de-DE.msi`, `…_en-US.msi`) are only for deployment with admin rights. |
+| Linux x86_64 | `delta-hydragen_0.1.0-beta.11_amd64.deb` or `delta-hydragen_0.1.0-beta.11_amd64.AppImage` |
 | all | `SHA256SUMS` with the checksums of all files |
 
 The app brings its own server; you do not need to download the server packages in the release separately.
 
 **Checksum (optional).** Windows, PowerShell in the download folder:
-`Get-FileHash .\Delta-HydraGen_0.1.0-beta.10_x64-setup.exe -Algorithm SHA256`. Linux:
+`Get-FileHash .\Delta-HydraGen_0.1.0-beta.11_x64-setup.exe -Algorithm SHA256`. Linux:
 `sha256sum -c --ignore-missing SHA256SUMS`. The value must match the line in `SHA256SUMS`.
 
 **Windows.**
@@ -128,9 +125,9 @@ The app brings its own server; you do not need to download the server packages i
 
 **Linux.**
 
-- `.deb` (with an entry in the application menu): `sudo apt install ./delta-hydragen_0.1.0-beta.10_amd64.deb`, then
+- `.deb` (with an entry in the application menu): `sudo apt install ./delta-hydragen_0.1.0-beta.11_amd64.deb`, then
   start “Delta HydraGen” from the application menu.
-- AppImage (no installation): `chmod +x delta-hydragen_0.1.0-beta.10_amd64.AppImage`, then start it. If it reports a
+- AppImage (no installation): `chmod +x delta-hydragen_0.1.0-beta.11_amd64.AppImage`, then start it. If it reports a
   FUSE error: `sudo apt install libfuse2t64` (Ubuntu 24.04 and newer) or `libfuse2` (22.04), or start it with
   `--appimage-extract-and-run`.
 - On Linux, models are stored in `~/modelle`.
