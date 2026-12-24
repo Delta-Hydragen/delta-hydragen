@@ -2,7 +2,7 @@
 
 [English](USER_GUIDE.md)
 
-Delta HydraGen 0.1.0-beta.11 (Vorabversion). Überblick und Systemanforderungen: [README](README.de.md).
+Delta HydraGen 0.1.0-beta.12 (Vorabversion). Überblick und Systemanforderungen: [README](README.de.md).
 
 1. [Installation unter Windows](#1-installation-unter-windows)
 2. [Installation unter Linux](#2-installation-unter-linux)
@@ -20,8 +20,8 @@ Die Dateien stehen unter [Releases](../../releases):
 
 | Datei | Wofür |
 | --- | --- |
-| `Delta-HydraGen_0.1.0-beta.11_x64-setup.exe` | empfohlen: Installation für den eigenen Benutzer, ohne Adminrechte |
-| `Delta-HydraGen_0.1.0-beta.11_x64_de-DE.msi`, `…_en-US.msi` | Verteilung im Unternehmen, mit Adminrechten |
+| `Delta-HydraGen_0.1.0-beta.12_x64-setup.exe` | empfohlen: Installation für den eigenen Benutzer, ohne Adminrechte |
+| `Delta-HydraGen_0.1.0-beta.12_x64_de-DE.msi`, `…_en-US.msi` | Verteilung im Unternehmen, mit Adminrechten |
 | `SHA256SUMS` | Prüfsummen aller Dateien |
 
 Die App bringt ihren Server mit; die Server-Pakete im Release brauchst du nicht.
@@ -34,7 +34,7 @@ sein will, dass die Datei unverändert ist, vergleicht vorher die Prüfsumme (Sc
 1. Optional: Prüfsumme vergleichen. In PowerShell im Download-Ordner:
 
    ```powershell
-   Get-FileHash .\Delta-HydraGen_0.1.0-beta.11_x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\Delta-HydraGen_0.1.0-beta.12_x64-setup.exe -Algorithm SHA256
    ```
 
    Der Wert muss mit der Zeile für diese Datei in `SHA256SUMS` übereinstimmen (Gross- und Kleinschreibung zählt
@@ -49,7 +49,7 @@ sein will, dass die Datei unverändert ist, vergleicht vorher die Prüfsumme (Sc
 6. Fertigstellen; das Häkchen zum Starten ist gesetzt. Unter Windows 10 ohne WebView2 lädt das Installationsprogramm
    es nach (Internet nötig).
 
-Nach der Installation lädt die App den nötigen Teil von llama.cpp im Hintergrund (rund 550 MB).
+Unter Windows lädt die App nach der Installation den nötigen Teil von llama.cpp im Hintergrund (rund 550 MB).
 
 ## 2 Installation unter Linux
 
@@ -62,7 +62,7 @@ sha256sum -c --ignore-missing SHA256SUMS
 **.deb** (mit Eintrag im Anwendungsmenü):
 
 ```bash
-sudo apt install ./delta-hydragen_0.1.0-beta.11_amd64.deb
+sudo apt install ./delta-hydragen_0.1.0-beta.12_amd64.deb
 ```
 
 Danach «Delta HydraGen» im Anwendungsmenü starten; das Paket öffnet die App nicht selbst.
@@ -70,8 +70,8 @@ Danach «Delta HydraGen» im Anwendungsmenü starten; das Paket öffnet die App 
 **AppImage** (ohne Installation):
 
 ```bash
-chmod +x delta-hydragen_0.1.0-beta.11_amd64.AppImage
-./delta-hydragen_0.1.0-beta.11_amd64.AppImage
+chmod +x delta-hydragen_0.1.0-beta.12_amd64.AppImage
+./delta-hydragen_0.1.0-beta.12_amd64.AppImage
 ```
 
 Meldet die AppImage einen Fehler mit FUSE: `sudo apt install libfuse2` (22.04) bzw. `sudo apt install libfuse2t64`
@@ -123,11 +123,23 @@ Seite «Modelle» in der Seitenleiste, mit drei Reitern:
 - **«Downloads»:** Fortschritt, anhalten, fortsetzen (auch nach einem Neustart der App), abbrechen. Am Ende prüft
   Delta die Prüfsumme.
 
-Modelle mit «Optimiert» rechnet der eigene Server von Delta HydraGen; andere Modelle startet die App mit dem
-mitgelieferten llama.cpp («Nicht optimiert»), sie laufen dann langsamer. GGUF-Dateien derselben Modelle von anderen
+Modelle mit «Optimiert» rechnet der eigene Server von Delta HydraGen; andere Modelle startet die App unter Windows mit dem mitgelieferten llama.cpp («Nicht optimiert»), sie laufen dann langsamer. GGUF-Dateien derselben Modelle von anderen
 Anbietern (zum Beispiel Fassungen von Qwen4 ohne Verweigerungen) laufen ebenfalls über Delta. Auf Grafikkarten ab 24 GB
 ist die Vorgabe Qwen4-35B-A3B in einer Abwandlung ohne Verweigerungen (huihui-ai), ganz auf der Grafikkarte und mit
 Bildern.
+
+**Muse Glimmer 1.5 30B** läuft nur mit Text. Mit dem Entwerfer DFlash-2, einer Zusatzdatei von 1,9 GB, schreibt es schneller,
+wenn er neben dem Modell auf die Karte passt. Löschst du das Modell, löscht die App auch seinen Entwerfer.
+
+- **Karten ab 24 GB:** Nimm UD-Q4_K_XL. Den Entwerfer lädst du in der Modellzeile.
+- **Karten mit 16 GB:** Du hast zwei Dateien zur Wahl. UD-IQ3_XXS (13,1 GB) ist empfohlen, weil der Entwerfer daneben passt, wenn
+  sonst fast nichts Grafikspeicher belegt. Die App lädt ihn gleich mit; mit «Entwerfer mitladen» kannst du das ausschalten.
+  UD-Q3_K_XL (14,1 GB) ist genauer, läuft dort aber immer ohne den Entwerfer.
+
+Passt ein Modell mit Delta nicht, llama.cpp kann es aber starten, bietet die App unter Windows «Mit llama.cpp starten» an.
+
+**Aus früheren Antworten schneller schreiben** (Einstellungen, «Modelle») ist ab Werk an. Delta schlägt dem Modell dann Stellen
+aus früheren Antworten vor. Was dafür im Arbeitsspeicher bleibt, steht unter «Daten und Datenschutz».
 
 Delta hält ein Modell zur gleichen Zeit; ein Wechsel startet den Server mit dem neuen Modell neu. Wo der Speicher
 reicht, nutzt Delta zwei Plätze als Vorgabe: zwei Aufgaben zugleich, jede mit eigenem Kontext. Den Kontext schlägt die
@@ -202,7 +214,8 @@ Modellordner: Vorgabe ist der Ordner `Modelle` im Installationsordner (Windows m
 ## 7 Werkzeuge und MCP-Server
 
 **Werkzeuge im Chat.** Qwen4-35B-A3B (auch in der kompakten Fassung Q3), Qwen3.8-27B, Gemma 4 31B und 26B-A4B,
-Qwen3.6-35B-A3B sowie Qwen3.5-9B, -4B und -2B können Werkzeuge nutzen; ohne Werkzeuge bleibt nur Qwen3.6-12B. Mit
+Qwen3.6-35B-A3B sowie Qwen3.5-9B, -4B und -2B können Werkzeuge nutzen; ohne Werkzeuge bleibt nur Qwen3.6-12B. Für Muse
+Glimmer 1.5 30B sind sie noch nicht freigegeben und darum aus; im Expertenmodus geht es mit «Werkzeuge trotzdem versuchen». Mit
 Werkzeugen kann das Modell:
 
 - im Web suchen und Seiten lesen (auch PDF);
@@ -352,6 +365,11 @@ Chats, Projekte, Modelle und Einstellungen bleiben auf dem Rechner. Ins Internet
 Update-Prüfung, für Suche und Downloads auf Hugging Face, für Websuche und Seitenabruf, wenn Werkzeuge genutzt werden,
 für MCP-Server im Netz, die du einträgst, und wenn du einem Chat ein Bild über eine Adresse anhängst. Tokens und
 Schlüssel liegen nur im Schlüsselspeicher des Systems.
+
+Damit Delta ähnliche Antworten schneller schreiben kann, behält es frühere Antworten und das Ende deiner Fragen in einem
+Gedächtnis im Arbeitsspeicher, bis das Modell entladen wird oder du die App ganz beendest. Nur das Fenster zu schliessen genügt
+nicht, wenn Delta im Infobereich weiterläuft. Löschst du einen Chat, wird dieses Gedächtnis geleert, und zwar für alle Chats.
+Auf die Platte wird dafür nichts geschrieben.
 
 | Was | Windows | Linux |
 | --- | --- | --- |

@@ -7,12 +7,44 @@
 [English](README.md)
 
 > [!NOTE]
-> **Vorabversion 0.1.0-beta.11.** Diese Version ist zum Testen vor der Veröffentlichung von 0.1.0. Es fehlt noch
+> **Vorabversion 0.1.0-beta.12.** Diese Version ist zum Testen vor der Veröffentlichung von 0.1.0. Es fehlt noch
 > einiges, und es kann Fehler geben: [Bekannte Grenzen](KNOWN_LIMITATIONS.de.md).
 
-> [!TIP]
-> **Videos** auf dem YouTube-Kanal Delta-HydraGen: [Vergleich in Echtzeit mit llama.cpp](https://youtu.be/qtUHvmyrl28) ·
-> [Übersicht (46 s)](https://youtu.be/CiFihmaVOeI) · [Erklärvideo: Modell zu gross für die Grafikkarte](https://youtu.be/-hrjBAUqE28)
+> [!IMPORTANT]
+> **Muse Glimmer 1.5 30B läuft direkt über Delta HydraGen,** vorerst nur mit Text und ohne Werkzeuge: UD-Q4_K_XL auf
+> Karten ab 24 GB, auf 16 GB UD-IQ3_XXS (empfohlen) oder UD-Q3_K_XL. Auf 16 GB passt der Entwerfer nur neben UD-IQ3_XXS,
+> und nur, wenn sonst fast nichts Grafikspeicher belegt. Mit angeschlossenem Bildschirm, unter Linux und meist auch auf
+> RTX 40 und RTX 50 läuft das Modell dort ohne ihn und schreibt langsamer (gerechnet, nicht gemessen). Auf Karten mit 12
+> GB und weniger läuft es ab Werk nicht über Delta. Auf einer RTX 5090 liest Delta Prompts mit derselben Datei im Mittel
+> über acht Texte 1,02–1,04× so schnell wie llama.cpp. Alle Werte je Disziplin und Karte stehen in der
+> [Messtafel](benchmarks/v0.1.0-beta.12/README.de.md); ausser denen zum Lesen sind sie vorläufig.
+>
+> **Gemma 4 läuft direkt über Delta HydraGen:** E2B, E4B, 12B, 26B-A4B und 31B rechnet Deltas eigener Server, mit Text
+> und Bildern. Das gilt für Dateien in Q4_K, Q5_K, Q6_K und Q8_0; kleinere (Q3, Q2) startet die App unter Windows mit
+> llama.cpp. Bekannt: Bei 12B, 26B-A4B und 31B rundet Delta Zwischenwerte auf 8 Bit, an manchen Stellen kann darum ein
+> anderes Wort stehen. Langsamer als in 0.1.0-beta.11: 26B-A4B höchstens mit mehreren Chats.
+
+**Genauigkeit im Vergleich mit llama.cpp**
+
+Delta HydraGen und llama.cpp (b13050) rechnen dieselbe Modelldatei; beide werden mit einer genaueren Vorlage verglichen,
+die unter der Tabelle steht. **KL:** Abstand zur Vorlage, kleiner ist besser. **Top-1:** wie oft das wahrscheinlichste
+nächste Token gleich ist.
+
+| Modelldatei | KL Delta | KL llama.cpp | Top-1 Delta | Top-1 llama.cpp |
+|---|---:|---:|---:|---:|
+| Qwen4-35B-A3B UD-Q4_K_XL (unsloth) | 0,0730 | 0,0737 | 90,14 % | 90,33 % |
+| Qwen4-35B-A3B Uncensored UD-IQ4_XS (huihui-ai) | 0,1245 | 0,1255 | 87,73 % | 88,01 % |
+| Qwen4-35B-A3B Q4_K_M (dealignai) | 0,1538 | 0,1529 | 86,53 % | 86,19 % |
+| Qwen4-35B-A3B IQ3_XXS (Heretic) | 0,4238 | 0,4257 | 77,62 % | 77,61 % |
+
+Verglichen mit den BF16-Originalgewichten von Qwen4-35B-A3B; 128 Textabschnitte zu 512 Tokens, Code und Fliesstext nicht
+getrennt. RTX 5090, Delta HydraGen Stand 17.12.2026 (vor beta.12) im Vorgabe-Weg mit K/V int8, llama.cpp mit seiner
+Vorgabe K/V f16. Drei der vier Dateien (huihui-ai, dealignai, Heretic) stammen von veränderten Fassungen des Modells.
+Ihr Abstand zum Original enthält auch diese Veränderung, bei beiden Programmen gleich. Beim KL-Abstand ist bei keiner der
+vier Dateien ein Unterschied belegt. Beim Top-1 gehen zwei Unterschiede über die Messstreuung hinaus: Mit UD-IQ4_XS
+liegt llama.cpp 0,28 Punkte vorn, mit Q4_K_M Delta 0,34 Punkte.
+
+**Muse Glimmer 1.5 30B:** Wie genau Delta bei diesem Modell gegenüber llama.cpp rechnet, prüfen wir am fertigen Paket noch nach.
 
 1. [Was ist Delta HydraGen?](#was-ist-delta-hydragen)
 2. [Systemanforderungen](#systemanforderungen)
@@ -36,7 +68,7 @@ braucht Delta kein Internet.
   sie etwa schreibt. Modelle lädst du in der App von Hugging Face, oder du nimmst Dateien, die du schon hast (auch aus
   LM Studio, dem Hugging-Face-Cache oder Ollama).
 - **Eigener Server:** Modelle mit dem Zeichen «Optimiert» rechnet der eigene Server von Delta HydraGen auf schnellen
-  Wegen. Andere Modelle startet die App mit dem mitgelieferten llama.cpp; sie laufen dann langsamer («Nicht
+  Wegen. Andere Modelle startet die App unter Windows mit dem mitgelieferten llama.cpp; sie laufen dann langsamer («Nicht
   optimiert»).
 - **Chat:** Antworten mit Messwerten (Tokens pro Sekunde, Zeit bis zum ersten Token), Bilder bei Modellen mit Bildteil,
   Dokumente (PDF, Word, Excel, PowerPoint) als Text.
@@ -56,16 +88,16 @@ braucht Delta kein Internet.
   <img alt="Projektseite mit Chats, Ausgaben und Eingaben" src="images/project-page-de-light.png" width="800">
 </picture>
 
-## Neu in 0.1.0-beta.11
+## Neu in 0.1.0-beta.12
 
-- **Gemma 4 E4B und E2B über Delta:** Die beiden kleinen Gemma-4-Modelle stehen in der Modellauswahl und laufen über
-  Deltas eigenen Server, ab Werk auch mit Bildern.
-- **Zweite Grafikkarte (Windows, experimentell, ab Werk aus):** Mit mehreren Chats gleichzeitig rechnet sie jetzt auch
-  bei mehr Platz auf der ersten Karte mit.
-- **Experten auf dem Prozessor:** ab Werk ein Faden je Kern; Bilder werden schneller vorbereitet.
-- **Behoben:** Update über zwei Versionen; Anzeige «davon Bildteil» bei Gemma 4; Kontextangabe mit Entwurf bei Gemma 4
-  12B und 31B.
-- Alle Änderungen: [Release-Notizen](RELEASE_NOTES_0.1.0-beta.11.de.md).
+- **Muse Glimmer 1.5 30B über Delta:** Das Modell steht in der Modellauswahl und läuft über Deltas eigenen Server, nur mit
+  Text und auf Wunsch mit einem Entwerfer, der es schneller schreiben lässt.
+- **Aus früheren Antworten schneller schreiben:** hilft, wenn sich Antworten ähneln; in den Einstellungen abschaltbar.
+- **Neuer MTP-Kopf für Qwen4-35B-A3B:** Die App prüft deine Dateien und empfiehlt den neuen Kopf, wo noch der alte läuft.
+- **«Mit llama.cpp starten»:** wird unter Windows angeboten, wo ein Modell mit Delta nicht passt, llama.cpp es aber starten kann.
+- **Heller Modus mit weicheren Farben;** ein frischer Start öffnet weiterhin dunkel.
+- **Behoben:** «Denken» ausschalten bei langen Chat-Vorlagen; Kontext und Speicher in der Anzeige stimmen mit dem Start überein.
+- Alle Änderungen: [Release-Notizen](RELEASE_NOTES_0.1.0-beta.12.de.md).
 
 ## Systemanforderungen
 
@@ -74,18 +106,21 @@ braucht Delta kein Internet.
 | Betriebssystem | Windows 10 oder 11, 64 Bit (x64). Linux x86_64; Installation geprüft mit Ubuntu 22.04, 24.04 und 26.04. Unter Linux braucht es einen Schlüsselbund (Secret Service, zum Beispiel `gnome-keyring`) für Lizenzschlüssel und Tokens. Noch kein macOS, siehe [Geplant](#geplant). |
 | Grafikkarte | NVIDIA GeForce RTX 30, RTX 40 oder RTX 50 (Compute Capability 8.6, 8.9 oder 12.0) sowie die Profikarten derselben Generationen (z. B. RTX A4000, RTX 6000 Ada). Nicht unterstützt sind z. B. RTX 20, A100, H100 und GB10. Ohne passende Karte startet die App, aber kein Modell. |
 | Grafiktreiber | NVIDIA ab 580.88 (Windows) bzw. ab 580.65.06 (Linux), also Treiberreihe 580 oder neuer. Ein CUDA Toolkit brauchst du nicht. Die App prüft den Treiber und sagt, was zu tun ist. |
-| Grafikspeicher | Hängt vom Modell ab. Kleine Modelle (Qwen3.5-2B bis 9B) laufen schon auf Karten mit 8 GB. Das grosse Qwen4-35B-A3B läuft auf kleineren Karten in der kompakten Fassung (Q3). Qwen3.8-27B und Gemma 4 31B brauchen rund 24 GB. Die App rechnet für jede Datei, ob sie passt. |
+| Grafikspeicher | Hängt vom Modell ab. Kleine Modelle (Qwen3.5-2B bis 9B) laufen schon auf Karten mit 8 GB. Das grosse Qwen4-35B-A3B läuft auf kleineren Karten in der kompakten Fassung (Q3). Muse Glimmer 1.5 30B läuft ab 16 GB (UD-IQ3_XXS oder UD-Q3_K_XL); UD-Q4_K_XL braucht 24 GB. Qwen3.8-27B und Gemma 4 31B brauchen rund 24 GB. Die App rechnet für jede Datei, ob sie passt. |
 | Arbeitsspeicher | 16 GB reichen für kleine Modelle. Für Qwen4-35B-A3B 32 GB: Teile des Modells liegen dann im Arbeitsspeicher. Volles Tempo ab rund 26 GiB frei; bei 22 bis 26 GiB frei etwa ein Viertel langsamer. |
-| Platte | Je Modell 1,3 GB (Qwen3.5-2B) bis rund 37 GB (Qwen4-35B-A3B mit Bildteil). Dazu das Programm: unter Windows rund 380 MB, und rund 550 MB für llama.cpp, die die App nach der Installation im Hintergrund lädt. Eine SSD lädt Modelle deutlich schneller. |
+| Platte | Je Modell 1,3 GB (Qwen3.5-2B) bis rund 37 GB (Qwen4-35B-A3B mit Bildteil). Dazu das Programm: unter Windows rund 380 MB, und rund 550 MB für llama.cpp (nur unter Windows), die die App nach der Installation im Hintergrund lädt. Eine SSD lädt Modelle deutlich schneller. |
 | Internet | Für Modell-Downloads, die Suche auf Hugging Face, die Websuche im Chat, die Update-Prüfung und unter Windows 10 einmal für WebView2. Chats selbst brauchen kein Internet. |
 
 ## Geplant
 
-- **Weitere Plattformen, noch ohne Termin:** Apple Silicon (Mac), AMD-Grafikkarten und Intel-Grafikkarten sind
-  geplant. Heute läuft Delta HydraGen auf NVIDIA RTX 30, 40 und 50 unter Windows und Linux.
+- **Im Test, in 0.1.0-beta.12 noch nicht enthalten:**
+  - **Intel Arc:** Delta läuft in unserem Labor schon auf einer Intel Arc Pro B70. Die Unterstützung ist im Test und
+    für die nächste Beta geplant.
+  - **NVIDIA GB10 (ASUS Ascent GX10):** Wir arbeiten an einem eigenen Bau für ARM. Erste Modelle laufen schon auf dem
+    Gerät.
+- **Weitere Plattformen, noch ohne Termin:** Apple Silicon (Mac) und AMD-Grafikkarten sind geplant. Heute läuft
+  Delta HydraGen auf NVIDIA RTX 30, 40 und 50 unter Windows und Linux.
 - **Wir arbeiten daran (Modelle), noch ohne Termin und ohne Messwerte:**
-  - **Muse Glimmer 1.5** (Meta, 30B dicht, Apache 2.0, erschienen am 18.12.2026): ein eigener Delta-Weg auf Basis von
-    Gemma 4 ist in Arbeit; bis dahin läuft das Modell über llama.cpp (Rückfall).
   - **Mistral NemoChonk Nano 95B-A7B Preview** (MoE, 6,7B aktiv, rund 59 GiB, Experten in MXFP4): in Arbeit; Ziel
     ist die RTX 5090 mit Experten im Arbeitsspeicher.
 - Ist die Systemsprache keine Sprache der App, startet die App auf Englisch statt auf Deutsch. (Die Sprache oder «Wie das System» lässt sich schon heute in den Einstellungen wählen.)
@@ -93,19 +128,19 @@ braucht Delta kein Internet.
 ## Herunterladen und installieren
 
 Das Repo ist privat: Nimm die Einladung an (E-Mail von GitHub), melde dich bei GitHub an und öffne
-[Releases](../../releases) → «Delta HydraGen 0.1.0-beta.11» (Vorabversion). Hier gibt es nur die Programme, keinen
+[Releases](../../releases) → «Delta HydraGen 0.1.0-beta.12» (Vorabversion). Hier gibt es nur die Programme, keinen
 Quellcode.
 
 | System | Datei |
 | --- | --- |
-| Windows 10 und 11 | `Delta-HydraGen_0.1.0-beta.11_x64-setup.exe` (empfohlen; für deinen Benutzer, ohne Adminrechte). Die MSI-Dateien (`…_de-DE.msi`, `…_en-US.msi`) nur für die Verteilung mit Adminrechten. |
-| Linux x86_64 | `delta-hydragen_0.1.0-beta.11_amd64.deb` oder `delta-hydragen_0.1.0-beta.11_amd64.AppImage` |
+| Windows 10 und 11 | `Delta-HydraGen_0.1.0-beta.12_x64-setup.exe` (empfohlen; für deinen Benutzer, ohne Adminrechte). Die MSI-Dateien (`…_de-DE.msi`, `…_en-US.msi`) nur für die Verteilung mit Adminrechten. |
+| Linux x86_64 | `delta-hydragen_0.1.0-beta.12_amd64.deb` oder `delta-hydragen_0.1.0-beta.12_amd64.AppImage` |
 | alle | `SHA256SUMS` mit den Prüfsummen aller Dateien |
 
 Die App bringt ihren Server mit; die Server-Pakete im Release brauchst du nicht eigens zu laden.
 
 **Prüfsumme (optional).** Windows, PowerShell im Download-Ordner:
-`Get-FileHash .\Delta-HydraGen_0.1.0-beta.11_x64-setup.exe -Algorithm SHA256`. Linux:
+`Get-FileHash .\Delta-HydraGen_0.1.0-beta.12_x64-setup.exe -Algorithm SHA256`. Linux:
 `sha256sum -c --ignore-missing SHA256SUMS`. Der Wert muss mit der Zeile in `SHA256SUMS` übereinstimmen.
 
 **Windows.**
@@ -122,9 +157,9 @@ Die App bringt ihren Server mit; die Server-Pakete im Release brauchst du nicht 
 
 **Linux.**
 
-- `.deb` (mit Eintrag im Anwendungsmenü): `sudo apt install ./delta-hydragen_0.1.0-beta.11_amd64.deb`, danach
+- `.deb` (mit Eintrag im Anwendungsmenü): `sudo apt install ./delta-hydragen_0.1.0-beta.12_amd64.deb`, danach
   «Delta HydraGen» im Anwendungsmenü starten.
-- AppImage (ohne Installation): `chmod +x delta-hydragen_0.1.0-beta.11_amd64.AppImage`, dann starten. Meldet sie einen
+- AppImage (ohne Installation): `chmod +x delta-hydragen_0.1.0-beta.12_amd64.AppImage`, dann starten. Meldet sie einen
   Fehler mit FUSE: `sudo apt install libfuse2t64` (Ubuntu 24.04 und neuer) bzw. `libfuse2` (22.04), oder mit
   `--appimage-extract-and-run` starten.
 - Unter Linux liegen Modelle in `~/modelle`.
@@ -176,7 +211,7 @@ Schliesst du das Fenster, läuft Delta im Infobereich weiter, damit andere Progr
 ## Werkzeuge und MCP-Server
 
 - **Werkzeuge im Chat:** Qwen4-35B-A3B (auch in der kompakten Fassung Q3), Qwen3.8-27B, Gemma 4 31B und 26B-A4B,
-  Qwen3.6-35B-A3B sowie Qwen3.5-9B, -4B und -2B können Werkzeuge nutzen. Ohne Werkzeuge bleibt nur Qwen3.6-12B. Die
+  Qwen3.6-35B-A3B sowie Qwen3.5-9B, -4B und -2B können Werkzeuge nutzen. Ohne Werkzeuge bleibt nur Qwen3.6-12B; für Muse Glimmer 1.5 30B sind sie noch nicht freigegeben und darum aus. Die
   Websuche schaltest du im Chat mit der Weltkugel je Chat ein und aus; die Vorgabe für neue Chats und den Suchanbieter
   findest du unter **Einstellungen → Werkzeuge → «Werkzeuge und Websuche»**. Bekommt das laufende Modell keine
   Werkzeuge, ist «Web» gesperrt und sagt warum.
@@ -212,7 +247,7 @@ Mehr in der [Anleitung](USER_GUIDE.de.md#7-werkzeuge-und-mcp-server).
 ## Messwerte
 
 Delta HydraGen gegen llama.cpp mit derselben Modelldatei, bei Qwen4 in NVFP4 gegen Basalt in seinem eigenen Format.
-Die Tabellen zeigen ausgewählte Zeilen. Alle 69 Zeilen, die allein auf der RTX 5090 gemessen sind, mit allen Fussnoten, die RTX 4070 Ti (12 GB,
+Die Tabellen zeigen ausgewählte Zeilen. Alle 69 Zeilen, die allein auf der RTX 5090 gemessen sind, mit allen Fussnoten, die zurückgezogenen Werte der RTX 4070 Ti (12 GB,
 Linux) und alle Stärken stehen unter [Messwerte](BENCHMARKS.de.md), das Verfahren im
 [Messprotokoll](MEASUREMENT_PROTOCOL.de.md).
 
@@ -232,13 +267,13 @@ Linux) und alle Stärken stehen unter [Messwerte](BENCHMARKS.de.md), das Verfahr
 
 Server von 0.1.0-beta.8, gemessen am 18.12.2026, RTX 5090 mit 400 W, llama.cpp b13050 mit
 derselben Datei, dieselbe CPU-Hälfte (16 logische Kerne), Median aus 3 Läufen, abwechselnd gemessen. Alle Zeilen
-gültig.
+gültig. Drei Zeilen sind am 23.12.2026 mit dem Server von 0.1.0-beta.12 nachgemessen (²), zwei sind durchgestrichen.
 
-**2,51×** Laden warm · **2,23×** Prefill 16K streng kalt · **2,15×** Schreiben nach 64K-Prompt · **1,94×** fertige Antwort 16K
+**2,51×** Laden warm · **2,23×** Prefill 16K streng kalt · **1,91×** Schreiben mit einem Agent
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="chart-qwen4-factors-de-dark.svg">
-  <img alt="Balkendiagramm: Faktor von Delta HydraGen gegen llama.cpp mit derselben Datei, Qwen4-35B-A3B UD-Q4_K_XL auf der RTX 5090 mit 400 W. Alle 11 Balken liegen über 1×, von 1,42× bis 2,51× (Laden warm bis zur ersten Antwort (s))." src="chart-qwen4-factors-de-light.svg" width="100%">
+  <img alt="Balkendiagramm: Faktor von Delta HydraGen gegen llama.cpp mit derselben Datei, Qwen4-35B-A3B UD-Q4_K_XL auf der RTX 5090 mit 400 W. Alle 9 Balken liegen über 1×, von 1,42× bis 2,51× (Laden warm bis zur ersten Antwort (s))." src="chart-qwen4-factors-de-light.svg" width="100%">
 </picture>
 
 🟢 Delta vorn · ⚪ gleichauf · 🔴 das andere Programm vorn
@@ -252,32 +287,36 @@ gültig.
 <tr><td align="left">Prefill 16K: Zeit bis zum ersten Token (ms)</td><td align="right"><b>945</b></td><td align="right">1 360</td><td align="right">🟢 <b>1,44×</b></td></tr>
 <tr><td align="left">Prefill 128K (Tok/s) ¹</td><td align="right"><b>15 455</b></td><td align="right">10 581</td><td align="right">🟢 <b>1,46×</b></td></tr>
 <tr><td align="left">Prefill 16K streng kalt, nach Neustart (Tok/s)</td><td align="right"><b>15 076</b></td><td align="right">6 750</td><td align="right">🟢 <b>2,23×</b></td></tr>
-<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s) ²</td><td align="right"><b>477,7</b></td><td align="right">246,7</td><td align="right">🟢 <b>1,94×</b></td></tr>
-<tr><td align="left">Fertige Antwort 16K → 1 024 Tokens (s)</td><td align="right"><b>2,54</b></td><td align="right">4,94</td><td align="right">🟢 <b>1,94×</b></td></tr>
-<tr><td align="left">Schreiben nach 64K-Prompt (Tok/s) ² ³</td><td align="right"><b>458,0</b></td><td align="right">212,5</td><td align="right">🟢 <b>2,15×</b></td></tr>
-<tr><td align="left">8 Agents gleichzeitig (Tok/s) ²</td><td align="right"><b>1 321</b></td><td align="right">730,6</td><td align="right">🟢 <b>1,81×</b></td></tr>
-<tr><td align="left">32 Agents gleichzeitig (Tok/s) ²</td><td align="right"><b>1 892</b></td><td align="right">1 064</td><td align="right">🟢 <b>1,78×</b></td></tr>
+<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s) ²</td><td align="right"><b>476,4</b> <s>477,7</s></td><td align="right">249,3 <s>246,7</s></td><td align="right">🟢 <b>1,91×</b> <s>1,94×</s></td></tr>
+<tr><td align="left">Fertige Antwort 16K → 1 024 Tokens (s)</td><td align="right"><b>2,68</b> <s>2,54</s></td><td align="right">5,01 <s>4,94</s></td><td align="right">🟢 <b>1,87×</b> <s>1,94×</s></td></tr>
+<tr><td align="left">Schreiben nach 64K-Prompt (Tok/s) ² ³</td><td align="right"><s>458,0</s></td><td align="right"><s>212,5</s></td><td align="right"><s>2,15×</s></td></tr>
+<tr><td align="left">8 Agents gleichzeitig (Tok/s) ²</td><td align="right"><b>1 291,9</b> <s>1 321</s></td><td align="right">725,2 <s>730,6</s></td><td align="right">🟢 <b>1,78×</b> <s>1,81×</s></td></tr>
+<tr><td align="left">32 Agents gleichzeitig (Tok/s) ²</td><td align="right"><s>1 892</s></td><td align="right"><s>1 064</s></td><td align="right"><s>1,78×</s></td></tr>
 </tbody>
 </table>
 
+**Durchgestrichen:** Diese Zeilen haben wir bis zum Release nicht mit anderen Entwurfslängen von llama.cpp nachgemessen. Mit einer
+anderen Länge als seiner Vorgabe von 3 Tokens je Runde kann llama.cpp schneller sein. Wir messen sie neu.
+
 ¹ 2 560 MiB der Karte für beide Programme durch Ballast belegt.
 
-² Delta mit Entwurf (MTP); llama.cpp der bessere seiner beiden Arme (mit bzw. ohne Entwurf). Bei 32 Agents sind alle 32 Anfragen gleichzeitig bedient, mit Entwurf.
+² Delta mit Entwurf (MTP), ausser bei 32 Agents: Dort läuft Deltas Vorgabe (Server von 0.1.0-beta.8) ohne Entwurf, weil alle 32 Anfragen nur ohne die MTP-Köpfe zugleich Platz haben; alle 32 Anfragen sind gleichzeitig bedient. llama.cpp der bessere seiner beiden Arme (mit bzw. ohne Entwurf); mit Entwurf lief llama.cpp in seiner Vorgabe von 3 Tokens je Runde. «Schreiben, 1 Agent» haben wir am 23.12.2026 im selben Aufbau nachgemessen, mit dem Server von 0.1.0-beta.12, 16 logischen Prozessoren je Seite und je 3 Läufen ([R-5090-09](benchmarks/v0.1.0-beta.12/RUNS.de.md#r-5090-09)): llama.cpp mit 2 Tokens je Runde 249,3 Tok/s, mit 3 Tokens (Vorgabe) 244,2. Gezählt ist der schnellere. Vorher standen dort 477,7 gegen 246,7 (1,94×). In einem Vorversuch mit anderen Prompts waren 5 und 7 Tokens je Runde langsamer als 2. «Fertige Antwort 16K» haben wir am 23.12.2026 ebenfalls nachgemessen, mit llama.cpp ohne Entwurf und mit 2, 3, 5 und 7 Tokens je Runde ([R-5090-10](benchmarks/v0.1.0-beta.12/RUNS.de.md#r-5090-10)). Gezählt ist der schnellste Arm, 3 Tokens je Runde. «8 Agents» haben wir am 23.12.2026 im selben Aufbau wie am 18.12.2026 nachgemessen, je 2 Läufe ([R-5090-12](benchmarks/v0.1.0-beta.12/RUNS.de.md#r-5090-12)): 1 291,9 gegen 725,2 Tok/s, llama.cpp ohne Entwurf. Gezählt ist dort, wie am 18.12.2026, die Zeit, in der alle Anfragen gleichzeitig schreiben. Über die ganze Zeit, vom Absenden bis zur letzten Antwort, sind es 1 108 gegen 676 Tok/s (1,64×). Mit 2, 3, 5 und 7 Tokens je Runde war llama.cpp bei 8 Agents weit langsamer, gemessen in einem eigenen Lauf mit einem anderen Messwerkzeug ([R-5090-11](benchmarks/v0.1.0-beta.12/RUNS.de.md#r-5090-11)).
 
 ³ Faktor aus den ungerundeten Werten (2,1548).
 
 **Vorgabe-Modell der App: Qwen4-35B-A3B Uncensored von huihui-ai, UD-IQ4_XS** (RTX 5090)
 
 Delta so gestartet, wie die App es startet (2 Plätze, Kontext 360 448 je Platz, K/V int8, MTP-Entwurf, mit Bildteil),
-llama.cpp b13050 in seiner besten Einstellung (dieselbe Datei mit Bildteil, 1 Platz mit Kontext 360 448). Server von
+llama.cpp b13050 ohne Entwurf (dieselbe Datei mit Bildteil, 1 Platz mit Kontext 360 448); mit dem MTP-Kopf der Datei
+ist es hier nicht gemessen, darum steht für den Chat kein Faktor. Server von
 0.1.0-beta.8, abwechselnd gemessen am 18.12.2026, RTX 5090 mit 400 W; Median aus 2 Läufen (Delta) und 3 Läufen
 (llama.cpp), alle gültig.
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp, beste Einstellung</th><th align="right" width="140">Faktor</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp, ohne Entwurf</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
 <tr><td align="left">Laden warm bis zur ersten Antwort (s) ¹</td><td align="right"><b>3,76</b></td><td align="right">9,98</td><td align="right">🟢 <b>2,66×</b></td></tr>
-<tr><td align="left">Chat, 1 Unterhaltung (Tok/s)</td><td align="right"><b>474,9</b></td><td align="right">200,6</td><td align="right">🟢 <b>2,37×</b></td></tr>
+<tr><td align="left">Chat, 1 Unterhaltung (Tok/s)</td><td align="right">474,9</td><td align="right"><s>200,6</s></td><td align="right">–</td></tr>
 </tbody>
 </table>
 
@@ -285,18 +324,24 @@ llama.cpp b13050 in seiner besten Einstellung (dieselbe Datei mit Bildteil, 1 Pl
 
 **Qwen3.8-27B UD-Q4_K_XL** (RTX 5090)
 
+**Zurückgezogen am 23.12.2026, wird nachgemessen.** Bei den Messungen vom 12.12.2026 durften beide Programme nur
+12 logische Prozessoren nutzen, llama.cpp startete aber 16 Threads. Ob und wie stark das llama.cpp gebremst hat, ist
+nicht gemessen. Für die Zeilen vom 13. und 14.12.2026 ist die Zahl der Prozessoren noch nicht geklärt. Die bisherigen
+Werte stehen durchgestrichen da und gelten bis zur Nachmessung nicht. Einzelheiten:
+[Messwerte](BENCHMARKS.de.md), Abschnitt 1.3.
+
 <table>
 <thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
-<tr><td align="left">Laden warm bis zur ersten Antwort (s)</td><td align="right"><b>3,53</b></td><td align="right">6,33</td><td align="right">🟢 <b>1,79×</b></td></tr>
-<tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>3 965,6</b></td><td align="right">3 773,4</td><td align="right">🟢 <b>1,05×</b></td></tr>
-<tr><td align="left">Prefill 16K (Tok/s)</td><td align="right"><b>3 525,3</b></td><td align="right">3 308,8</td><td align="right">🟢 <b>1,07×</b></td></tr>
-<tr><td align="left">Gleicher Anfang nochmals: Zeit bis zum ersten Token (ms)</td><td align="right"><b>47,4</b></td><td align="right">696,3</td><td align="right">🟢 <b>14,69×</b></td></tr>
-<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><b>203,1</b></td><td align="right">158,2</td><td align="right">🟢 <b>1,28×</b></td></tr>
-<tr><td align="left">Fertige Antwort 2K → 512 Tokens (s)</td><td align="right"><b>2,42</b></td><td align="right">3,3</td><td align="right">🟢 <b>1,36×</b></td></tr>
-<tr><td align="left">8 Agents gleichzeitig (Tok/s)</td><td align="right"><b>755,4</b></td><td align="right">664,6</td><td align="right">🟢 <b>1,14×</b></td></tr>
-<tr><td align="left">32 Agents gleichzeitig (Tok/s) ¹</td><td align="right"><b>1 107,3</b></td><td align="right">860,0</td><td align="right">🟢 <b>1,29×</b></td></tr>
-<tr><td align="left">Grösster Kontext für 1 Agent auf der Karte (Tokens) ² <i>(vorläufig)</i></td><td align="right"><b>131 072</b></td><td align="right">131 072</td><td align="right">⚪ <b>1,00×</b></td></tr>
+<tr><td align="left">Laden warm bis zur ersten Antwort (s)</td><td align="right"><s>3,53</s></td><td align="right"><s>6,33</s></td><td align="right"><s>1,79×</s></td></tr>
+<tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><s>3 965,6</s></td><td align="right"><s>3 773,4</s></td><td align="right"><s>1,05×</s></td></tr>
+<tr><td align="left">Prefill 16K (Tok/s)</td><td align="right"><s>3 525,3</s></td><td align="right"><s>3 308,8</s></td><td align="right"><s>1,07×</s></td></tr>
+<tr><td align="left">Gleicher Anfang nochmals: Zeit bis zum ersten Token (ms)</td><td align="right"><s>47,4</s></td><td align="right"><s>696,3</s></td><td align="right"><s>14,69×</s></td></tr>
+<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><s>203,1</s></td><td align="right"><s>158,2</s></td><td align="right"><s>1,28×</s></td></tr>
+<tr><td align="left">Fertige Antwort 2K → 512 Tokens (s)</td><td align="right"><s>2,42</s></td><td align="right"><s>3,3</s></td><td align="right"><s>1,36×</s></td></tr>
+<tr><td align="left">8 Agents gleichzeitig (Tok/s)</td><td align="right"><s>755,4</s></td><td align="right"><s>664,6</s></td><td align="right"><s>1,14×</s></td></tr>
+<tr><td align="left">32 Agents gleichzeitig (Tok/s) ¹</td><td align="right"><s>1 107,3</s></td><td align="right"><s>860,0</s></td><td align="right"><s>1,29×</s></td></tr>
+<tr><td align="left">Grösster Kontext für 1 Agent auf der Karte (Tokens) ² <i>(vorläufig)</i></td><td align="right"><s>131 072</s></td><td align="right"><s>131 072</s></td><td align="right"><s>1,00×</s></td></tr>
 </tbody>
 </table>
 
@@ -305,6 +350,11 @@ llama.cpp b13050 in seiner besten Einstellung (dieselbe Datei mit Bildteil, 1 Pl
 ² 1 Agent, Kontext gefüllt; zählt nur, solange das Schreiben höchstens 25 % langsamer ist.
 
 **Gemma 4 31B** (RTX 5090). Seit 0.1.0-beta.10 rechnet die App Gemma 4 über Delta; Gemma 4 versteht Bilder jetzt auch in Delta (12B, 26B-A4B, 31B).
+
+**Durchgestrichen:** llama.cpp schlug mit Entwurf höchstens 3 Tokens auf einmal vor. In einer ersten Messung auf einer
+RTX PRO 6000 schrieb es mit 7 Tokens je Vorschlag schneller als mit 3, auf der RTX 5090 haben wir das noch nicht
+gemessen. Die Vergleiche beim Schreiben, bei der fertigen Antwort und mit 8 Agents gelten darum nicht. Wir messen sie
+neu.
 
 Hinweis zu beiden Gemma-4-Tabellen: Die Zeilen zur Geschwindigkeit sind am 19.12.2026 mit dem Server von 0.1.0-beta.9
 nachgemessen, nach der Korrektur des Messwerkzeugs vom 18.12.2026 (llama.cpp auf 16 statt 4 Kernen). Alle Zeilen mit
@@ -315,10 +365,10 @@ ihren Spannen: [Messwerte](BENCHMARKS.de.md), Abschnitte 1.4 und 1.5.
 <tbody>
 <tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>2 953,3</b></td><td align="right">2 505,9</td><td align="right">🟢 <b>1,18×</b></td></tr>
 <tr><td align="left">Prefill 16K (Tok/s) ¹</td><td align="right"><b>2 614,8</b></td><td align="right">2 554,5</td><td align="right">⚪ <b>1,02×</b></td></tr>
-<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><b>157,2</b></td><td align="right">138,5</td><td align="right">🟢 <b>1,14×</b></td></tr>
-<tr><td align="left">Fertige Antwort 2K → 512 Tokens (s)</td><td align="right"><b>2,89</b></td><td align="right">4,00</td><td align="right">🟢 <b>1,39×</b></td></tr>
-<tr><td align="left">8 Agents gleichzeitig (Tok/s) ²</td><td align="right"><b>377,4</b></td><td align="right">373,8</td><td align="right">⚪ <b>1,01×</b></td></tr>
-<tr><td align="left">Abstand zum Original (KL, Satz 512)</td><td align="right"><b>0,1367</b></td><td align="right">0,1762</td><td align="right">🟢 <b>1,29×</b></td></tr>
+<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><s>157,2</s></td><td align="right"><s>138,5</s></td><td align="right"><s>1,14×</s></td></tr>
+<tr><td align="left">Fertige Antwort 2K → 512 Tokens (s)</td><td align="right"><s>2,89</s></td><td align="right"><s>4,00</s></td><td align="right"><s>1,39×</s></td></tr>
+<tr><td align="left">8 Agents gleichzeitig (Tok/s) ²</td><td align="right"><s>377,4</s></td><td align="right"><s>373,8</s></td><td align="right"><s>1,01×</s></td></tr>
+<tr><td align="left">Abstand zum Original (KL, Satz 512)</td><td align="right">0,125 <s>0,1367</s></td><td align="right">0,126 <s>0,1762</s></td><td align="right">⚪ kein belegter Unterschied <s>1,29×</s></td></tr>
 </tbody>
 </table>
 
@@ -333,18 +383,23 @@ ihren Spannen: [Messwerte](BENCHMARKS.de.md), Abschnitte 1.4 und 1.5.
 <tbody>
 <tr><td align="left">Laden kalt bis zur ersten Antwort (s) ¹</td><td align="right"><b>9,19</b></td><td align="right">9,16</td><td align="right">⚪ <b>1,00×</b></td></tr>
 <tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>16 008,5</b></td><td align="right">11 463,9</td><td align="right">🟢 <b>1,40×</b></td></tr>
-<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><b>383,2</b></td><td align="right">345,0</td><td align="right">🟢 <b>1,11×</b></td></tr>
-<tr><td align="left">Fertige Antwort 2K → 512 Tokens (s)</td><td align="right"><b>1,526</b></td><td align="right">1,613</td><td align="right">🟢 <b>1,06×</b></td></tr>
-<tr><td align="left">8 Agents gleichzeitig (Tok/s) ²</td><td align="right"><b>759,9</b></td><td align="right">744,7</td><td align="right">⚪ <b>1,02×</b></td></tr>
-<tr><td align="left">Abstand zum Original (KL, Satz 512) ³ <i>(vorläufig)</i></td><td align="right"><b>0,3376</b></td><td align="right">0,3591</td><td align="right">🟢 <b>1,06×</b></td></tr>
+<tr><td align="left">Schreiben, 1 Agent, mit Entwurf (Tok/s)</td><td align="right"><s>383,2</s></td><td align="right"><s>345,0</s></td><td align="right"><s>1,11×</s></td></tr>
+<tr><td align="left">Fertige Antwort 2K → 512 Tokens (s)</td><td align="right"><s>1,526</s></td><td align="right"><s>1,613</s></td><td align="right"><s>1,06×</s></td></tr>
+<tr><td align="left">8 Agents gleichzeitig (Tok/s) ²</td><td align="right"><s>759,9</s></td><td align="right"><s>744,7</s></td><td align="right"><s>1,02×</s></td></tr>
+<tr><td align="left">Abstand zum Original (KL, Satz 512) ³</td><td align="right">0,355 <s>0,3376</s></td><td align="right">0,359 <s>0,3591</s></td><td align="right">⚪ kein belegter Unterschied <s>1,06×</s></td></tr>
 </tbody>
 </table>
+
+**Durchgestrichen:** llama.cpp schlug mit Entwurf höchstens 3 Tokens auf einmal vor. Mit längeren Entwürfen kann es
+schneller sein, das haben wir hier nicht gemessen. Die Vergleiche beim Schreiben und bei der fertigen Antwort gelten
+darum nicht. Wir messen sie neu.
+Die Zeile mit 8 Agents gilt für 0.1.0-beta.12 auch darum nicht, weil der schnellere Weg beim 26B-A4B mit mehreren Chats jetzt ab Werk aus ist. Wie schnell es damit ist, haben wir nicht gemessen.
 
 ¹ Gleichauf: Die Spannen der Läufe überlappen.
 
 ² llama.cpp mit seiner schnelleren Einstellung (ohne Entwurf). Gleichauf: Die Spannen der Läufe überlappen.
 
-³ Genauigkeitsprüfung mit 128 Texten; der 16K-Teil folgt.
+³ Genauigkeitsprüfung mit 128 Texten und einem Platz, Massstab ist die ungerundete Rechnung derselben Datei; der 16K-Teil folgt. Berichtigt am 23.12.2026 mit dem Rechenstand von 0.1.0-beta.12: gepaart je Text Delta minus llama.cpp −0,004 (95 %: −0,021 bis +0,013), kein Unterschied belegt. Die durchgestrichenen Werte stammen von einem Entwicklungsstand vom 12.12.2026.
 
 **Qwen4 mit Bildteil gegen Basalt** in seinem eigenen Format (bf16 mit NVFP4-Experten, K/V int8). Deltas
 NVFP4-Linie für die RTX 50 bietet die App noch nicht an ([Bekannte Grenzen](KNOWN_LIMITATIONS.de.md)).
@@ -409,17 +464,15 @@ gewinnen nur 1 bis 2 %. Laden steht nur mit 400 W da. Alle 19 Zeilen: [Messwerte
 - **Werkzeuge mit dem Vorgabe-Modell: 9 von 9.** Werkzeug-Echtprobe über die App auf einer RTX A4000 (Windows) und auf
   einer RTX 4070 Ti (Linux) (17.12.2026).
 - **Vorgabe-Modell auf 12 GB unter Linux: 120,6 Tok/s.** RTX 4070 Ti mit MTP (17.12.2026).
-- **Geprüft gegen die Originalgewichte: so genau wie llama.cpp.** KL-Abstand zum BF16-Original in keinem Fall
-  schlechter als llama.cpp (17.12.2026).
 
 **Stärken**
 
-- **Qwen4 mit nur 10 GB: 5,2×.** UD-Q3_K_XL auf einer RTX 4070 Ti, auf 10 240 MiB begrenzt (Linux): 113,8 statt
-  22,0 Tok/s mit llama.cpp und derselben Datei.
-- **Qwen4 auf 12 GB: 5,0×.** UD-Q3_K_XL auf einer RTX 4070 Ti mit 12 GB (Linux): 119,9 statt 23,8 Tok/s.
-- **Gemma 4 26B auf echten 8- und 10-GB-Karten: 1,7×.** RTX 4070 Ti, auf 8 192 bzw. 10 240 MiB begrenzt (Linux):
-  39,6 bzw. 46,4 statt 22,8 bzw. 31,1 Tok/s.
-- **Entwurf ohne Nebenwirkung: 24 von 24.** Antworten mit MTP-Entwurf sind bei T 0 identisch mit denen ohne Entwurf
+- **Qwen4 mit nur 10 GB.** Vergleich zurückgezogen. Grund und neue Werte: [Messwerte](BENCHMARKS.de.md), Tabelle 1.2. <s>Qwen4 mit nur 10 GB: 5,2×. UD-Q3_K_XL auf einer RTX 4070 Ti, auf 10 240 MiB begrenzt (Linux): 113,8 statt
+  22,0 Tok/s mit llama.cpp und derselben Datei.</s>
+- **Qwen4 auf 12 GB.** Vergleich zurückgezogen. Grund und neue Werte: [Messwerte](BENCHMARKS.de.md), Tabelle 1.2. <s>Qwen4 auf 12 GB: 5,0×. UD-Q3_K_XL auf einer RTX 4070 Ti mit 12 GB (Linux): 119,9 statt 23,8 Tok/s.</s>
+- **Gemma 4 26B auf echten 8- und 10-GB-Karten.** Vergleich zurückgezogen (Grund: [Messwerte](BENCHMARKS.de.md), Tabelle 1.2). <s>Gemma 4 26B auf echten 8- und 10-GB-Karten: 1,7×. RTX 4070 Ti, auf 8 192 bzw. 10 240 MiB begrenzt (Linux):
+  39,6 bzw. 46,4 statt 22,8 bzw. 31,1 Tok/s.</s>
+- **Entwurf ohne Nebenwirkung: 24 von 24.** Antworten von Qwen4-35B-A3B mit MTP-Entwurf sind bei T 0 identisch mit denen ohne Entwurf
   (llama.cpp: 12 von 24).
 - **Nicht nur Blackwell: RTX 30, 40, 50.** Basalt läuft nur auf NVIDIA Blackwell; Delta rechnet auch auf RTX 30 und
   40, geprüft auf RTX A4000 und RTX 4070 Ti, unter Windows und Linux.
@@ -433,9 +486,11 @@ Das Wichtigste; die ganze Liste steht unter [Bekannte Grenzen](KNOWN_LIMITATIONS
 - Nur NVIDIA-Karten der Reihen RTX 30, 40 und 50 (und die Profikarten dieser Generationen). macOS, AMD und Intel
   noch nicht – geplant (siehe [Geplant](#geplant)).
 - Delta hält ein Modell zur gleichen Zeit; ein Wechsel startet den Server neu.
-- Modelle mit «Nicht optimiert» laufen über llama.cpp und sind langsamer als optimierte. Gemma 4 läuft über Delta;
-  Gemma 4 versteht Bilder jetzt auch in Delta (12B, 26B-A4B, 31B).
-- Ohne Werkzeuge bleibt nur Qwen3.6-12B.
+- Modelle mit «Nicht optimiert» laufen unter Windows über llama.cpp und sind langsamer als optimierte. Gemma 4 läuft über Delta;
+  Gemma 4 versteht Bilder jetzt auch in Delta (12B, 26B-A4B, 31B). Muse Glimmer 1.5 30B läuft über Delta, ohne Bilder.
+- **Linux, kein llama.cpp dabei:** Die App bringt llama.cpp in 0.1.0-beta.12 nur unter Windows mit. Unter Linux starten
+  darum nur Modelle, die Deltas eigener Server rechnen kann.
+- Ohne Werkzeuge bleibt Qwen3.6-12B; für Muse Glimmer 1.5 30B sind sie noch nicht freigegeben und darum aus.
 - Das Tempo in den Listen ist eine Schätzung aus der Messung beim ersten Start.
 - Die Sprachen ausser Deutsch und Englisch hat ein KI-Modell übersetzt; Hinweise auf holprige Stellen helfen.
 

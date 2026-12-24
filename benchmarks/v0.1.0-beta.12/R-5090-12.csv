@@ -1,0 +1,9 @@
+lauf,start,programm,art,runde,agents,tokens_gesamt,fenster_s,fenster_tokens,tok_s_fenster,wand_s,tok_s_wand,entwurf_angeboten,entwurf_angenommen,gueltig,leistung_mittel_w
+R-5090-12,D0,"Delta (Server 0.1.0-beta.12, 6bcbee28)",gespraech,1,8,2048,1.436,1758,1224.22,1.984,1032.13,1299,1007,ja,357.2
+R-5090-12,D0,"Delta (Server 0.1.0-beta.12, 6bcbee28)",code,1,8,2048,1.335,1846,1382.63,1.722,1189.57,1327,1143,ja,352.3
+R-5090-12,D3,"Delta (Server 0.1.0-beta.12, 6bcbee28)",gespraech,1,8,2048,1.431,1735,1212.28,1.955,1047.67,1295,1012,ja,371.4
+R-5090-12,D3,"Delta (Server 0.1.0-beta.12, 6bcbee28)",code,1,8,2048,1.351,1834,1357.54,1.748,1171.55,1326,1147,ja,365.6
+R-5090-12,R1,llama.cpp b13050 ohne Entwurf,gespraech,1,8,2048,2.761,2033,736.22,2.977,687.92,,,ja,328.0
+R-5090-12,R1,llama.cpp b13050 ohne Entwurf,code,1,8,2036,2.800,2013,718.82,3.057,666.03,,,ja,320.9
+R-5090-12,R2,llama.cpp b13050 ohne Entwurf,gespraech,1,8,2047,2.815,2032,721.90,3.033,674.93,,,ja,317.8
+R-5090-12,R2,llama.cpp b13050 ohne Entwurf,code,1,8,2038,2.795,2023,723.82,3.012,676.55,,,ja,329.1

@@ -1,0 +1,73 @@
+run,gpu,gpu_memory_mib,model_file,task_type,program,start_cet,ram_limit_gib,job,prompt_tokens,output_tokens,generation_tok_s,ttft_ms,arguments
+R-4070TI-01,RTX 4070 Ti,8192,Qwen4-35B-A3B-UD-Q3_K_XL,code,Delta HydraGen,2026-12-23 11:36:27,29.8,1,,512,96.8,244,--reserve 4090 --entwurf mtp
+R-4070TI-01,RTX 4070 Ti,8192,Qwen4-35B-A3B-UD-Q3_K_XL,code,Delta HydraGen,2026-12-23 11:36:27,29.8,2,,512,95.6,236,--reserve 4090 --entwurf mtp
+R-4070TI-01,RTX 4070 Ti,8192,Qwen4-35B-A3B-UD-Q3_K_XL,code,Delta HydraGen,2026-12-23 11:36:27,29.8,3,,512,99.2,239,--reserve 4090 --entwurf mtp
+R-4070TI-01,RTX 4070 Ti,8192,Qwen4-35B-A3B-UD-Q3_K_XL,code,llama.cpp b13050,2026-12-23 15:20:13,29.8,1,,512,102.7,400,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 3072 --load-mode none --moe-cache-cpu-share 0.75 --spec-draft-n-max 2 --spec-type draft-mtp
+R-4070TI-01,RTX 4070 Ti,8192,Qwen4-35B-A3B-UD-Q3_K_XL,code,llama.cpp b13050,2026-12-23 15:20:13,29.8,2,,512,107.0,411,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 3072 --load-mode none --moe-cache-cpu-share 0.75 --spec-draft-n-max 2 --spec-type draft-mtp
+R-4070TI-01,RTX 4070 Ti,8192,Qwen4-35B-A3B-UD-Q3_K_XL,code,llama.cpp b13050,2026-12-23 15:20:13,29.8,3,,512,104.5,415,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 3072 --load-mode none --moe-cache-cpu-share 0.75 --spec-draft-n-max 2 --spec-type draft-mtp
+R-4070TI-02,RTX 4070 Ti,8192,Qwen4-35B-A3B-UD-Q3_K_XL,prose,Delta HydraGen,2026-12-23 11:36:27,29.8,1,,512,77.9,230,--reserve 4090 --entwurf mtp
+R-4070TI-02,RTX 4070 Ti,8192,Qwen4-35B-A3B-UD-Q3_K_XL,prose,Delta HydraGen,2026-12-23 11:36:27,29.8,2,,512,87.2,212,--reserve 4090 --entwurf mtp
+R-4070TI-02,RTX 4070 Ti,8192,Qwen4-35B-A3B-UD-Q3_K_XL,prose,Delta HydraGen,2026-12-23 11:36:27,29.8,3,,512,87.1,224,--reserve 4090 --entwurf mtp
+R-4070TI-02,RTX 4070 Ti,8192,Qwen4-35B-A3B-UD-Q3_K_XL,prose,llama.cpp b13050,2026-12-23 12:59:55,29.8,1,,512,81.2,388,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 3584 --load-mode none
+R-4070TI-02,RTX 4070 Ti,8192,Qwen4-35B-A3B-UD-Q3_K_XL,prose,llama.cpp b13050,2026-12-23 12:59:55,29.8,2,,512,85.2,367,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 3584 --load-mode none
+R-4070TI-02,RTX 4070 Ti,8192,Qwen4-35B-A3B-UD-Q3_K_XL,prose,llama.cpp b13050,2026-12-23 12:59:55,29.8,3,,512,84.1,381,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 3584 --load-mode none
+R-4070TI-03,RTX 4070 Ti,8192,Qwen4-35B-A3B-UD-Q3_K_XL,prompt_2k,Delta HydraGen,2026-12-23 11:36:27,29.8,1,1925,,,852,--reserve 4090 --entwurf mtp
+R-4070TI-03,RTX 4070 Ti,8192,Qwen4-35B-A3B-UD-Q3_K_XL,prompt_2k,Delta HydraGen,2026-12-23 11:36:27,29.8,2,1777,,,815,--reserve 4090 --entwurf mtp
+R-4070TI-03,RTX 4070 Ti,8192,Qwen4-35B-A3B-UD-Q3_K_XL,prompt_2k,Delta HydraGen,2026-12-23 11:36:27,29.8,3,1777,,,806,--reserve 4090 --entwurf mtp
+R-4070TI-03,RTX 4070 Ti,8192,Qwen4-35B-A3B-UD-Q3_K_XL,prompt_2k,llama.cpp b13050,2026-12-23 13:40:24,29.8,1,1925,,,804,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 3584 --load-mode none --moe-cache-cpu-share 0.95
+R-4070TI-03,RTX 4070 Ti,8192,Qwen4-35B-A3B-UD-Q3_K_XL,prompt_2k,llama.cpp b13050,2026-12-23 13:40:24,29.8,2,1777,,,794,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 3584 --load-mode none --moe-cache-cpu-share 0.95
+R-4070TI-03,RTX 4070 Ti,8192,Qwen4-35B-A3B-UD-Q3_K_XL,prompt_2k,llama.cpp b13050,2026-12-23 13:40:24,29.8,3,1777,,,795,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 3584 --load-mode none --moe-cache-cpu-share 0.95
+R-4070TI-04,RTX 4070 Ti,10240,Qwen4-35B-A3B-UD-Q3_K_XL,code,Delta HydraGen,2026-12-23 11:26:46,29.8,1,,512,114.0,222,--reserve 2042 --entwurf mtp
+R-4070TI-04,RTX 4070 Ti,10240,Qwen4-35B-A3B-UD-Q3_K_XL,code,Delta HydraGen,2026-12-23 11:26:46,29.8,2,,512,115.7,211,--reserve 2042 --entwurf mtp
+R-4070TI-04,RTX 4070 Ti,10240,Qwen4-35B-A3B-UD-Q3_K_XL,code,Delta HydraGen,2026-12-23 11:26:46,29.8,3,,512,119.4,211,--reserve 2042 --entwurf mtp
+R-4070TI-04,RTX 4070 Ti,10240,Qwen4-35B-A3B-UD-Q3_K_XL,code,llama.cpp b13050,2026-12-23 15:19:14,29.8,1,,512,120.7,365,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 5120 --load-mode none --moe-cache-cpu-share 0.75 --spec-draft-n-max 3 --spec-type draft-mtp
+R-4070TI-04,RTX 4070 Ti,10240,Qwen4-35B-A3B-UD-Q3_K_XL,code,llama.cpp b13050,2026-12-23 15:19:14,29.8,2,,512,126.9,376,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 5120 --load-mode none --moe-cache-cpu-share 0.75 --spec-draft-n-max 3 --spec-type draft-mtp
+R-4070TI-04,RTX 4070 Ti,10240,Qwen4-35B-A3B-UD-Q3_K_XL,code,llama.cpp b13050,2026-12-23 15:19:14,29.8,3,,512,116.8,361,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 5120 --load-mode none --moe-cache-cpu-share 0.75 --spec-draft-n-max 3 --spec-type draft-mtp
+R-4070TI-05,RTX 4070 Ti,10240,Qwen4-35B-A3B-UD-Q3_K_XL,prose,Delta HydraGen,2026-12-23 11:26:46,29.8,1,,512,91.0,210,--reserve 2042 --entwurf mtp
+R-4070TI-05,RTX 4070 Ti,10240,Qwen4-35B-A3B-UD-Q3_K_XL,prose,Delta HydraGen,2026-12-23 11:26:46,29.8,2,,512,103.0,191,--reserve 2042 --entwurf mtp
+R-4070TI-05,RTX 4070 Ti,10240,Qwen4-35B-A3B-UD-Q3_K_XL,prose,Delta HydraGen,2026-12-23 11:26:46,29.8,3,,512,104.8,201,--reserve 2042 --entwurf mtp
+R-4070TI-05,RTX 4070 Ti,10240,Qwen4-35B-A3B-UD-Q3_K_XL,prose,llama.cpp b13050,2026-12-23 13:08:50,29.8,1,,512,87.3,339,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 5632 --load-mode none
+R-4070TI-05,RTX 4070 Ti,10240,Qwen4-35B-A3B-UD-Q3_K_XL,prose,llama.cpp b13050,2026-12-23 13:08:50,29.8,2,,512,91.0,320,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 5632 --load-mode none
+R-4070TI-05,RTX 4070 Ti,10240,Qwen4-35B-A3B-UD-Q3_K_XL,prose,llama.cpp b13050,2026-12-23 13:08:50,29.8,3,,512,90.8,328,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 5632 --load-mode none
+R-4070TI-06,RTX 4070 Ti,10240,Qwen4-35B-A3B-UD-Q3_K_XL,prompt_2k,Delta HydraGen,2026-12-23 11:26:46,29.8,1,1925,,,591,--reserve 2042 --entwurf mtp
+R-4070TI-06,RTX 4070 Ti,10240,Qwen4-35B-A3B-UD-Q3_K_XL,prompt_2k,Delta HydraGen,2026-12-23 11:26:46,29.8,2,1777,,,569,--reserve 2042 --entwurf mtp
+R-4070TI-06,RTX 4070 Ti,10240,Qwen4-35B-A3B-UD-Q3_K_XL,prompt_2k,Delta HydraGen,2026-12-23 11:26:46,29.8,3,1777,,,559,--reserve 2042 --entwurf mtp
+R-4070TI-06,RTX 4070 Ti,10240,Qwen4-35B-A3B-UD-Q3_K_XL,prompt_2k,llama.cpp b13050,2026-12-23 13:08:50,29.8,1,1925,,,779,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 5632 --load-mode none
+R-4070TI-06,RTX 4070 Ti,10240,Qwen4-35B-A3B-UD-Q3_K_XL,prompt_2k,llama.cpp b13050,2026-12-23 13:08:50,29.8,2,1777,,,736,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 5632 --load-mode none
+R-4070TI-06,RTX 4070 Ti,10240,Qwen4-35B-A3B-UD-Q3_K_XL,prompt_2k,llama.cpp b13050,2026-12-23 13:08:50,29.8,3,1777,,,739,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 5632 --load-mode none
+R-4070TI-07,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q3_K_XL,code,Delta HydraGen,2026-12-23 11:46:25,31.0,1,,512,135.0,159,--entwurf mtp
+R-4070TI-07,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q3_K_XL,code,Delta HydraGen,2026-12-23 11:46:25,31.0,2,,512,141.4,178,--entwurf mtp
+R-4070TI-07,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q3_K_XL,code,Delta HydraGen,2026-12-23 11:46:25,31.0,3,,512,147.4,177,--entwurf mtp
+R-4070TI-07,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q3_K_XL,code,llama.cpp b13050,2026-12-23 13:45:59,31.0,1,,512,124.7,330,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 7168 --load-mode none --moe-cache-cpu-share 0.75 --spec-type draft-mtp
+R-4070TI-07,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q3_K_XL,code,llama.cpp b13050,2026-12-23 13:45:59,31.0,2,,512,130.0,317,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 7168 --load-mode none --moe-cache-cpu-share 0.75 --spec-type draft-mtp
+R-4070TI-07,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q3_K_XL,code,llama.cpp b13050,2026-12-23 13:45:59,31.0,3,,512,132.6,332,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 7168 --load-mode none --moe-cache-cpu-share 0.75 --spec-type draft-mtp
+R-4070TI-08,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q3_K_XL,prose,Delta HydraGen,2026-12-23 11:46:25,31.0,1,,512,107.8,183,--entwurf mtp
+R-4070TI-08,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q3_K_XL,prose,Delta HydraGen,2026-12-23 11:46:25,31.0,2,,512,119.7,169,--entwurf mtp
+R-4070TI-08,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q3_K_XL,prose,Delta HydraGen,2026-12-23 11:46:25,31.0,3,,512,123.9,178,--entwurf mtp
+R-4070TI-08,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q3_K_XL,prose,llama.cpp b13050,2026-12-23 13:17:12,31.0,1,,512,91.0,300,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 7680 --load-mode none
+R-4070TI-08,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q3_K_XL,prose,llama.cpp b13050,2026-12-23 13:17:12,31.0,2,,512,93.6,293,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 7680 --load-mode none
+R-4070TI-08,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q3_K_XL,prose,llama.cpp b13050,2026-12-23 13:17:12,31.0,3,,512,93.4,301,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 7680 --load-mode none
+R-4070TI-09,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q3_K_XL,prompt_2k,Delta HydraGen,2026-12-23 11:46:25,31.0,1,1925,,,498,--entwurf mtp
+R-4070TI-09,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q3_K_XL,prompt_2k,Delta HydraGen,2026-12-23 11:46:25,31.0,2,1777,,,469,--entwurf mtp
+R-4070TI-09,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q3_K_XL,prompt_2k,Delta HydraGen,2026-12-23 11:46:25,31.0,3,1777,,,460,--entwurf mtp
+R-4070TI-09,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q3_K_XL,prompt_2k,llama.cpp b13050,2026-12-23 13:17:12,31.0,1,1925,,,714,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 7680 --load-mode none
+R-4070TI-09,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q3_K_XL,prompt_2k,llama.cpp b13050,2026-12-23 13:17:12,31.0,2,1777,,,700,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 7680 --load-mode none
+R-4070TI-09,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q3_K_XL,prompt_2k,llama.cpp b13050,2026-12-23 13:17:12,31.0,3,1777,,,702,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 7680 --load-mode none
+R-4070TI-10,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q4_K_XL,code,Delta HydraGen,2026-12-23 11:53:54,29.8,1,,512,98.2,279,--entwurf mtp
+R-4070TI-10,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q4_K_XL,code,Delta HydraGen,2026-12-23 11:53:54,29.8,2,,512,104.6,260,--entwurf mtp
+R-4070TI-10,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q4_K_XL,code,Delta HydraGen,2026-12-23 11:53:54,29.8,3,,512,110.8,257,--entwurf mtp
+R-4070TI-10,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q4_K_XL,code,llama.cpp b13050,2026-12-23 13:43:45,29.8,1,,512,104.9,406,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 6912 --load-mode none --moe-cache-cpu-share 0.75 --spec-type draft-mtp
+R-4070TI-10,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q4_K_XL,code,llama.cpp b13050,2026-12-23 13:43:45,29.8,2,,512,114.3,406,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 6912 --load-mode none --moe-cache-cpu-share 0.75 --spec-type draft-mtp
+R-4070TI-10,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q4_K_XL,code,llama.cpp b13050,2026-12-23 13:43:45,29.8,3,,512,113.6,418,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 6912 --load-mode none --moe-cache-cpu-share 0.75 --spec-type draft-mtp
+R-4070TI-11,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q4_K_XL,prose,Delta HydraGen,2026-12-23 11:53:54,29.8,1,,512,83.6,271,--entwurf mtp
+R-4070TI-11,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q4_K_XL,prose,Delta HydraGen,2026-12-23 11:53:54,29.8,2,,512,96.1,248,--entwurf mtp
+R-4070TI-11,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q4_K_XL,prose,Delta HydraGen,2026-12-23 11:53:54,29.8,3,,512,92.2,250,--entwurf mtp
+R-4070TI-11,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q4_K_XL,prose,llama.cpp b13050,2026-12-23 13:27:16,29.8,1,,512,82.4,394,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 7680 --load-mode none
+R-4070TI-11,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q4_K_XL,prose,llama.cpp b13050,2026-12-23 13:27:16,29.8,2,,512,88.1,364,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 7680 --load-mode none
+R-4070TI-11,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q4_K_XL,prose,llama.cpp b13050,2026-12-23 13:27:16,29.8,3,,512,86.3,379,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 7680 --load-mode none
+R-4070TI-12,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q4_K_XL,prompt_2k,Delta HydraGen,2026-12-23 11:53:54,29.8,1,1925,,,658,--entwurf mtp
+R-4070TI-12,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q4_K_XL,prompt_2k,Delta HydraGen,2026-12-23 11:53:54,29.8,2,1777,,,633,--entwurf mtp
+R-4070TI-12,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q4_K_XL,prompt_2k,Delta HydraGen,2026-12-23 11:53:54,29.8,3,1777,,,636,--entwurf mtp
+R-4070TI-12,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q4_K_XL,prompt_2k,llama.cpp b13050,2026-12-23 13:29:30,29.8,1,1925,,,826,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 7680 --load-mode none --moe-cache-cpu-share 0.95
+R-4070TI-12,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q4_K_XL,prompt_2k,llama.cpp b13050,2026-12-23 13:29:30,29.8,2,1777,,,815,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 7680 --load-mode none --moe-cache-cpu-share 0.95
+R-4070TI-12,RTX 4070 Ti,12282,Qwen4-35B-A3B-UD-Q4_K_XL,prompt_2k,llama.cpp b13050,2026-12-23 13:29:30,29.8,3,1777,,,819,-ngl 99 -fa on -b 2048 -ub 2048 -fit off -cmoe --moe-cache-mib 7680 --load-mode none --moe-cache-cpu-share 0.95

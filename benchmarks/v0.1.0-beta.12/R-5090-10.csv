@@ -1,0 +1,40 @@
+lauf,nr,arm,arm_text,gezaehlt,prompt,prompt_tokens,antwort_tokens,wand_s,prompt_ms,schreib_ms,draft_n,draft_angenommen
+R-5090-10,0,D1,Delta (Paket 6bcbee28),nein,1,16384,1024,2.8352,979.1,1692.7,850,724
+R-5090-10,0,D1,Delta (Paket 6bcbee28),nein,2,16384,1024,2.8898,994.5,1604.8,840,731
+R-5090-10,0,D1,Delta (Paket 6bcbee28),nein,3,16384,1024,2.7459,993.1,1679.6,867,718
+R-5090-10,1,D1,Delta (Paket 6bcbee28),ja,1,16384,1024,2.7184,1048.8,1664.5,850,724
+R-5090-10,1,D1,Delta (Paket 6bcbee28),ja,2,16384,1024,2.6451,1008.9,1610.5,840,731
+R-5090-10,1,D1,Delta (Paket 6bcbee28),ja,3,16384,1024,2.7275,1057.2,1644.7,867,718
+R-5090-10,2,M1:nm=2,llama.cpp b13050 MTP 2 Tokens je Runde,ja,1,16384,1024,5.0583,1471.2,3545.2,748,649
+R-5090-10,2,M1:nm=2,llama.cpp b13050 MTP 2 Tokens je Runde,ja,2,16384,1024,5.1163,1464.9,3620.4,753,646
+R-5090-10,2,M1:nm=2,llama.cpp b13050 MTP 2 Tokens je Runde,ja,3,16384,1024,5.0038,1472.0,3502.1,740,652
+R-5090-10,3,M1:nm=3,llama.cpp b13050 MTP 3 Tokens je Runde,ja,1,16384,1024,5.0853,1481.7,3562.7,951,705
+R-5090-10,3,M1:nm=3,llama.cpp b13050 MTP 3 Tokens je Runde,ja,2,16384,1024,5.1367,1499.5,3628.6,967,700
+R-5090-10,3,M1:nm=3,llama.cpp b13050 MTP 3 Tokens je Runde,ja,3,16384,1024,4.9786,1474.3,3485.3,948,706
+R-5090-10,4,M1:nm=5,llama.cpp b13050 MTP 5 Tokens je Runde,ja,1,16384,1024,5.4494,1462.1,3946.9,1508,720
+R-5090-10,4,M1:nm=5,llama.cpp b13050 MTP 5 Tokens je Runde,ja,2,16384,1024,5.3481,1456.1,3862.2,1496,723
+R-5090-10,4,M1:nm=5,llama.cpp b13050 MTP 5 Tokens je Runde,ja,3,16384,1024,5.3894,1454.2,3916.9,1515,719
+R-5090-10,5,M1:nm=7,llama.cpp b13050 MTP 7 Tokens je Runde,ja,1,16384,1024,6.2161,1520.9,4686.9,2136,716
+R-5090-10,5,M1:nm=7,llama.cpp b13050 MTP 7 Tokens je Runde,ja,2,16384,1024,6.0903,1466.1,4599.1,2184,710
+R-5090-10,5,M1:nm=7,llama.cpp b13050 MTP 7 Tokens je Runde,ja,3,16384,1024,6.0561,1463.8,4563.7,2112,720
+R-5090-10,6,R1,llama.cpp b13050 ohne Entwurf,ja,1,16384,1024,6.7027,1394.5,5299.3,,
+R-5090-10,6,R1,llama.cpp b13050 ohne Entwurf,ja,2,16384,1024,6.6873,1377.2,5289.7,,
+R-5090-10,6,R1,llama.cpp b13050 ohne Entwurf,ja,3,16384,1024,6.6561,1387.0,5243.4,,
+R-5090-10,7,D1,Delta (Paket 6bcbee28),ja,1,16384,1024,2.7227,1046.1,1652.3,850,724
+R-5090-10,7,D1,Delta (Paket 6bcbee28),ja,2,16384,1024,2.6149,985.9,1581.4,840,731
+R-5090-10,7,D1,Delta (Paket 6bcbee28),ja,3,16384,1024,2.6273,966.4,1627.4,867,718
+R-5090-10,8,R1,llama.cpp b13050 ohne Entwurf,ja,1,16384,1024,6.6507,1380.2,5248.1,,
+R-5090-10,8,R1,llama.cpp b13050 ohne Entwurf,ja,2,16384,1024,6.6410,1374.6,5240.2,,
+R-5090-10,8,R1,llama.cpp b13050 ohne Entwurf,ja,3,16384,1024,6.6813,1429.8,5224.4,,
+R-5090-10,9,M1:nm=7,llama.cpp b13050 MTP 7 Tokens je Runde,ja,1,16384,1024,6.0448,1461.2,4556.4,2136,716
+R-5090-10,9,M1:nm=7,llama.cpp b13050 MTP 7 Tokens je Runde,ja,2,16384,1024,6.1187,1486.8,4589.4,2184,710
+R-5090-10,9,M1:nm=7,llama.cpp b13050 MTP 7 Tokens je Runde,ja,3,16384,1024,5.9911,1464.3,4505.2,2112,720
+R-5090-10,10,M1:nm=5,llama.cpp b13050 MTP 5 Tokens je Runde,ja,1,16384,1024,5.5321,1472.9,4032.1,1508,720
+R-5090-10,10,M1:nm=5,llama.cpp b13050 MTP 5 Tokens je Runde,ja,2,16384,1024,5.3268,1461.9,3839.8,1496,723
+R-5090-10,10,M1:nm=5,llama.cpp b13050 MTP 5 Tokens je Runde,ja,3,16384,1024,5.3899,1465.8,3898.7,1515,719
+R-5090-10,11,M1:nm=3,llama.cpp b13050 MTP 3 Tokens je Runde,ja,1,16384,1024,4.9641,1469.9,3468.0,951,705
+R-5090-10,11,M1:nm=3,llama.cpp b13050 MTP 3 Tokens je Runde,ja,2,16384,1024,4.9993,1459.3,3508.7,967,700
+R-5090-10,11,M1:nm=3,llama.cpp b13050 MTP 3 Tokens je Runde,ja,3,16384,1024,4.8976,1457.6,3406.9,948,706
+R-5090-10,12,M1:nm=2,llama.cpp b13050 MTP 2 Tokens je Runde,ja,1,16384,1024,5.0188,1462.7,3530.3,748,649
+R-5090-10,12,M1:nm=2,llama.cpp b13050 MTP 2 Tokens je Runde,ja,2,16384,1024,5.0934,1453.7,3617.0,753,646
+R-5090-10,12,M1:nm=2,llama.cpp b13050 MTP 2 Tokens je Runde,ja,3,16384,1024,5.0280,1498.3,3513.2,740,652

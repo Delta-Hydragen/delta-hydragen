@@ -15,18 +15,21 @@ steht unter «Über Delta HydraGen». Alle Änderungen seit der ersten Testfassu
   rechnet Delta die Experten im Arbeitsspeicher jetzt auf dem Prozessor, statt sie für jedes Token auf die Karte zu
   kopieren. Das schaltet sich ab Werk ein, wenn die Verbindung zur Grafikkarte langsamer als 5 GB/s ist (zum Beispiel
   PCIe 3.0 x4); sonst bleibt das Kopieren. Gleiche Antworten wie vorher. Gemessen auf einer RTX A4000 (PCIe 3.0 x4),
-  ein Chat:
-  - mit 16 GiB 1,24–1,35× schneller als vorher und 1,06–1,46× so schnell wie llama.cpp;
-  - auf 10 GB begrenzt 4,4–5,1× schneller als vorher (36,8 statt 7,2 Tok/s nach 1K-Prompt) und bis 1,19× so schnell
-    wie llama.cpp;
-  - mit 16 GiB und vier Chats gleichzeitig nach kurzem Prompt liegt llama.cpp vorn (0,62×); daran arbeiten wir.
+  ein Chat, Delta mit MTP-Entwurf, llama.cpp ohne Entwurf:
+  - mit 16 GiB 1,24–1,35× schneller als vorher <s>und 1,06–1,46× so schnell wie llama.cpp</s>;
+  - auf 10 GB begrenzt 4,4–5,1× schneller als vorher (36,8 statt 7,2 Tok/s nach 1K-Prompt) <s>und bis 1,19× so schnell
+    wie llama.cpp</s>;
+  - <s>mit 16 GiB und vier Chats gleichzeitig nach kurzem Prompt liegt llama.cpp vorn (0,62×); daran arbeiten wir.</s>
+
+  **Zurückgezogen am 23.12.2026:** die Vergleiche mit llama.cpp in diesem Punkt. llama.cpp lief hier ohne Expertencache und ohne Entwurf. Der Vergleich ist zurückgezogen und wird neu gemessen.
+
   Einzelheiten in den [Messwerten](BENCHMARKS.de.md#17-gemma-4-26b-a4b-mit-experten-im-arbeitsspeicher--rtx-a4000). Auf
   einer RTX 5090 (PCIe 5.0 x16) ist das Kopieren schneller, dort bleibt es aus.
 - **Zweite Grafikkarte (experimentell, ab Werk aus, Windows):** Gemma 4 26B-A4B kann Experten auf eine
   zweite Karte legen; einschalten unter Einstellungen → Modelle → Server mit «Zweite Grafikkarte nutzen
   (experimentell)». Das hilft, wenn auf der ersten Karte sehr wenig Platz ist; sonst bleibt Delta bei einer Karte. Die Antworten bleiben gleich. Unter
   Linux mit zwei Karten noch nicht geprüft. Gemessen unter Windows (RTX 5090 + RTX
-  A4000, 1 Chat): 1,41× so schnell wie llama.cpp auf denselben zwei Karten nach 1K-Prompt (132,4 gegen 93,6 Tok/s)
+  A4000, 1 Chat, Delta mit MTP-Entwurf, llama.cpp ohne Entwurf): 1,41× so schnell wie llama.cpp auf denselben zwei Karten nach 1K-Prompt (132,4 gegen 93,6 Tok/s)
   und 1,14× nach 8K (103,1 gegen 90,7); gegen eine Karte allein noch kein belegter Gewinn. Einzelheiten und Bedingungen
   in den [Messwerten](BENCHMARKS.de.md#18-gemma-4-26b-a4b-auf-zwei-grafikkarten--rtx-5090--rtx-a4000).
 - **Signierte Windows-Programme:** App, Installer, Deinstallationsprogramm,

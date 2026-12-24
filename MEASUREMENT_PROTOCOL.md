@@ -2,7 +2,8 @@
 
 [Deutsch](MEASUREMENT_PROTOCOL.de.md) · [Benchmarks](BENCHMARKS.md) · [Raw data](RAW_DATA.md)
 
-How the figures for Qwen4-35B-A3B in [BENCHMARKS.md](BENCHMARKS.md) (tables 1.1 and 1.2) were measured. Table 1.1 was
+How the figures for Qwen4-35B-A3B in [BENCHMARKS.md](BENCHMARKS.md) (tables 1.1 and 1.2) were measured; section 11
+describes table 1.10 (Muse Glimmer 1.5 30B). Table 1.1 was
 measured again on 18 Dec 2026 with the server shipped with 0.1.0-beta.8 (section 10); sections 1 to 9 describe the
 earlier measurements of 12 and 14 Dec 2026, which table 1.1 showed until then, and table 1.2. All comparisons use the RTX 5090 with a **400 W power limit**. Delta's own values at full power (600 W, without factors) are in section 4 of [BENCHMARKS.md](BENCHMARKS.md).
 Rows measured on other days, the other models and the comparison with Basalt name their conditions in the footnotes
@@ -21,7 +22,7 @@ of the table.
 | Driver | 621.40 | 620.73.04 (as of 18 Dec 2026) |
 | System | Windows 11 Pro (build 26300) | Ubuntu 26.04.1 LTS (as of 18 Dec 2026) |
 | Display | connected to the same RTX 5090 (as for most users) | – |
-| Used for | all RTX 5090 tables (1.1, 1.3 to 1.6, sections 2 and 4) | table 1.2 and the RTX 4070 Ti highlights |
+| Used for | all RTX 5090 tables (1.1, 1.3 to 1.6, sections 2 and 4) | table 1.2 and the RTX 4070 Ti highlights (comparisons with llama.cpp withdrawn on 23 Dec 2026) |
 
 Rows that say "RAM limited to 32 GB" or "… GiB RAM free (limited)" ran on the Linux machine with the memory available
 to both programs limited by a Linux cgroup (`memory.max`, no swap): "32 GB" means a limit of 29.8 GiB, as on a PC with
@@ -88,7 +89,8 @@ slots `--no-kv-unified` gives each slot its own share.
 The full command line of every run is in [`RAW_DATA_rtx5090_2026-12-14_runs.csv`](RAW_DATA_rtx5090_2026-12-14_runs.csv).
 The rows measured on 12 Dec 2026 used the same llama.cpp flags and Delta with its default settings.
 
-**RTX 4070 Ti, Linux (12 Dec 2026):**
+**RTX 4070 Ti, Linux (12 Dec 2026):** The comparisons with these flags were withdrawn on 23 Dec 2026 (the old table is not measured again; the newly measured values are in table 1.2):
+both programs could use only a small part of the processors ([benchmarks](BENCHMARKS.md), table 1.2).
 
 ```
 Delta HydraGen:  -c 20480, 1 slot, --entwurf mtp --reserve 256
@@ -168,8 +170,40 @@ the values of 12 to 16 Dec 2026.
 - **Procedure:** both programs alternately, 3 valid runs per program and row, the table shows the median; all 19 rows
   valid. Factor from the unrounded medians.
 - **Better arm:** llama.cpp per row the better of its two arms (with or without draft). Delta with draft in the
-  writing and agents rows; at 16 and 32 agents the draft holds with all requests running at once, and all 32 requests
+  writing rows and at 8 and 16 agents; at 16 agents the draft holds with all requests running at once. At 32 agents
+  Delta's default runs without draft, because all 32 requests fit at once only without the MTP heads; all 32 requests
   are served at once.
 - **Prefill 128K:** 2,560 MiB of GPU memory occupied by ballast for both programs; free after start: Delta 1,884 MiB,
   llama.cpp 788 MiB.
 - The individual runs of this measurement are not included in [`RAW_DATA.md`](RAW_DATA.md).
+
+## 11 Measurement of 23 Dec 2026: Muse Glimmer 1.5 30B (table 1.10)
+
+- **Delta HydraGen:** development builds of the server of 0.1.0-beta.12, with the app's defaults except for slots and
+  context, so with the memory for earlier answers switched on. Without the app it is off; to repeat the measurement, set
+  `DELTA_KERN_NGRAMM_GEDAECHTNIS=an` in the environment, as the app does.
+  `delta-hydragen-server serve --model <model> -np 1 -c 9216`
+- **llama.cpp:** b13050 with the same model file.
+  `llama-server -m <model> -c 9216 -np 1 --jinja --no-ui -ngl 999 --model-draft <drafter> --spec-type draft-dflash2,ngram-mod --spec-draft-n-max 7 -ngld 999`;
+  on the RTX 5090 with prompts of about 1,200 tokens also with `--spec-type draft-dflash2` alone.
+- **Files:** `unsloth/Muse-Glimmer-1.5-30B-GGUF` (Apache-2.0). RTX 5090: `Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf`,
+  15,686,273,120 bytes. RTX A4000: `Muse-Glimmer-1.5-30B-UD-IQ3_XXS.gguf`, 13,124,419,872 bytes.
+- **DFlash-2 drafter:** Delta uses the Q4_K_M file on both cards (1,883,987,232 bytes). llama.cpp uses the same file.
+  Exception: for reading on the RTX 5090, three rows (1K prose, 8K code and 8K prose) come from a first measurement in which
+  llama.cpp used the Q8_0 file. For each row, the smaller lead of the two measurements counts.
+- **Machine:** the Windows machine of section 1, driver 621.40. RTX 5090 at 400 W, with the display connected. RTX A4000 at
+  140 W, without a display and without other programs on the card.
+- **Tasks:** one chat, eight coding tasks and eight prose tasks, evaluated separately. Prompts of about 1,200 and
+  about 8,400 tokens, temperature 0, thinking “low”, answers of 256 tokens.
+- **Procedure:** a freshly started server per program and cell, in which the eight texts run one after the other. Both programs
+  may reuse the shared beginning of the prompts. RTX 5090: three rounds, with the order of the programs changed. RTX A4000: one
+  round. The first visible character on the RTX A4000 was measured in separate starts with answers of 32 tokens.
+- **Evaluation:** one ratio of Delta to llama.cpp per text, on the RTX 5090 the median of the three ratios from the
+  three rounds. The factor is the geometric mean over the eight texts. Its 95 % range is calculated with the t distribution
+  from the logarithms of the eight ratios (7 degrees of freedom). Delta counts as ahead only if the lower end is above 1 as
+  well; otherwise the text says “no proven difference”.
+- **Same settings as in the app:** follows with the next measurements.
+- **Table and conditions of each run:** [benchmarks for 0.1.0-beta.12](benchmarks/v0.1.0-beta.12/README.md) and
+  [RUNS](benchmarks/v0.1.0-beta.12/RUNS.md).
+- **Individual runs:** not in [`RAW_DATA.md`](RAW_DATA.md) but as CSV next to the table:
+  [RTX A4000](benchmarks/v0.1.0-beta.12/muse-glimmer-rtx-a4000.csv), [RTX 5090](benchmarks/v0.1.0-beta.12/muse-glimmer-rtx-5090.csv).

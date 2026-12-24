@@ -2,7 +2,7 @@
 
 [Deutsch](USER_GUIDE.de.md)
 
-Delta HydraGen 0.1.0-beta.11 (pre-release). Overview and system requirements: [README](README.md).
+Delta HydraGen 0.1.0-beta.12 (pre-release). Overview and system requirements: [README](README.md).
 
 1. [Installing on Windows](#1-installing-on-windows)
 2. [Installing on Linux](#2-installing-on-linux)
@@ -20,8 +20,8 @@ The files are under [Releases](../../releases):
 
 | File | Purpose |
 | --- | --- |
-| `Delta-HydraGen_0.1.0-beta.11_x64-setup.exe` | recommended: installs for your own user, no admin rights |
-| `Delta-HydraGen_0.1.0-beta.11_x64_de-DE.msi`, `…_en-US.msi` | deployment in companies, with admin rights |
+| `Delta-HydraGen_0.1.0-beta.12_x64-setup.exe` | recommended: installs for your own user, no admin rights |
+| `Delta-HydraGen_0.1.0-beta.12_x64_de-DE.msi`, `…_en-US.msi` | deployment in companies, with admin rights |
 | `SHA256SUMS` | checksums of all files |
 
 The app brings its own server; you do not need the server packages in the release.
@@ -33,7 +33,7 @@ the file is unmodified, compare the checksum first (step 1).
 1. Optional: compare the checksum. In PowerShell, in the download folder:
 
    ```powershell
-   Get-FileHash .\Delta-HydraGen_0.1.0-beta.11_x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\Delta-HydraGen_0.1.0-beta.12_x64-setup.exe -Algorithm SHA256
    ```
 
    The value must match the line for this file in `SHA256SUMS` (upper and lower case do not matter).
@@ -46,7 +46,7 @@ the file is unmodified, compare the checksum first (step 1).
 6. Finish; the box to start the app is ticked. On Windows 10 without WebView2 the installer downloads it (internet
    required).
 
-After installation the app downloads the part of llama.cpp it needs in the background (about 550 MB).
+On Windows, after installation the app downloads the part of llama.cpp it needs in the background (about 550 MB).
 
 ## 2 Installing on Linux
 
@@ -59,7 +59,7 @@ sha256sum -c --ignore-missing SHA256SUMS
 **.deb** (with an entry in the application menu):
 
 ```bash
-sudo apt install ./delta-hydragen_0.1.0-beta.11_amd64.deb
+sudo apt install ./delta-hydragen_0.1.0-beta.12_amd64.deb
 ```
 
 Then start “Delta HydraGen” from the application menu; the package does not open the app by itself.
@@ -67,8 +67,8 @@ Then start “Delta HydraGen” from the application menu; the package does not 
 **AppImage** (no installation):
 
 ```bash
-chmod +x delta-hydragen_0.1.0-beta.11_amd64.AppImage
-./delta-hydragen_0.1.0-beta.11_amd64.AppImage
+chmod +x delta-hydragen_0.1.0-beta.12_amd64.AppImage
+./delta-hydragen_0.1.0-beta.12_amd64.AppImage
 ```
 
 If the AppImage reports a FUSE error: `sudo apt install libfuse2` (22.04) or `sudo apt install libfuse2t64` (24.04 and
@@ -119,10 +119,22 @@ answers are a little slower then, because Delta is still loading parts of the mo
 - **“Downloads”:** progress, pause, resume (also after restarting the app), cancel. At the end Delta checks the
   checksum.
 
-Models marked “Optimized” run on Delta HydraGen's own server; other models start with the included llama.cpp (“Not
-optimized”) and run slower. GGUF files of the same models from other providers (for example builds of Qwen4 without
+Models marked “Optimized” run on Delta HydraGen's own server; other models start on Windows with the included llama.cpp (“Not optimized”) and run slower. GGUF files of the same models from other providers (for example builds of Qwen4 without
 refusals) also run on Delta. On graphics cards with 24 GB or more, the default model is Qwen4-35B-A3B in a variant
 without refusals (huihui-ai), fully on the graphics card and with images.
+
+**Muse Glimmer 1.5 30B** runs with text only. With the DFlash-2 drafter, an extra file of 1.9 GB, it writes faster if the
+drafter fits on the card next to the model. If you delete the model, the app deletes its drafter as well.
+
+- **Cards with 24 GB or more:** take UD-Q4_K_XL. You download the drafter in the model's line.
+- **Cards with 16 GB:** there are two files to choose from. UD-IQ3_XXS (13.1 GB) is recommended, because the drafter fits next
+  to it if almost nothing else uses graphics memory. The app downloads the drafter together with the model; you can turn this off
+  with “Include the drafter”. UD-Q3_K_XL (14.1 GB) is more accurate, but always runs without the drafter there.
+
+If a model does not fit with Delta but llama.cpp can start it, the app offers “Start with llama.cpp” on Windows.
+
+**Write faster using earlier answers** (settings, “Models”) is on by default. Delta then suggests passages from earlier answers
+to the model. What stays in memory for this is described under “Data and privacy”.
 
 Delta holds one model at a time; switching restarts the server with the new model. Where memory allows, Delta uses two
 slots by default: two tasks at the same time, each with its own context. The context is suggested per model and
@@ -197,7 +209,8 @@ computer” → “Delete”; the app says how much space was freed.
 ## 7 Tools and MCP servers
 
 **Tools in the chat.** Qwen4-35B-A3B (also in the compact build Q3), Qwen3.8-27B, Gemma 4 31B and 26B-A4B,
-Qwen3.6-35B-A3B and Qwen3.5-9B, -4B and -2B can use tools; only Qwen3.6-12B stays without tools. With tools, the model
+Qwen3.6-35B-A3B and Qwen3.5-9B, -4B and -2B can use tools; only Qwen3.6-12B stays without tools. For Muse Glimmer 1.5 30B they are not
+approved yet and therefore off; in Expert mode, it works with “Try tools anyway”. With tools, the model
 can:
 
 - search the web and read pages (including PDF);
@@ -346,6 +359,10 @@ Chats, projects, models and settings stay on your computer. Delta only connects 
 for searching and downloading on Hugging Face, for web search and fetching pages when tools are used, for MCP servers
 on the network that you add, and when you attach an image to a chat by its address. Tokens and keys are kept only in
 the system's credential store.
+
+So that Delta can write similar answers faster, it keeps earlier answers and the end of your questions in a memory in RAM until
+the model is unloaded or you quit the app completely. Closing the window is not enough if Delta keeps running in the
+notification area. When you delete a chat, this memory is cleared, for all chats. Nothing is written to disk for this.
 
 | What | Windows | Linux |
 | --- | --- | --- |

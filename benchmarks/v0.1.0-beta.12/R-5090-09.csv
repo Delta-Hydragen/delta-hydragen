@@ -1,0 +1,49 @@
+lauf,paar,start,programm,art,prompt_nr,erzeugte_tokens,tok_s_client,tok_s_server,ttft_ms,entwurf_angeboten,entwurf_angenommen,gueltig,leistung_mittel_w
+R-5090-09,llama.cpp MTP 3,D0,"Delta (Server 0.1.0-beta.12, 6bcbee28)",gespraech,0,256,458.01,459.58,27.4,203,136,ja,376.2
+R-5090-09,llama.cpp MTP 3,D0,"Delta (Server 0.1.0-beta.12, 6bcbee28)",struktur,0,256,550.76,552.53,33.0,201,160,ja,262.2
+R-5090-09,llama.cpp MTP 3,D0,"Delta (Server 0.1.0-beta.12, 6bcbee28)",fliesstext,0,256,406.54,408.07,36.7,204,113,ja,331.0
+R-5090-09,llama.cpp MTP 3,D0,"Delta (Server 0.1.0-beta.12, 6bcbee28)",code,0,256,504.14,505.92,44.5,195,145,ja,264.2
+R-5090-09,llama.cpp MTP 3,D3,"Delta (Server 0.1.0-beta.12, 6bcbee28)",gespraech,0,256,448.53,450.01,25.7,203,136,ja,315.1
+R-5090-09,llama.cpp MTP 3,D3,"Delta (Server 0.1.0-beta.12, 6bcbee28)",struktur,0,256,560.02,561.96,54.5,201,160,ja,252.3
+R-5090-09,llama.cpp MTP 3,D3,"Delta (Server 0.1.0-beta.12, 6bcbee28)",fliesstext,0,256,403.84,405.34,39.2,204,113,ja,340.8
+R-5090-09,llama.cpp MTP 3,D3,"Delta (Server 0.1.0-beta.12, 6bcbee28)",code,0,256,504.55,506.44,40.6,195,145,ja,265.4
+R-5090-09,llama.cpp MTP 3,D4,"Delta (Server 0.1.0-beta.12, 6bcbee28)",gespraech,0,256,442.60,444.04,44.5,203,136,ja,331.9
+R-5090-09,llama.cpp MTP 3,D4,"Delta (Server 0.1.0-beta.12, 6bcbee28)",struktur,0,256,555.16,556.94,32.3,201,160,ja,329.3
+R-5090-09,llama.cpp MTP 3,D4,"Delta (Server 0.1.0-beta.12, 6bcbee28)",fliesstext,0,256,404.64,406.08,33.6,204,113,ja,344.8
+R-5090-09,llama.cpp MTP 3,D4,"Delta (Server 0.1.0-beta.12, 6bcbee28)",code,0,256,506.43,508.32,44.4,195,145,ja,305.9
+R-5090-09,llama.cpp MTP 3,M1,llama.cpp b13050 MTP 3 Tokens je Runde,gespraech,0,256,226.39,226.39,58.2,312,150,ja,324.0
+R-5090-09,llama.cpp MTP 3,M1,llama.cpp b13050 MTP 3 Tokens je Runde,struktur,0,256,305.88,305.88,61.2,225,179,ja,276.9
+R-5090-09,llama.cpp MTP 3,M1,llama.cpp b13050 MTP 3 Tokens je Runde,fliesstext,0,256,195.11,195.12,50.8,380,128,ja,311.0
+R-5090-09,llama.cpp MTP 3,M1,llama.cpp b13050 MTP 3 Tokens je Runde,code,0,256,263.39,263.39,66.7,267,165,ja,294.6
+R-5090-09,llama.cpp MTP 3,M2,llama.cpp b13050 MTP 3 Tokens je Runde,gespraech,0,256,226.83,226.82,47.9,312,150,ja,298.3
+R-5090-09,llama.cpp MTP 3,M2,llama.cpp b13050 MTP 3 Tokens je Runde,struktur,0,256,306.74,306.74,57.5,225,179,ja,277.4
+R-5090-09,llama.cpp MTP 3,M2,llama.cpp b13050 MTP 3 Tokens je Runde,fliesstext,0,256,194.93,194.96,59.3,380,128,ja,298.6
+R-5090-09,llama.cpp MTP 3,M2,llama.cpp b13050 MTP 3 Tokens je Runde,code,0,256,260.66,260.63,44.1,267,165,ja,248.8
+R-5090-09,llama.cpp MTP 3,M5,llama.cpp b13050 MTP 3 Tokens je Runde,gespraech,0,256,228.07,228.05,60.0,312,150,ja,287.2
+R-5090-09,llama.cpp MTP 3,M5,llama.cpp b13050 MTP 3 Tokens je Runde,struktur,0,256,310.38,310.36,65.9,225,179,ja,272.2
+R-5090-09,llama.cpp MTP 3,M5,llama.cpp b13050 MTP 3 Tokens je Runde,fliesstext,0,256,193.88,193.88,60.1,380,128,ja,291.0
+R-5090-09,llama.cpp MTP 3,M5,llama.cpp b13050 MTP 3 Tokens je Runde,code,0,256,261.89,261.88,65.8,267,165,ja,261.7
+R-5090-09,llama.cpp MTP 2,D0,"Delta (Server 0.1.0-beta.12, 6bcbee28)",gespraech,0,256,451.10,452.52,33.8,203,136,ja,299.2
+R-5090-09,llama.cpp MTP 2,D0,"Delta (Server 0.1.0-beta.12, 6bcbee28)",struktur,0,256,557.77,559.82,45.6,201,160,ja,291.1
+R-5090-09,llama.cpp MTP 2,D0,"Delta (Server 0.1.0-beta.12, 6bcbee28)",fliesstext,0,256,404.42,405.93,29.1,204,113,ja,316.4
+R-5090-09,llama.cpp MTP 2,D0,"Delta (Server 0.1.0-beta.12, 6bcbee28)",code,0,256,506.13,507.95,29.4,195,145,ja,346.3
+R-5090-09,llama.cpp MTP 2,D3,"Delta (Server 0.1.0-beta.12, 6bcbee28)",gespraech,0,256,450.28,451.81,31.0,203,136,ja,291.0
+R-5090-09,llama.cpp MTP 2,D3,"Delta (Server 0.1.0-beta.12, 6bcbee28)",struktur,0,256,559.42,561.47,33.3,201,160,ja,318.5
+R-5090-09,llama.cpp MTP 2,D3,"Delta (Server 0.1.0-beta.12, 6bcbee28)",fliesstext,0,256,403.45,404.80,37.1,204,113,ja,334.3
+R-5090-09,llama.cpp MTP 2,D3,"Delta (Server 0.1.0-beta.12, 6bcbee28)",code,0,256,508.01,509.87,48.4,195,145,ja,292.5
+R-5090-09,llama.cpp MTP 2,D4,"Delta (Server 0.1.0-beta.12, 6bcbee28)",gespraech,0,256,445.70,447.10,38.2,203,136,ja,269.0
+R-5090-09,llama.cpp MTP 2,D4,"Delta (Server 0.1.0-beta.12, 6bcbee28)",struktur,0,256,550.75,552.69,32.7,201,160,ja,365.4
+R-5090-09,llama.cpp MTP 2,D4,"Delta (Server 0.1.0-beta.12, 6bcbee28)",fliesstext,0,256,404.08,405.54,17.0,204,113,ja,381.7
+R-5090-09,llama.cpp MTP 2,D4,"Delta (Server 0.1.0-beta.12, 6bcbee28)",code,0,256,496.02,497.74,29.6,195,145,ja,265.8
+R-5090-09,llama.cpp MTP 2,M1,llama.cpp b13050 MTP 2 Tokens je Runde,gespraech,0,256,248.30,248.30,62.3,223,143,ja,291.5
+R-5090-09,llama.cpp MTP 2,M1,llama.cpp b13050 MTP 2 Tokens je Runde,struktur,0,256,286.70,286.68,71.2,183,163,ja,269.2
+R-5090-09,llama.cpp MTP 2,M1,llama.cpp b13050 MTP 2 Tokens je Runde,fliesstext,0,256,200.33,200.34,39.9,276,116,ja,291.2
+R-5090-09,llama.cpp MTP 2,M1,llama.cpp b13050 MTP 2 Tokens je Runde,code,0,256,270.89,270.92,66.9,202,154,ja,253.0
+R-5090-09,llama.cpp MTP 2,M2,llama.cpp b13050 MTP 2 Tokens je Runde,gespraech,0,256,247.07,247.06,55.4,223,143,ja,310.8
+R-5090-09,llama.cpp MTP 2,M2,llama.cpp b13050 MTP 2 Tokens je Runde,struktur,0,256,287.08,287.09,56.9,183,163,ja,283.5
+R-5090-09,llama.cpp MTP 2,M2,llama.cpp b13050 MTP 2 Tokens je Runde,fliesstext,0,256,201.91,201.90,59.0,276,116,ja,298.2
+R-5090-09,llama.cpp MTP 2,M2,llama.cpp b13050 MTP 2 Tokens je Runde,code,0,256,272.33,272.35,58.0,202,154,ja,271.7
+R-5090-09,llama.cpp MTP 2,M5,llama.cpp b13050 MTP 2 Tokens je Runde,gespraech,0,256,245.85,245.85,47.9,223,143,ja,284.7
+R-5090-09,llama.cpp MTP 2,M5,llama.cpp b13050 MTP 2 Tokens je Runde,struktur,0,256,287.07,287.06,64.8,183,163,ja,266.5
+R-5090-09,llama.cpp MTP 2,M5,llama.cpp b13050 MTP 2 Tokens je Runde,fliesstext,0,256,200.92,200.88,65.8,276,116,ja,287.9
+R-5090-09,llama.cpp MTP 2,M5,llama.cpp b13050 MTP 2 Tokens je Runde,code,0,256,268.99,268.99,44.8,202,154,ja,274.6

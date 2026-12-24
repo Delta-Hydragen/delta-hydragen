@@ -1,0 +1,481 @@
+gpu,model_file,series,prompt_size,task_type,text,round,program,llama_spec_type,drafter,prompt_tokens,reused_tokens,prompt_ms,output_tokens,generation_ms,generation_tok_s,wall_s,output_tok_per_wall_s,first_visible_ms,draft_tokens,draft_accepted
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C1,1,llama.cpp b13050,draft-dflash2,Q8_0,1220,0,363.432,256,1256.624,203.720,1.713,149.445,,502,182
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C2,1,llama.cpp b13050,draft-dflash2,Q8_0,1078,145,335.339,256,1382.888,185.120,1.808,141.593,,550,175
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C3,1,llama.cpp b13050,draft-dflash2,Q8_0,1069,145,327.491,256,1259.860,203.197,1.627,157.345,,515,181
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C4,1,llama.cpp b13050,draft-dflash2,Q8_0,1063,145,328.547,256,1487.499,172.101,1.857,137.857,,609,167
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C5,1,llama.cpp b13050,draft-dflash2,Q8_0,1079,145,334.129,256,1371.067,186.716,1.743,146.873,,563,174
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C6,1,llama.cpp b13050,draft-dflash2,Q8_0,1068,145,334.459,256,1478.419,173.158,1.837,139.358,,606,168
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C7,1,llama.cpp b13050,draft-dflash2,Q8_0,1079,145,330.017,256,1148.000,222.997,1.516,168.865,,460,188
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C8,1,llama.cpp b13050,draft-dflash2,Q8_0,1065,145,328.309,256,1507.534,169.814,1.875,136.533,,621,166
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C1,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1220,0,365.519,256,1247.242,205.253,1.704,150.235,,502,182
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C2,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1078,145,332.001,256,1366.356,187.360,1.739,147.211,,550,175
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C3,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1069,145,333.478,256,1271.702,201.305,1.647,155.434,,515,181
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C4,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1063,145,328.208,256,1497.373,170.966,1.851,138.304,,609,167
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C5,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1079,145,335.123,256,1377.157,185.890,1.751,146.202,,563,174
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C6,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1068,145,332.479,256,1464.877,174.759,1.842,138.979,,606,168
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C7,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1079,145,335.726,256,1153.054,222.019,1.515,168.977,,460,188
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C8,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1065,145,339.957,256,1501.699,170.474,1.866,137.192,,621,166
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C1,1,Delta HydraGen,,Q4_K_M,1220,0,358.689,256,1049.432,243.942,1.457,175.704,,466,187
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C2,1,Delta HydraGen,,Q4_K_M,1075,148,320.726,256,1472.902,173.807,1.811,141.358,,636,160
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C3,1,Delta HydraGen,,Q4_K_M,1066,148,309.283,256,976.427,262.180,1.304,196.319,,440,192
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C4,1,Delta HydraGen,,Q4_K_M,1060,148,302.855,256,1314.994,194.678,1.635,156.575,,589,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C5,1,Delta HydraGen,,Q4_K_M,1076,148,332.951,256,1528.758,167.456,1.865,137.265,,664,157
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C6,1,Delta HydraGen,,Q4_K_M,1065,148,325.551,256,1171.668,218.492,1.500,170.667,,519,180
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C7,1,Delta HydraGen,,Q4_K_M,1076,148,313.159,256,949.713,269.555,1.281,199.844,,423,194
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C8,1,Delta HydraGen,,Q4_K_M,1062,148,328.825,256,1325.877,193.080,1.658,154.403,,580,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C1,2,Delta HydraGen,,Q4_K_M,1220,0,363.690,256,1053.122,243.087,1.466,174.625,,466,187
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C2,2,Delta HydraGen,,Q4_K_M,1075,148,325.719,256,1486.048,172.269,1.828,140.044,,636,160
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C3,2,Delta HydraGen,,Q4_K_M,1066,148,321.628,256,985.621,259.735,1.310,195.420,,440,192
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C4,2,Delta HydraGen,,Q4_K_M,1060,148,313.967,256,1327.261,192.878,1.659,154.310,,589,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C5,2,Delta HydraGen,,Q4_K_M,1076,148,326.672,256,1533.400,166.949,1.877,136.388,,664,157
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C6,2,Delta HydraGen,,Q4_K_M,1065,148,329.108,256,1169.883,218.825,1.502,170.439,,519,180
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C7,2,Delta HydraGen,,Q4_K_M,1076,148,315.911,256,952.154,268.864,1.287,198.912,,423,194
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C8,2,Delta HydraGen,,Q4_K_M,1062,148,317.750,256,1328.672,192.674,1.663,153.939,,580,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C1,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1220,0,368.476,256,1256.376,203.761,1.703,150.323,,502,182
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C2,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1078,145,336.144,256,1372.225,186.558,1.735,147.550,,550,175
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C3,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1069,145,335.412,256,1266.676,202.104,1.643,155.813,,515,181
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C4,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1063,145,339.693,256,1489.466,171.874,1.854,138.080,,609,167
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C5,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1079,145,341.304,256,1390.341,184.127,1.773,144.388,,563,174
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C6,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1068,145,335.522,256,1490.208,171.788,1.853,138.154,,606,168
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C7,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1079,145,340.102,256,1159.912,220.706,1.529,167.430,,460,188
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C8,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1065,145,331.098,256,1520.996,168.311,1.894,135.164,,621,166
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C1,2,llama.cpp b13050,draft-dflash2,Q8_0,1220,0,369.605,256,1255.352,203.927,1.721,148.751,,502,182
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C2,2,llama.cpp b13050,draft-dflash2,Q8_0,1078,145,339.015,256,1376.669,185.956,1.758,145.620,,550,175
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C3,2,llama.cpp b13050,draft-dflash2,Q8_0,1069,145,339.958,256,1285.480,199.147,1.651,155.058,,515,181
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C4,2,llama.cpp b13050,draft-dflash2,Q8_0,1063,145,335.470,256,1505.143,170.084,1.883,135.953,,609,167
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C5,2,llama.cpp b13050,draft-dflash2,Q8_0,1079,145,346.553,256,1403.293,182.428,1.791,142.937,,563,174
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C6,2,llama.cpp b13050,draft-dflash2,Q8_0,1068,145,335.974,256,1489.604,171.858,1.868,137.045,,606,168
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C7,2,llama.cpp b13050,draft-dflash2,Q8_0,1079,145,341.717,256,1165.423,219.663,1.547,165.482,,460,188
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C8,2,llama.cpp b13050,draft-dflash2,Q8_0,1065,145,339.527,256,1537.601,166.493,1.918,133.472,,621,166
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C1,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1220,0,366.146,256,1261.712,202.899,1.717,149.097,,502,182
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C2,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1078,145,361.522,256,1381.602,185.292,1.804,141.907,,550,175
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C3,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1069,145,347.533,256,1283.716,199.421,1.683,152.109,,515,181
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C4,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1063,145,345.946,256,1509.693,169.571,1.915,133.681,,609,167
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C5,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1079,145,349.773,256,1392.170,183.886,1.792,142.857,,563,174
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C6,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1068,145,347.583,256,1493.368,171.425,1.884,135.881,,606,168
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C7,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1079,145,346.448,256,1162.673,220.182,1.565,163.578,,460,188
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C8,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1065,145,342.628,256,1529.109,167.418,1.925,132.987,,621,166
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C1,3,Delta HydraGen,,Q4_K_M,1220,0,362.488,256,1056.855,242.228,1.500,170.667,,466,187
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C2,3,Delta HydraGen,,Q4_K_M,1075,148,328.300,256,1471.502,173.972,1.818,140.814,,636,160
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C3,3,Delta HydraGen,,Q4_K_M,1066,148,315.560,256,978.544,261.613,1.311,195.271,,440,192
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C4,3,Delta HydraGen,,Q4_K_M,1060,148,325.189,256,1321.717,193.687,1.649,155.246,,589,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C5,3,Delta HydraGen,,Q4_K_M,1076,148,319.889,256,1522.904,168.100,1.860,137.634,,664,157
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C6,3,Delta HydraGen,,Q4_K_M,1065,148,320.149,256,1173.794,218.096,1.511,169.424,,519,180
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C7,3,Delta HydraGen,,Q4_K_M,1076,148,323.864,256,946.660,270.424,1.274,200.942,,423,194
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C8,3,Delta HydraGen,,Q4_K_M,1062,148,317.254,256,1333.952,191.911,1.669,153.385,,580,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C1,3,llama.cpp b13050,draft-dflash2,Q8_0,1220,0,367.583,256,1256.365,203.762,1.713,149.445,,502,182
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C2,3,llama.cpp b13050,draft-dflash2,Q8_0,1078,145,344.845,256,1379.722,185.545,1.748,146.453,,550,175
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C3,3,llama.cpp b13050,draft-dflash2,Q8_0,1069,145,331.942,256,1270.397,201.512,1.627,157.345,,515,181
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C4,3,llama.cpp b13050,draft-dflash2,Q8_0,1063,145,336.452,256,1501.558,170.490,1.876,136.461,,609,167
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C5,3,llama.cpp b13050,draft-dflash2,Q8_0,1079,145,336.982,256,1383.265,185.069,1.761,145.372,,563,174
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C6,3,llama.cpp b13050,draft-dflash2,Q8_0,1068,145,335.457,256,1541.401,166.083,1.916,133.612,,606,168
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C7,3,llama.cpp b13050,draft-dflash2,Q8_0,1079,145,343.270,256,1166.593,219.442,1.549,165.268,,460,188
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,code,C8,3,llama.cpp b13050,draft-dflash2,Q8_0,1065,145,347.272,256,1531.873,167.116,1.930,132.642,,621,166
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T1,1,llama.cpp b13050,draft-dflash2,Q8_0,1214,0,364.621,256,2025.539,126.386,2.480,103.226,,822,135
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T2,1,llama.cpp b13050,draft-dflash2,Q8_0,1076,145,335.334,256,1990.195,128.631,2.365,108.245,,809,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T3,1,llama.cpp b13050,draft-dflash2,Q8_0,1070,145,328.756,256,1781.580,143.693,2.136,119.850,,727,150
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T4,1,llama.cpp b13050,draft-dflash2,Q8_0,1082,145,334.604,256,2962.956,86.400,3.338,76.693,,1197,80
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T5,1,llama.cpp b13050,draft-dflash2,Q8_0,1073,145,338.802,256,2043.683,125.264,2.424,105.611,,817,136
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T6,1,llama.cpp b13050,draft-dflash2,Q8_0,1085,145,337.511,256,2400.542,106.643,2.784,91.954,,966,114
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T7,1,llama.cpp b13050,draft-dflash2,Q8_0,1068,145,330.846,256,1748.684,146.396,2.107,121.500,,718,152
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T8,1,llama.cpp b13050,draft-dflash2,Q8_0,1071,145,336.472,256,2155.358,118.774,2.515,101.789,,866,129
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T1,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1214,0,378.660,256,2050.952,124.820,2.658,96.313,,822,135
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T2,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1076,145,336.782,256,2022.930,126.549,2.400,106.667,,809,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T3,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1070,145,340.610,256,1811.062,141.354,2.182,117.324,,727,150
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T4,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1082,145,336.459,256,2970.447,86.182,3.354,76.327,,1197,80
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T5,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1073,145,333.293,256,2035.730,125.753,2.407,106.356,,817,136
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T6,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1085,145,339.616,256,2403.325,106.519,2.769,92.452,,966,114
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T7,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1068,145,333.805,256,1751.040,146.199,2.125,120.471,,718,152
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T8,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1071,145,336.131,256,2146.598,119.258,2.522,101.507,,866,129
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T1,1,Delta HydraGen,,Q4_K_M,1214,0,369.967,256,1893.828,135.176,2.344,109.215,,807,134
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T2,1,Delta HydraGen,,Q4_K_M,1073,148,324.696,256,1881.722,136.046,2.224,115.108,,798,135
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T3,1,Delta HydraGen,,Q4_K_M,1067,148,321.339,256,1668.345,153.445,2.008,127.490,,731,148
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T4,1,Delta HydraGen,,Q4_K_M,1079,148,334.271,256,2780.692,92.063,3.118,82.104,,428,55
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T5,1,Delta HydraGen,,Q4_K_M,1070,148,320.913,256,2091.092,122.424,2.416,105.960,,778,117
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T6,1,Delta HydraGen,,Q4_K_M,1082,148,330.817,256,2099.782,121.917,2.448,104.575,,678,120
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T7,1,Delta HydraGen,,Q4_K_M,1065,148,324.292,256,1715.905,149.192,2.059,124.332,,733,145
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T8,1,Delta HydraGen,,Q4_K_M,1068,148,319.550,256,1820.534,140.618,2.157,118.683,,775,138
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T1,2,Delta HydraGen,,Q4_K_M,1214,0,363.930,256,1892.239,135.289,2.322,110.250,,807,134
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T2,2,Delta HydraGen,,Q4_K_M,1073,148,323.334,256,1871.387,136.797,2.213,115.680,,798,135
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T3,2,Delta HydraGen,,Q4_K_M,1067,148,314.762,256,1669.609,153.329,2.002,127.872,,731,148
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T4,2,Delta HydraGen,,Q4_K_M,1079,148,319.226,256,2768.873,92.456,3.105,82.448,,428,55
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T5,2,Delta HydraGen,,Q4_K_M,1070,148,319.055,256,2079.361,123.115,2.416,105.960,,778,117
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T6,2,Delta HydraGen,,Q4_K_M,1082,148,329.732,256,2101.029,121.845,2.447,104.618,,678,120
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T7,2,Delta HydraGen,,Q4_K_M,1065,148,337.611,256,1701.184,150.483,2.058,124.393,,733,145
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T8,2,Delta HydraGen,,Q4_K_M,1068,148,318.035,256,1825.928,140.203,2.162,118.409,,775,138
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T1,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1214,0,370.950,256,2045.421,125.158,2.482,103.143,,822,135
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T2,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1076,145,342.903,256,2005.925,127.622,2.391,107.068,,809,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T3,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1070,145,338.441,256,1799.467,142.264,2.180,117.431,,727,150
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T4,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1082,145,338.978,256,2976.102,86.019,3.357,76.259,,1197,80
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T5,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1073,145,339.246,256,2040.042,125.488,2.421,105.741,,817,136
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T6,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1085,145,342.096,256,2420.602,105.759,2.805,91.266,,966,114
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T7,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1068,145,344.184,256,1774.110,144.298,2.158,118.628,,718,152
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T8,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1071,145,338.950,256,2152.787,118.916,2.531,101.146,,866,129
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T1,2,llama.cpp b13050,draft-dflash2,Q8_0,1214,0,369.521,256,2031.951,125.987,2.480,103.226,,822,135
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T2,2,llama.cpp b13050,draft-dflash2,Q8_0,1076,145,337.857,256,2005.327,127.660,2.386,107.293,,809,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T3,2,llama.cpp b13050,draft-dflash2,Q8_0,1070,145,339.212,256,1787.852,143.189,2.167,118.136,,727,150
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T4,2,llama.cpp b13050,draft-dflash2,Q8_0,1082,145,337.610,256,2984.442,85.778,3.360,76.190,,1197,80
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T5,2,llama.cpp b13050,draft-dflash2,Q8_0,1073,145,341.478,256,2044.774,125.197,2.411,106.180,,817,136
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T6,2,llama.cpp b13050,draft-dflash2,Q8_0,1085,145,344.654,256,2399.978,106.668,2.772,92.352,,966,114
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T7,2,llama.cpp b13050,draft-dflash2,Q8_0,1068,145,338.872,256,1751.111,146.193,2.128,120.301,,718,152
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T8,2,llama.cpp b13050,draft-dflash2,Q8_0,1071,145,340.411,256,2161.078,118.459,2.540,100.787,,866,129
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T1,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1214,0,367.609,256,2046.924,125.066,2.506,102.155,,822,135
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T2,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1076,145,340.220,256,2003.104,127.802,2.384,107.383,,809,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T3,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1070,145,332.125,256,1790.475,142.979,2.161,118.464,,727,150
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T4,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1082,145,335.642,256,2992.014,85.561,3.367,76.032,,1197,80
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T5,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1073,145,337.560,256,2035.258,125.783,2.401,106.622,,817,136
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T6,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1085,145,340.508,256,2394.503,106.912,2.777,92.186,,966,114
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T7,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1068,145,334.578,256,1751.565,146.155,2.109,121.385,,718,152
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T8,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,1071,145,343.992,256,2159.503,118.546,2.543,100.669,,866,129
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T1,3,Delta HydraGen,,Q4_K_M,1214,0,363.281,256,1880.056,136.166,2.306,111.015,,807,134
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T2,3,Delta HydraGen,,Q4_K_M,1073,148,324.368,256,1874.025,136.604,2.202,116.258,,798,135
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T3,3,Delta HydraGen,,Q4_K_M,1067,148,313.057,256,1655.008,154.682,1.987,128.837,,731,148
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T4,3,Delta HydraGen,,Q4_K_M,1079,148,317.653,256,2760.158,92.748,3.095,82.714,,428,55
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T5,3,Delta HydraGen,,Q4_K_M,1070,148,329.108,256,2083.014,122.899,2.430,105.350,,778,117
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T6,3,Delta HydraGen,,Q4_K_M,1082,148,320.285,256,2092.022,122.370,2.416,105.960,,678,120
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T7,3,Delta HydraGen,,Q4_K_M,1065,148,324.568,256,1709.909,149.716,2.051,124.817,,733,145
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T8,3,Delta HydraGen,,Q4_K_M,1068,148,337.170,256,1814.067,141.119,2.155,118.794,,775,138
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T1,3,llama.cpp b13050,draft-dflash2,Q8_0,1214,0,367.533,256,2035.475,125.769,2.463,103.938,,822,135
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T2,3,llama.cpp b13050,draft-dflash2,Q8_0,1076,145,336.887,256,2005.292,127.662,2.382,107.473,,809,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T3,3,llama.cpp b13050,draft-dflash2,Q8_0,1070,145,335.541,256,1797.068,142.454,2.159,118.573,,727,150
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T4,3,llama.cpp b13050,draft-dflash2,Q8_0,1082,145,340.692,256,2965.833,86.316,3.333,76.808,,1197,80
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T5,3,llama.cpp b13050,draft-dflash2,Q8_0,1073,145,342.616,256,2031.509,126.015,2.416,105.960,,817,136
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T6,3,llama.cpp b13050,draft-dflash2,Q8_0,1085,145,338.671,256,2417.560,105.892,2.798,91.494,,966,114
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T7,3,llama.cpp b13050,draft-dflash2,Q8_0,1068,145,343.923,256,1764.502,145.083,2.150,119.070,,718,152
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,1K,prose,T8,3,llama.cpp b13050,draft-dflash2,Q8_0,1071,145,352.699,256,2157.237,118.670,2.558,100.078,,866,129
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C1,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8388,0,2454.044,256,1284.072,199.366,3.857,66.373,,510,182
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C2,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8245,145,2436.371,256,1442.189,177.508,3.993,64.112,,564,173
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C3,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8236,145,2443.726,256,1382.123,185.222,3.924,65.240,,532,177
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C4,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8230,145,2445.359,256,1321.637,193.699,3.849,66.511,,517,180
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C5,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8248,145,2468.798,256,1648.110,155.329,4.195,61.025,,642,162
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C6,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8237,145,2465.927,256,1498.514,170.836,4.059,63.070,,589,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C7,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8247,145,2465.675,256,1386.912,184.583,3.939,64.991,,541,176
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C8,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8234,145,2466.449,256,1773.493,144.348,4.324,59.204,,699,154
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C1,1,Delta HydraGen,,Q4_K_M,8388,0,2383.806,256,1169.472,218.902,3.617,70.777,,517,181
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C2,1,Delta HydraGen,,Q4_K_M,8390,0,2394.443,256,1433.941,178.529,3.847,66.545,,617,164
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C3,1,Delta HydraGen,,Q4_K_M,8381,0,2402.277,256,964.076,265.539,3.385,75.628,,420,194
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C4,1,Delta HydraGen,,Q4_K_M,8375,0,2406.650,256,1223.293,209.271,3.649,70.156,,526,178
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C5,1,Delta HydraGen,,Q4_K_M,8393,0,2409.717,256,1434.745,178.429,3.863,66.270,,594,165
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C6,1,Delta HydraGen,,Q4_K_M,8382,0,2406.012,256,1227.408,208.570,3.651,70.118,,526,178
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C7,1,Delta HydraGen,,Q4_K_M,8392,0,2410.743,256,1256.948,203.668,3.672,69.717,,543,176
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C8,1,Delta HydraGen,,Q4_K_M,8379,0,2421.304,256,1707.302,149.944,4.151,61.672,,721,148
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C1,2,Delta HydraGen,,Q4_K_M,8388,0,2371.376,256,1179.879,216.971,3.558,71.951,,517,181
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C2,2,Delta HydraGen,,Q4_K_M,8390,0,2378.626,256,1433.623,178.569,3.830,66.841,,617,164
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C3,2,Delta HydraGen,,Q4_K_M,8381,0,2393.371,256,968.197,264.409,3.366,76.055,,420,194
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C4,2,Delta HydraGen,,Q4_K_M,8375,0,2395.779,256,1232.394,207.726,3.633,70.465,,526,178
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C5,2,Delta HydraGen,,Q4_K_M,8393,0,2402.352,256,1438.028,178.022,3.862,66.287,,594,165
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C6,2,Delta HydraGen,,Q4_K_M,8382,0,2400.202,256,1225.060,208.969,3.628,70.562,,526,178
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C7,2,Delta HydraGen,,Q4_K_M,8392,0,2409.091,256,1253.827,204.175,3.667,69.812,,543,176
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C8,2,Delta HydraGen,,Q4_K_M,8379,0,2419.979,256,1707.333,149.941,4.146,61.746,,721,148
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C1,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8388,0,2451.260,256,1278.657,200.210,3.830,66.841,,510,182
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C2,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8245,145,2420.942,256,1434.693,178.435,3.942,64.942,,564,173
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C3,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8236,145,2435.719,256,1370.896,186.739,3.901,65.624,,532,177
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C4,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8230,145,2447.531,256,1309.683,195.467,3.882,65.945,,517,180
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C5,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8248,145,2446.285,256,1620.333,157.992,4.169,61.406,,642,162
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C6,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8237,145,2454.269,256,1494.897,171.249,4.089,62.607,,589,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C7,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8247,145,2450.174,256,1393.366,183.728,3.927,65.190,,541,176
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C8,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8234,145,2468.722,256,1769.818,144.648,4.308,59.424,,699,154
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C1,3,Delta HydraGen,,Q4_K_M,8388,0,2380.494,256,1173.799,218.095,3.640,70.330,,517,181
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C2,3,Delta HydraGen,,Q4_K_M,8390,0,2386.518,256,1436.286,178.238,3.842,66.632,,617,164
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C3,3,Delta HydraGen,,Q4_K_M,8381,0,2399.219,256,963.214,265.777,3.382,75.695,,420,194
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C4,3,Delta HydraGen,,Q4_K_M,8375,0,2412.107,256,1224.523,209.061,3.655,70.041,,526,178
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C5,3,Delta HydraGen,,Q4_K_M,8393,0,2417.149,256,1430.787,178.923,3.867,66.201,,594,165
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C6,3,Delta HydraGen,,Q4_K_M,8382,0,2414.851,256,1221.379,209.599,3.654,70.060,,526,178
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C7,3,Delta HydraGen,,Q4_K_M,8392,0,2414.021,256,1251.975,204.477,3.685,69.471,,543,176
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C8,3,Delta HydraGen,,Q4_K_M,8379,0,2427.350,256,1702.912,150.331,4.150,61.687,,721,148
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C1,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8388,0,2481.570,256,1285.530,199.140,3.871,66.133,,510,182
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C2,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8245,145,2452.896,256,1452.059,176.301,3.988,64.193,,564,173
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C3,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8236,145,2449.402,256,1385.041,184.832,3.933,65.090,,532,177
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C4,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8230,145,2455.790,256,1324.266,193.315,3.861,66.304,,517,180
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C5,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8248,145,2475.378,256,1639.293,156.165,4.222,60.635,,642,162
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C6,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8237,145,2477.872,256,1507.269,169.844,4.086,62.653,,589,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C7,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8247,145,2485.396,256,1394.459,183.584,3.995,64.080,,541,176
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,code,C8,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8234,145,2471.420,256,1776.049,144.140,4.354,58.797,,699,154
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T1,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8381,0,2451.801,256,2222.348,115.193,4.794,53.400,,886,127
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T2,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8244,145,2429.694,256,1971.269,129.866,4.465,57.335,,777,142
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T3,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8238,145,2439.185,256,1925.153,132.976,4.457,57.438,,758,145
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T4,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8251,145,2445.823,256,3219.938,79.505,5.750,44.522,,1274,70
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T5,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8241,145,2460.030,256,2166.459,118.165,4.720,54.237,,856,131
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T6,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8253,145,2458.334,256,2809.592,91.116,5.358,47.779,,1113,94
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T7,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8237,145,2462.079,256,1850.775,138.320,4.393,58.275,,728,149
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T8,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8239,145,2465.029,256,2362.181,108.374,4.916,52.075,,925,120
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T1,1,Delta HydraGen,,Q4_K_M,8381,0,2356.243,256,2012.650,127.195,4.434,57.736,,845,128
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T2,1,Delta HydraGen,,Q4_K_M,8389,0,2374.814,256,1830.359,139.863,4.224,60.606,,769,139
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T3,1,Delta HydraGen,,Q4_K_M,8383,0,2381.191,256,1640.437,156.056,4.025,63.602,,709,151
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T4,1,Delta HydraGen,,Q4_K_M,8396,0,2382.096,256,2835.172,90.294,5.222,49.023,,437,55
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T5,1,Delta HydraGen,,Q4_K_M,8386,0,2392.633,256,2410.999,106.180,4.821,53.101,,677,89
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T6,1,Delta HydraGen,,Q4_K_M,8398,0,2390.873,256,2663.225,96.124,5.073,50.463,,605,73
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T7,1,Delta HydraGen,,Q4_K_M,8382,0,2397.804,256,1724.556,148.444,4.140,61.836,,744,146
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T8,1,Delta HydraGen,,Q4_K_M,8384,0,2403.930,256,1871.011,136.824,4.294,59.618,,779,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T1,2,Delta HydraGen,,Q4_K_M,8381,0,2377.062,256,2018.559,126.823,4.467,57.309,,845,128
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T2,2,Delta HydraGen,,Q4_K_M,8389,0,2393.827,256,1830.422,139.858,4.243,60.335,,769,139
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T3,2,Delta HydraGen,,Q4_K_M,8383,0,2399.731,256,1640.747,156.027,4.044,63.304,,709,151
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T4,2,Delta HydraGen,,Q4_K_M,8396,0,2399.696,256,2846.004,89.951,5.250,48.762,,437,55
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T5,2,Delta HydraGen,,Q4_K_M,8386,0,2395.172,256,2422.185,105.690,4.837,52.925,,677,89
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T6,2,Delta HydraGen,,Q4_K_M,8398,0,2401.203,256,2659.842,96.246,5.065,50.543,,605,73
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T7,2,Delta HydraGen,,Q4_K_M,8382,0,2412.104,256,1724.499,148.449,4.142,61.806,,744,146
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T8,2,Delta HydraGen,,Q4_K_M,8384,0,2422.762,256,1870.368,136.871,4.311,59.383,,779,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T1,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8381,0,2466.849,256,2220.559,115.286,4.799,53.344,,886,127
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T2,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8244,145,2443.525,256,1962.295,130.459,4.482,57.117,,777,142
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T3,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8238,145,2451.777,256,1910.509,133.996,4.432,57.762,,758,145
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T4,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8251,145,2457.512,256,3209.433,79.765,5.744,44.568,,1274,70
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T5,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8241,145,2462.074,256,2157.484,118.657,4.719,54.249,,856,131
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T6,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8253,145,2471.900,256,2790.233,91.749,5.344,47.904,,1113,94
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T7,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8237,145,2467.322,256,1857.863,137.793,4.411,58.037,,728,149
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T8,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8239,145,2475.569,256,2350.627,108.907,4.902,52.224,,925,120
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T1,3,Delta HydraGen,,Q4_K_M,8381,0,2378.459,256,2017.775,126.872,4.418,57.945,,845,128
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T2,3,Delta HydraGen,,Q4_K_M,8389,0,2388.769,256,1845.202,138.738,4.253,60.193,,769,139
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T3,3,Delta HydraGen,,Q4_K_M,8383,0,2393.905,256,1651.453,155.015,4.049,63.225,,709,151
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T4,3,Delta HydraGen,,Q4_K_M,8396,0,2397.623,256,2851.713,89.771,5.268,48.595,,437,55
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T5,3,Delta HydraGen,,Q4_K_M,8386,0,2409.708,256,2414.523,106.025,4.843,52.860,,677,89
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T6,3,Delta HydraGen,,Q4_K_M,8398,0,2416.417,256,2662.699,96.143,5.098,50.216,,605,73
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T7,3,Delta HydraGen,,Q4_K_M,8382,0,2413.153,256,1730.633,147.923,4.161,61.524,,744,146
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T8,3,Delta HydraGen,,Q4_K_M,8384,0,2412.853,256,1881.351,136.072,4.314,59.342,,779,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T1,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8381,0,2470.823,256,2223.805,115.118,4.785,53.501,,886,127
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T2,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8244,145,2467.267,256,1991.858,128.523,4.548,56.288,,777,142
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T3,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8238,145,2474.318,256,1928.968,132.713,4.555,56.202,,758,145
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T4,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8251,145,2481.630,256,3243.537,78.926,5.828,43.926,,1274,70
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T5,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8241,145,2479.027,256,2179.886,117.437,4.775,53.613,,856,131
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T6,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8253,145,2473.899,256,2824.117,90.648,5.385,47.539,,1113,94
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T7,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8237,145,2472.481,256,1866.823,137.131,4.415,57.984,,728,149
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,default settings,8K,prose,T8,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q8_0,8239,145,2461.574,256,2346.008,109.122,4.893,52.320,,925,120
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C1,1,llama.cpp b13050,draft-dflash2,Q4_K_M,1220,0,364.106,256,1181.793,216.620,1.610,159.006,,500,183
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C2,1,llama.cpp b13050,draft-dflash2,Q4_K_M,1078,145,333.407,256,1358.492,188.444,1.732,147.806,,564,173
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C3,1,llama.cpp b13050,draft-dflash2,Q4_K_M,1069,145,335.956,256,1121.709,228.223,1.497,171.009,,466,188
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C4,1,llama.cpp b13050,draft-dflash2,Q4_K_M,1063,145,331.838,256,1409.318,181.648,1.782,143.659,,589,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C5,1,llama.cpp b13050,draft-dflash2,Q4_K_M,1079,145,335.597,256,1384.218,184.942,1.757,145.703,,584,171
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C6,1,llama.cpp b13050,draft-dflash2,Q4_K_M,1068,145,337.878,256,1401.791,182.624,1.786,143.337,,592,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C7,1,llama.cpp b13050,draft-dflash2,Q4_K_M,1079,145,344.405,256,1064.654,240.454,1.560,164.103,,433,192
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C8,1,llama.cpp b13050,draft-dflash2,Q4_K_M,1065,145,341.084,256,1469.386,174.222,1.859,137.708,,612,166
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C1,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1220,0,364.797,256,1199.126,213.489,1.652,154.964,,500,183
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C2,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1078,145,342.955,256,1364.655,187.593,1.732,147.806,,564,173
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C3,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1069,145,334.325,256,1116.118,229.366,1.477,173.324,,466,188
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C4,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1063,145,332.421,256,1409.009,181.688,1.806,141.750,,589,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C5,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1079,145,338.108,256,1389.567,184.230,1.768,144.796,,584,171
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C6,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1068,145,339.773,256,1399.084,182.977,1.780,143.820,,592,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C7,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1079,145,337.941,256,1058.643,241.819,1.423,179.902,,433,192
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C8,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1065,145,343.948,256,1479.489,173.033,1.872,136.752,,612,166
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C1,1,Delta HydraGen,,Q4_K_M,1220,0,357.314,256,1054.206,242.837,1.491,171.697,,460,187
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C2,1,Delta HydraGen,,Q4_K_M,1075,148,318.662,256,1476.584,173.373,1.835,139.510,,592,160
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C3,1,Delta HydraGen,,Q4_K_M,1066,148,328.600,256,1005.999,254.473,1.337,191.473,,424,192
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C4,1,Delta HydraGen,,Q4_K_M,1060,148,314.330,256,1408.432,181.762,1.741,147.042,,549,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C5,1,Delta HydraGen,,Q4_K_M,1076,148,328.961,256,1580.287,161.996,1.927,132.849,,590,157
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C6,1,Delta HydraGen,,Q4_K_M,1065,148,322.306,256,1160.186,220.654,1.485,172.391,,499,180
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C7,1,Delta HydraGen,,Q4_K_M,1076,148,323.296,256,941.792,271.822,1.281,199.844,,415,194
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C8,1,Delta HydraGen,,Q4_K_M,1062,148,316.554,256,1328.618,192.681,1.663,153.939,,510,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C1,2,Delta HydraGen,,Q4_K_M,1220,0,367.432,256,1069.601,239.342,1.579,162.128,,460,187
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C2,2,Delta HydraGen,,Q4_K_M,1075,148,325.334,256,1493.086,171.457,1.836,139.434,,592,160
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C3,2,Delta HydraGen,,Q4_K_M,1066,148,334.794,256,1004.319,254.899,1.342,190.760,,424,192
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C4,2,Delta HydraGen,,Q4_K_M,1060,148,319.763,256,1340.461,190.979,1.678,152.563,,549,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C5,2,Delta HydraGen,,Q4_K_M,1076,148,331.311,256,1547.416,165.437,1.882,136.026,,590,157
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C6,2,Delta HydraGen,,Q4_K_M,1065,148,327.125,256,1164.534,219.830,1.510,169.536,,499,180
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C7,2,Delta HydraGen,,Q4_K_M,1076,148,318.640,256,951.868,268.945,1.288,198.758,,415,194
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C8,2,Delta HydraGen,,Q4_K_M,1062,148,319.087,256,1321.711,193.688,1.658,154.403,,510,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C1,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1220,0,365.407,256,1190.613,215.015,1.648,155.340,,500,183
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C2,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1078,145,333.318,256,1357.716,188.552,1.732,147.806,,564,173
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C3,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1069,145,341.338,256,1116.473,229.293,1.482,172.740,,466,188
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C4,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1063,145,340.068,256,1402.905,182.478,1.785,143.417,,589,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C5,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1079,145,343.334,256,1382.394,185.186,1.770,144.633,,584,171
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C6,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1068,145,342.884,256,1403.593,182.389,1.778,143.982,,592,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C7,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1079,145,351.924,256,1058.580,241.833,1.462,175.103,,433,192
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C8,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1065,145,341.646,256,1467.505,174.446,1.858,137.783,,612,166
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C1,2,llama.cpp b13050,draft-dflash2,Q4_K_M,1220,0,367.667,256,1184.392,216.145,1.642,155.907,,500,183
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C2,2,llama.cpp b13050,draft-dflash2,Q4_K_M,1078,145,338.629,256,1350.207,189.601,1.725,148.406,,564,173
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C3,2,llama.cpp b13050,draft-dflash2,Q4_K_M,1069,145,334.820,256,1111.663,230.286,1.486,172.275,,466,188
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C4,2,llama.cpp b13050,draft-dflash2,Q4_K_M,1063,145,331.825,256,1418.178,180.513,1.789,143.097,,589,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C5,2,llama.cpp b13050,draft-dflash2,Q4_K_M,1079,145,343.365,256,1391.172,184.018,1.791,142.937,,584,171
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C6,2,llama.cpp b13050,draft-dflash2,Q4_K_M,1068,145,343.646,256,1415.577,180.845,1.784,143.498,,592,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C7,2,llama.cpp b13050,draft-dflash2,Q4_K_M,1079,145,342.088,256,1056.679,242.268,1.423,179.902,,433,192
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C8,2,llama.cpp b13050,draft-dflash2,Q4_K_M,1065,145,339.945,256,1490.549,171.749,1.870,136.898,,612,166
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C1,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1220,0,390.518,256,1199.292,213.459,1.656,154.589,,500,183
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C2,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1078,145,356.133,256,1369.401,186.943,1.770,144.633,,564,173
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C3,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1069,145,333.261,256,1124.843,227.587,1.496,171.123,,466,188
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C4,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1063,145,337.661,256,1417.951,180.542,1.786,143.337,,589,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C5,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1079,145,344.246,256,1394.359,183.597,1.780,143.820,,584,171
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C6,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1068,145,338.816,256,1419.535,180.341,1.823,140.428,,592,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C7,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1079,145,337.910,256,1068.005,239.699,1.449,176.674,,433,192
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C8,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1065,145,345.976,256,1490.104,171.800,1.866,137.192,,612,166
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C1,3,Delta HydraGen,,Q4_K_M,1220,0,358.567,256,1054.021,242.879,1.417,180.663,,460,187
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C2,3,Delta HydraGen,,Q4_K_M,1075,148,325.661,256,1468.329,174.348,1.811,141.358,,592,160
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C3,3,Delta HydraGen,,Q4_K_M,1066,148,303.158,256,977.149,261.987,1.336,191.617,,424,192
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C4,3,Delta HydraGen,,Q4_K_M,1060,148,316.787,256,1315.148,194.655,1.649,155.246,,549,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C5,3,Delta HydraGen,,Q4_K_M,1076,148,319.497,256,1524.882,167.882,1.847,138.603,,590,157
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C6,3,Delta HydraGen,,Q4_K_M,1065,148,320.675,256,1173.308,218.186,1.551,165.055,,499,180
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C7,3,Delta HydraGen,,Q4_K_M,1076,148,307.319,256,950.177,269.423,1.288,198.758,,415,194
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C8,3,Delta HydraGen,,Q4_K_M,1062,148,328.119,256,1329.322,192.579,1.659,154.310,,510,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C1,3,llama.cpp b13050,draft-dflash2,Q4_K_M,1220,0,362.169,256,1193.483,214.498,1.647,155.434,,500,183
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C2,3,llama.cpp b13050,draft-dflash2,Q4_K_M,1078,145,337.270,256,1366.646,187.320,1.732,147.806,,564,173
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C3,3,llama.cpp b13050,draft-dflash2,Q4_K_M,1069,145,335.066,256,1114.230,229.755,1.475,173.559,,466,188
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C4,3,llama.cpp b13050,draft-dflash2,Q4_K_M,1063,145,334.975,256,1410.295,181.522,1.787,143.257,,589,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C5,3,llama.cpp b13050,draft-dflash2,Q4_K_M,1079,145,335.892,256,1395.901,183.394,1.759,145.537,,584,171
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C6,3,llama.cpp b13050,draft-dflash2,Q4_K_M,1068,145,341.091,256,1394.614,183.563,1.766,144.960,,592,170
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C7,3,llama.cpp b13050,draft-dflash2,Q4_K_M,1079,145,334.836,256,1053.453,243.010,1.416,180.791,,433,192
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,code,C8,3,llama.cpp b13050,draft-dflash2,Q4_K_M,1065,145,329.192,256,1460.561,175.275,1.831,139.814,,612,166
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T1,1,llama.cpp b13050,draft-dflash2,Q4_K_M,1214,0,362.785,256,1964.280,130.328,2.496,102.564,,830,134
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T2,1,llama.cpp b13050,draft-dflash2,Q4_K_M,1076,145,331.220,256,1911.909,133.898,2.281,112.231,,815,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T3,1,llama.cpp b13050,draft-dflash2,Q4_K_M,1070,145,348.041,256,1632.365,156.828,2.013,127.173,,685,156
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T4,1,llama.cpp b13050,draft-dflash2,Q4_K_M,1082,145,344.357,256,2823.540,90.666,3.212,79.701,,1189,82
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T5,1,llama.cpp b13050,draft-dflash2,Q4_K_M,1073,145,345.958,256,1939.318,132.005,2.343,109.262,,814,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T6,1,llama.cpp b13050,draft-dflash2,Q4_K_M,1085,145,347.569,256,2215.807,115.534,2.614,97.934,,927,120
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T7,1,llama.cpp b13050,draft-dflash2,Q4_K_M,1068,145,345.779,256,1543.685,165.837,1.921,133.264,,655,161
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T8,1,llama.cpp b13050,draft-dflash2,Q4_K_M,1071,145,333.119,256,2170.894,117.924,2.541,100.748,,913,122
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T1,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1214,0,366.759,256,1994.896,128.327,2.515,101.789,,830,134
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T2,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1076,145,334.128,256,1927.147,132.839,2.299,111.353,,815,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T3,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1070,145,338.310,256,1633.409,156.727,2.010,127.363,,685,156
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T4,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1082,145,338.815,256,2824.957,90.621,3.202,79.950,,1189,82
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T5,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1073,145,338.184,256,1940.178,131.947,2.318,110.440,,814,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T6,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1085,145,339.053,256,2218.675,115.384,2.674,95.737,,927,120
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T7,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1068,145,332.041,256,1542.973,165.913,1.913,133.821,,655,161
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T8,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1071,145,337.214,256,2204.987,116.100,2.582,99.148,,913,122
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T1,1,Delta HydraGen,,Q4_K_M,1214,0,369.010,256,1886.937,135.670,2.321,110.297,,701,134
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T2,1,Delta HydraGen,,Q4_K_M,1073,148,328.201,256,1880.901,136.105,2.225,115.056,,707,135
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T3,1,Delta HydraGen,,Q4_K_M,1067,148,334.693,256,1662.579,153.978,2.015,127.047,,651,148
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T4,1,Delta HydraGen,,Q4_K_M,1079,148,326.786,256,2759.915,92.756,3.105,82.448,,445,54
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T5,1,Delta HydraGen,,Q4_K_M,1070,148,320.121,256,1977.922,129.429,2.316,110.535,,708,129
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T6,1,Delta HydraGen,,Q4_K_M,1082,148,319.212,256,2105.463,121.588,2.443,104.789,,703,120
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T7,1,Delta HydraGen,,Q4_K_M,1065,148,336.070,256,1713.284,149.421,2.067,123.851,,663,145
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T8,1,Delta HydraGen,,Q4_K_M,1068,148,322.342,256,1822.481,140.468,2.163,118.354,,662,138
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T1,2,Delta HydraGen,,Q4_K_M,1214,0,369.408,256,1882.370,135.999,2.331,109.824,,701,134
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T2,2,Delta HydraGen,,Q4_K_M,1073,148,317.397,256,1871.695,136.774,2.207,115.995,,707,135
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T3,2,Delta HydraGen,,Q4_K_M,1067,148,320.035,256,1648.898,155.255,1.987,128.837,,651,148
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T4,2,Delta HydraGen,,Q4_K_M,1079,148,329.369,256,2728.751,93.816,3.090,82.848,,445,54
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T5,2,Delta HydraGen,,Q4_K_M,1070,148,312.404,256,1949.506,131.315,2.279,112.330,,708,129
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T6,2,Delta HydraGen,,Q4_K_M,1082,148,316.634,256,2129.151,120.236,2.462,103.981,,703,120
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T7,2,Delta HydraGen,,Q4_K_M,1065,148,318.807,256,1711.525,149.574,2.047,125.061,,663,145
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T8,2,Delta HydraGen,,Q4_K_M,1068,148,321.257,256,1814.817,141.061,2.155,118.794,,662,138
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T1,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1214,0,366.212,256,1978.574,129.386,2.407,106.356,,830,134
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T2,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1076,145,332.073,256,1937.871,132.104,2.311,110.775,,815,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T3,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1070,145,338.673,256,1662.346,153.999,2.030,126.108,,685,156
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T4,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1082,145,353.530,256,2851.853,89.766,3.232,79.208,,1189,82
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T5,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1073,145,342.391,256,1978.991,129.359,2.366,108.199,,814,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T6,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1085,145,341.682,256,2219.324,115.350,2.678,95.594,,927,120
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T7,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1068,145,336.552,256,1570.268,163.029,1.956,130.879,,655,161
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T8,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1071,145,344.348,256,2213.164,115.672,2.600,98.462,,913,122
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T1,2,llama.cpp b13050,draft-dflash2,Q4_K_M,1214,0,380.428,256,2011.858,127.246,2.469,103.686,,830,134
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T2,2,llama.cpp b13050,draft-dflash2,Q4_K_M,1076,145,339.070,256,1944.800,131.633,2.325,110.108,,815,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T3,2,llama.cpp b13050,draft-dflash2,Q4_K_M,1070,145,336.112,256,1633.726,156.697,1.997,128.192,,685,156
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T4,2,llama.cpp b13050,draft-dflash2,Q4_K_M,1082,145,335.109,256,2811.520,91.054,3.186,80.352,,1189,82
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T5,2,llama.cpp b13050,draft-dflash2,Q4_K_M,1073,145,338.460,256,1938.154,132.084,2.319,110.392,,814,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T6,2,llama.cpp b13050,draft-dflash2,Q4_K_M,1085,145,345.743,256,2243.505,114.107,2.614,97.934,,927,120
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T7,2,llama.cpp b13050,draft-dflash2,Q4_K_M,1068,145,360.175,256,1552.574,164.887,2.001,127.936,,655,161
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T8,2,llama.cpp b13050,draft-dflash2,Q4_K_M,1071,145,348.991,256,2261.024,113.223,2.656,96.386,,913,122
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T1,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1214,0,364.180,256,1965.359,130.256,2.421,105.741,,830,134
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T2,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1076,145,332.564,256,1913.607,133.779,2.270,112.775,,815,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T3,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1070,145,331.849,256,1625.867,157.454,1.996,128.257,,685,156
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T4,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1082,145,336.381,256,2803.428,91.317,3.165,80.885,,1189,82
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T5,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1073,145,335.337,256,1926.899,132.856,2.321,110.297,,814,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T6,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1085,145,346.574,256,2262.704,113.139,2.651,96.567,,927,120
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T7,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1068,145,362.710,256,1551.540,164.997,1.963,130.413,,655,161
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T8,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,1071,145,343.730,256,2208.525,115.914,2.601,98.424,,913,122
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T1,3,Delta HydraGen,,Q4_K_M,1214,0,363.788,256,1884.668,135.833,2.255,113.525,,701,134
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T2,3,Delta HydraGen,,Q4_K_M,1073,148,318.358,256,1868.823,136.985,2.205,116.100,,707,135
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T3,3,Delta HydraGen,,Q4_K_M,1067,148,330.303,256,1655.477,154.638,1.989,128.708,,651,148
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T4,3,Delta HydraGen,,Q4_K_M,1079,148,318.526,256,2742.126,93.358,3.079,83.144,,445,54
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T5,3,Delta HydraGen,,Q4_K_M,1070,148,313.005,256,1955.836,130.890,2.287,111.937,,708,129
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T6,3,Delta HydraGen,,Q4_K_M,1082,148,317.484,256,2086.052,122.720,2.420,105.785,,703,120
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T7,3,Delta HydraGen,,Q4_K_M,1065,148,321.126,256,1738.444,147.258,2.075,123.373,,663,145
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T8,3,Delta HydraGen,,Q4_K_M,1068,148,337.686,256,1808.883,141.524,2.265,113.024,,662,138
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T1,3,llama.cpp b13050,draft-dflash2,Q4_K_M,1214,0,367.719,256,1981.829,129.174,2.413,106.092,,830,134
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T2,3,llama.cpp b13050,draft-dflash2,Q4_K_M,1076,145,342.659,256,1936.874,132.172,2.304,111.111,,815,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T3,3,llama.cpp b13050,draft-dflash2,Q4_K_M,1070,145,341.512,256,1632.520,156.813,2.017,126.921,,685,156
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T4,3,llama.cpp b13050,draft-dflash2,Q4_K_M,1082,145,347.986,256,2821.117,90.744,3.214,79.652,,1189,82
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T5,3,llama.cpp b13050,draft-dflash2,Q4_K_M,1073,145,342.006,256,1951.945,131.151,2.329,109.918,,814,137
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T6,3,llama.cpp b13050,draft-dflash2,Q4_K_M,1085,145,346.292,256,2221.648,115.230,2.616,97.859,,927,120
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T7,3,llama.cpp b13050,draft-dflash2,Q4_K_M,1068,145,340.632,256,1547.553,165.422,1.933,132.437,,655,161
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",1K,prose,T8,3,llama.cpp b13050,draft-dflash2,Q4_K_M,1071,145,342.932,256,2197.097,116.517,2.578,99.302,,913,122
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C1,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8388,0,2454.269,256,1252.159,204.447,3.802,67.333,,510,182
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C2,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8245,145,2429.200,256,1401.186,182.702,3.930,65.140,,570,172
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C3,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8236,145,2435.639,256,1442.833,177.429,3.956,64.712,,632,172
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C4,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8230,145,2445.713,256,1237.925,206.798,3.775,67.815,,499,182
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C5,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8248,145,2464.388,256,1565.555,163.520,4.107,62.333,,636,162
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C6,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8237,145,2474.824,256,1511.359,169.384,4.069,62.915,,610,167
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C7,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8247,145,2483.878,256,1310.514,195.343,3.896,65.708,,533,178
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C8,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8234,145,2470.481,256,1625.087,157.530,4.182,61.215,,669,159
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C1,1,Delta HydraGen,,Q4_K_M,8388,0,2383.666,256,1178.753,217.179,3.718,68.854,,499,181
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C2,1,Delta HydraGen,,Q4_K_M,8242,148,2342.237,256,1439.717,177.813,3.787,67.600,,585,164
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C3,1,Delta HydraGen,,Q4_K_M,8233,148,2349.674,256,932.547,274.517,3.308,77.388,,386,196
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C4,1,Delta HydraGen,,Q4_K_M,8227,148,2358.492,256,1214.582,210.772,3.596,71.190,,504,178
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C5,1,Delta HydraGen,,Q4_K_M,8245,148,2346.586,256,1407.011,181.946,3.778,67.761,,525,166
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C6,1,Delta HydraGen,,Q4_K_M,8234,148,2337.316,256,1218.973,210.013,3.579,71.528,,512,178
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C7,1,Delta HydraGen,,Q4_K_M,8244,148,2367.987,256,1258.909,203.351,3.652,70.099,,515,176
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C8,1,Delta HydraGen,,Q4_K_M,8231,148,2388.407,256,1725.948,148.324,4.131,61.970,,619,148
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C1,2,Delta HydraGen,,Q4_K_M,8388,0,2414.385,256,1165.440,219.660,3.664,69.869,,499,181
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C2,2,Delta HydraGen,,Q4_K_M,8242,148,2344.761,256,1430.990,178.897,3.796,67.439,,585,164
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C3,2,Delta HydraGen,,Q4_K_M,8233,148,2385.279,256,947.476,270.192,3.353,76.350,,386,196
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C4,2,Delta HydraGen,,Q4_K_M,8227,148,2399.481,256,1246.533,205.370,3.665,69.850,,504,178
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C5,2,Delta HydraGen,,Q4_K_M,8245,148,2410.694,256,1437.276,178.115,3.868,66.184,,525,166
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C6,2,Delta HydraGen,,Q4_K_M,8234,148,2399.308,256,1242.731,205.998,3.661,69.926,,512,178
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C7,2,Delta HydraGen,,Q4_K_M,8244,148,2412.517,256,1276.930,200.481,3.712,68.966,,515,176
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C8,2,Delta HydraGen,,Q4_K_M,8231,148,2419.449,256,1699.090,150.669,4.124,62.076,,619,148
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C1,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8388,0,2461.071,256,1227.578,208.541,3.863,66.270,,510,182
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C2,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8245,145,2436.438,256,1396.829,183.272,3.907,65.523,,570,172
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C3,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8236,145,2443.058,256,1422.304,179.990,3.939,64.991,,632,172
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C4,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8230,145,2499.012,256,1250.381,204.738,3.829,66.858,,499,182
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C5,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8248,145,2507.425,256,1585.190,161.495,4.158,61.568,,636,162
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C6,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8237,145,2500.575,256,1488.054,172.037,4.062,63.023,,610,167
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C7,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8247,145,2485.783,256,1331.407,192.278,3.914,65.406,,533,178
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C8,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8234,145,2488.387,256,1638.879,156.204,4.208,60.837,,669,159
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C1,3,Delta HydraGen,,Q4_K_M,8388,0,2571.025,256,1276.203,200.595,3.876,66.047,,499,181
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C2,3,Delta HydraGen,,Q4_K_M,8242,148,2525.072,256,1552.337,164.913,4.097,62.485,,585,164
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C3,3,Delta HydraGen,,Q4_K_M,8233,148,2536.605,256,1008.328,253.886,3.570,71.709,,386,196
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C4,3,Delta HydraGen,,Q4_K_M,8227,148,2545.950,256,1338.155,191.308,3.889,65.827,,504,178
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C5,3,Delta HydraGen,,Q4_K_M,8245,148,2551.194,256,1544.457,165.754,4.115,62.211,,525,166
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C6,3,Delta HydraGen,,Q4_K_M,8234,148,2547.567,256,1344.929,190.345,3.911,65.456,,512,178
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C7,3,Delta HydraGen,,Q4_K_M,8244,148,2556.540,256,1368.108,187.120,3.933,65.090,,515,176
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C8,3,Delta HydraGen,,Q4_K_M,8231,148,2558.451,256,1847.631,138.556,4.431,57.775,,619,148
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C1,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8388,0,2610.977,256,1318.829,194.112,4.035,63.445,,510,182
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C2,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8245,145,2575.778,256,1506.749,169.902,4.167,61.435,,570,172
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C3,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8236,145,2590.879,256,1543.603,165.846,4.217,60.707,,632,172
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C4,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8230,145,2591.712,256,1324.615,193.264,3.994,64.096,,499,182
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C5,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8248,145,2600.880,256,1675.882,152.755,4.339,59.000,,636,162
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C6,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8237,145,2588.091,256,1584.182,161.598,4.268,59.981,,610,167
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C7,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8247,145,2605.463,256,1393.195,183.750,4.100,62.439,,533,178
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,code,C8,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8234,145,2613.136,256,1739.413,147.176,4.481,57.130,,669,159
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T1,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8381,0,2454.191,256,2146.912,119.241,4.685,54.642,,863,130
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T2,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8244,145,2448.450,256,1902.816,134.537,4.444,57.606,,767,143
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T3,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8238,145,2492.290,256,1701.457,150.459,4.274,59.897,,658,159
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T4,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8251,145,2480.106,256,3138.440,81.569,5.838,43.851,,1260,72
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T5,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8241,145,2477.235,256,2081.027,123.016,4.673,54.783,,842,133
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T6,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8253,145,2477.325,256,2774.918,92.255,5.344,47.904,,1082,97
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T7,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8237,145,2487.716,256,1886.558,135.697,4.510,56.763,,763,144
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T8,1,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8239,145,2488.657,256,2238.538,114.360,4.836,52.936,,897,125
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T1,1,Delta HydraGen,,Q4_K_M,8381,0,2443.743,256,1992.748,128.466,4.486,57.066,,707,129
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T2,1,Delta HydraGen,,Q4_K_M,8241,148,2412.803,256,1908.709,134.122,4.345,58.918,,662,139
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T3,1,Delta HydraGen,,Q4_K_M,8235,148,2447.756,256,1638.919,156.201,4.090,62.592,,630,151
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T4,1,Delta HydraGen,,Q4_K_M,8248,148,2443.644,256,2806.977,91.201,5.270,48.577,,461,54
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T5,1,Delta HydraGen,,Q4_K_M,8238,148,2401.902,256,2186.320,117.092,4.607,55.568,,755,116
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T6,1,Delta HydraGen,,Q4_K_M,8250,148,2376.588,256,2687.394,95.260,5.111,50.088,,550,68
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T7,1,Delta HydraGen,,Q4_K_M,8234,148,2376.490,256,1699.953,150.592,4.098,62.469,,654,148
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T8,1,Delta HydraGen,,Q4_K_M,8236,148,2392.976,256,1898.946,134.812,4.296,59.590,,683,136
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T1,2,Delta HydraGen,,Q4_K_M,8381,0,2391.521,256,2018.696,126.815,4.490,57.016,,707,129
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T2,2,Delta HydraGen,,Q4_K_M,8241,148,2354.544,256,1831.821,139.752,4.205,60.880,,662,139
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T3,2,Delta HydraGen,,Q4_K_M,8235,148,2327.240,256,1634.785,156.596,3.967,64.532,,630,151
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T4,2,Delta HydraGen,,Q4_K_M,8248,148,2332.916,256,2798.826,91.467,5.151,49.699,,461,54
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T5,2,Delta HydraGen,,Q4_K_M,8238,148,2384.261,256,2175.515,117.673,4.584,55.846,,755,116
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T6,2,Delta HydraGen,,Q4_K_M,8250,148,2341.206,256,2666.161,96.018,5.026,50.935,,550,68
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T7,2,Delta HydraGen,,Q4_K_M,8234,148,2345.585,256,1679.214,152.452,4.050,63.210,,654,148
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T8,2,Delta HydraGen,,Q4_K_M,8236,148,2349.436,256,1873.406,136.649,4.241,60.363,,683,136
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T1,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8381,0,2447.501,256,2074.951,123.376,4.639,55.184,,863,130
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T2,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8244,145,2428.500,256,1877.230,136.371,4.393,58.275,,767,143
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T3,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8238,145,2438.890,256,1603.324,159.668,4.136,61.896,,658,159
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T4,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8251,145,2444.709,256,3029.578,84.500,5.550,46.126,,1260,72
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T5,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8241,145,2450.092,256,2034.681,125.818,4.570,56.018,,842,133
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T6,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8253,145,2457.432,256,2620.049,97.708,5.151,49.699,,1082,97
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T7,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8237,145,2461.627,256,1858.863,137.719,4.392,58.288,,763,144
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T8,2,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8239,145,2455.766,256,2202.275,116.243,4.726,54.168,,897,125
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T1,3,Delta HydraGen,,Q4_K_M,8381,0,2525.992,256,1981.143,129.218,4.537,56.425,,707,129
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T2,3,Delta HydraGen,,Q4_K_M,8241,148,2421.196,256,1831.984,139.739,4.260,60.094,,662,139
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T3,3,Delta HydraGen,,Q4_K_M,8235,148,2355.141,256,1645.771,155.550,4.020,63.682,,630,151
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T4,3,Delta HydraGen,,Q4_K_M,8248,148,2405.647,256,2840.395,90.128,5.265,48.623,,461,54
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T5,3,Delta HydraGen,,Q4_K_M,8238,148,2428.201,256,2228.439,114.879,4.663,54.900,,755,116
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T6,3,Delta HydraGen,,Q4_K_M,8250,148,2397.276,256,2745.072,93.258,5.162,49.593,,550,68
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T7,3,Delta HydraGen,,Q4_K_M,8234,148,2393.225,256,1704.691,150.174,4.116,62.196,,654,148
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T8,3,Delta HydraGen,,Q4_K_M,8236,148,2380.540,256,1891.737,135.325,4.292,59.646,,683,136
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T1,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8381,0,2502.066,256,2106.655,121.520,4.724,54.191,,863,130
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T2,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8244,145,2441.686,256,1980.239,129.277,4.513,56.725,,767,143
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T3,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8238,145,2453.297,256,1639.888,156.108,4.176,61.303,,658,159
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T4,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8251,145,2457.772,256,3072.458,83.321,5.603,45.690,,1260,72
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T5,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8241,145,2483.929,256,2117.590,120.892,4.679,54.713,,842,133
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T6,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8253,145,2519.306,256,2742.958,93.330,5.357,47.788,,1082,97
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T7,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8237,145,2467.992,256,1918.868,133.412,4.473,57.232,,763,144
+RTX 5090,Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf,"repeat, same drafter file",8K,prose,T8,3,llama.cpp b13050,"draft-dflash2,ngram-mod",Q4_K_M,8239,145,2457.631,256,2182.417,117.301,4.708,54.376,,897,125

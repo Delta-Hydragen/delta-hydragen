@@ -12,17 +12,21 @@ Pre-release, 20 December 2026. App and server are updated together; the included
 - **Experts in system memory computed on the CPU (Gemma 4 26B-A4B):** when not all experts fit on the card,
   Delta now computes the experts in system memory on the processor instead of copying them to the card for every
   token. It switches on by default when the connection to the graphics card is slower than 5 GB/s (for example
-  PCIe 3.0 x4); otherwise copying stays. Same answers as before. Measured on an RTX A4000 (PCIe 3.0 x4), one chat:
-  - with 16 GiB 1.24–1.35× faster than before and 1.06–1.46× as fast as llama.cpp;
-  - limited to 10 GB 4.4–5.1× faster than before (36.8 instead of 7.2 tok/s after a 1K prompt) and up to 1.19× as fast
-    as llama.cpp;
-  - with 16 GiB and four chats at once after a short prompt llama.cpp is ahead (0.62×); we are working on it.
+  PCIe 3.0 x4); otherwise copying stays. Same answers as before. Measured on an RTX A4000 (PCIe 3.0 x4), one chat,
+  Delta with MTP draft, llama.cpp without draft:
+  - with 16 GiB 1.24–1.35× faster than before <s>and 1.06–1.46× as fast as llama.cpp</s>;
+  - limited to 10 GB 4.4–5.1× faster than before (36.8 instead of 7.2 tok/s after a 1K prompt) <s>and up to 1.19× as fast
+    as llama.cpp</s>;
+  - <s>with 16 GiB and four chats at once after a short prompt llama.cpp is ahead (0.62×); we are working on it.</s>
+
+  **Withdrawn on 23 Dec 2026:** the comparisons with llama.cpp in this item. llama.cpp ran here without expert cache and without a draft. The comparison is withdrawn and will be measured again.
+
   Details in [Benchmarks](BENCHMARKS.md#17-gemma-4-26b-a4b-with-experts-in-system-memory--rtx-a4000). On an RTX 5090
   (PCIe 5.0 x16) copying is faster, so there it stays off.
 - **Second graphics card (experimental, off by default, Windows):** Gemma 4 26B-A4B can place experts on
   a second card; switch it on under Settings → Models → Server with “Use a second graphics card (experimental)”. This
   helps when the first card has very little room; otherwise Delta stays with one card. Answers stay the same. Not tested with two cards on
-  Linux yet. Measured on Windows (RTX 5090 + RTX A4000, 1 chat): 1.41× as fast as
+  Linux yet. Measured on Windows (RTX 5090 + RTX A4000, 1 chat, Delta with MTP draft, llama.cpp without draft): 1.41× as fast as
   llama.cpp on the same two cards after a 1K prompt (132.4 against 93.6 tok/s) and 1.14× after 8K (103.1 against
   90.7); against one card alone no proven gain yet. Details and conditions in
   [Benchmarks](BENCHMARKS.md#18-gemma-4-26b-a4b-on-two-graphics-cards--rtx-5090--rtx-a4000).

@@ -2,7 +2,8 @@
 
 [English](MEASUREMENT_PROTOCOL.md) · [Messwerte](BENCHMARKS.de.md) · [Rohdaten](RAW_DATA.md)
 
-So sind die Zahlen für Qwen4-35B-A3B in [BENCHMARKS.de.md](BENCHMARKS.de.md) (Tabellen 1.1 und 1.2) entstanden.
+So sind die Zahlen für Qwen4-35B-A3B in [BENCHMARKS.de.md](BENCHMARKS.de.md) (Tabellen 1.1 und 1.2) entstanden;
+Abschnitt 11 beschreibt Tabelle 1.10 (Muse Glimmer 1.5 30B).
 Tabelle 1.1 ist am 18.12.2026 mit dem Server, der mit 0.1.0-beta.8 ausgeliefert wird, neu gemessen (Abschnitt 10); die
 Abschnitte 1 bis 9 beschreiben die früheren Messungen vom 12. und 14.12.2026, die Tabelle 1.1 bis dahin zeigte, und
 Tabelle 1.2. Alle Vergleiche laufen auf der RTX 5090 mit einer **Leistungsgrenze von 400 W**. Deltas eigene Werte bei
@@ -22,7 +23,7 @@ Bedingungen in den Fussnoten der Tafel.
 | Treiber | 621.40 | 620.73.04 (Stand 18.12.2026) |
 | System | Windows 11 Pro (Build 26300) | Ubuntu 26.04.1 LTS (Stand 18.12.2026) |
 | Anzeige | an derselben RTX 5090 (wie bei den meisten Nutzern) | – |
-| Verwendet für | alle Tabellen der RTX 5090 (1.1, 1.3 bis 1.6, Abschnitte 2 und 4) | Tabelle 1.2 und die Stärken der RTX 4070 Ti |
+| Verwendet für | alle Tabellen der RTX 5090 (1.1, 1.3 bis 1.6, Abschnitte 2 und 4) | Tabelle 1.2 und die Stärken der RTX 4070 Ti (Vergleiche mit llama.cpp am 23.12.2026 zurückgezogen) |
 
 Zeilen mit «RAM auf 32 GB begrenzt» oder «… GiB RAM frei (begrenzt)» liefen auf dem Linux-Rechner; der Speicher für
 beide Programme war dort per Linux-cgroup begrenzt (`memory.max`, ohne Swap): «32 GB» heisst eine Grenze von
@@ -90,7 +91,8 @@ Die volle Kommandozeile jedes Laufs steht in
 [`RAW_DATA_rtx5090_2026-12-14_runs.csv`](RAW_DATA_rtx5090_2026-12-14_runs.csv). Die Zeilen vom 12.12.2026 liefen mit
 denselben Schaltern für llama.cpp und mit Delta in den Vorgaben.
 
-**RTX 4070 Ti, Linux (12.12.2026):**
+**RTX 4070 Ti, Linux (12.12.2026):** Die Vergleiche mit diesen Schaltern sind am 23.12.2026 zurückgezogen (die alte Tabelle messen wir nicht nach; die neu gemessenen Werte stehen in Tabelle 1.2):
+Beide Programme durften nur einen kleinen Teil der Prozessoren nutzen ([Messwerte](BENCHMARKS.de.md), Tabelle 1.2).
 
 ```
 Delta HydraGen:  -c 20480, 1 Platz, --entwurf mtp --reserve 256
@@ -172,8 +174,41 @@ ersetzen die Werte vom 12. bis 16.12.2026.
 - **Ablauf:** beide Programme abwechselnd, 3 gültige Läufe je Programm und Zeile, die Tabelle zeigt den Median; alle 19
   Zeilen gültig. Faktor aus den ungerundeten Medianen.
 - **Besserer Arm:** llama.cpp je Zeile der bessere seiner beiden Arme (mit bzw. ohne Entwurf). Delta in den Zeilen
-  Schreiben und Agents mit Entwurf; bei 16 und 32 Agents hält der Entwurf, während alle Anfragen gleichzeitig laufen,
-  und alle 32 Anfragen sind gleichzeitig bedient.
+  Schreiben und bei 8 und 16 Agents mit Entwurf; bei 16 Agents hält der Entwurf, während alle Anfragen gleichzeitig
+  laufen. Bei 32 Agents läuft Deltas Vorgabe ohne Entwurf, weil alle 32 Anfragen nur ohne die MTP-Köpfe zugleich Platz
+  haben; alle 32 Anfragen sind gleichzeitig bedient.
 - **Prefill 128K:** 2 560 MiB der Karte für beide Programme durch Ballast belegt; frei nach dem Start: Delta 1 884 MiB,
   llama.cpp 788 MiB.
 - Die Einzelläufe dieser Messung liegen nicht in [`RAW_DATA.md`](RAW_DATA.md).
+
+## 11 Messung vom 23.12.2026: Muse Glimmer 1.5 30B (Tabelle 1.10)
+
+- **Delta HydraGen:** Entwicklungsbauten des Servers von 0.1.0-beta.12, mit den Vorgaben der App ausser Plätzen und
+  Kontext, also mit eingeschaltetem Gedächtnis für frühere Antworten. Ohne App ist es ausgeschaltet; zum Nachmessen
+  `DELTA_KERN_NGRAMM_GEDAECHTNIS=an` in die Umgebung setzen, wie es die App tut.
+  `delta-hydragen-server serve --model <Modell> -np 1 -c 9216`
+- **llama.cpp:** b13050 mit derselben Modelldatei.
+  `llama-server -m <Modell> -c 9216 -np 1 --jinja --no-ui -ngl 999 --model-draft <Entwerfer> --spec-type draft-dflash2,ngram-mod --spec-draft-n-max 7 -ngld 999`;
+  auf der RTX 5090 bei Prompts mit rund 1 200 Tokens zusätzlich nur mit `--spec-type draft-dflash2`.
+- **Dateien:** `unsloth/Muse-Glimmer-1.5-30B-GGUF` (Apache-2.0). RTX 5090: `Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf`,
+  15 686 273 120 Bytes. RTX A4000: `Muse-Glimmer-1.5-30B-UD-IQ3_XXS.gguf`, 13 124 419 872 Bytes.
+- **Entwerfer DFlash-2:** Delta nimmt auf beiden Karten die Datei Q4_K_M (1 883 987 232 Bytes), llama.cpp dieselbe Datei.
+  Ausnahme: Beim Lesen auf der RTX 5090 stammen drei Zeilen (1K Fliesstext, 8K Code und 8K Fliesstext) aus einer ersten
+  Messung, in der llama.cpp die Datei Q8_0 nutzte. Es zählt je Zeile der kleinere Vorsprung aus beiden Messungen.
+- **Rechner:** der Windows-Rechner aus Abschnitt 1, Treiber 621.40. RTX 5090 mit 400 W, mit angeschlossenem Bildschirm.
+  RTX A4000 mit 140 W, ohne Bildschirm und ohne andere Programme auf der Karte.
+- **Aufgaben:** ein Chat, acht Aufgaben mit Code und acht mit Fliesstext, getrennt ausgewertet. Prompts mit rund 1 200
+  und rund 8 400 Tokens, Temperatur 0, Denken «low», Antworten mit 256 Tokens.
+- **Ablauf:** je Programm und Zelle ein frisch gestarteter Server, darin laufen die acht Texte nacheinander. Beide Programme
+  dürfen den gemeinsamen Anfang der Prompts wiederverwenden. RTX 5090: drei Durchgänge mit wechselnder Reihenfolge der
+  Programme. RTX A4000: ein Durchgang. Das erste sichtbare Zeichen auf der RTX A4000 ist in eigenen Starts mit Antworten von
+  32 Tokens gemessen.
+- **Auswertung:** je Text das Verhältnis von Delta zu llama.cpp, auf der RTX 5090 der Median der drei Verhältnisse aus den drei
+  Durchgängen. Der Faktor ist das geometrische Mittel über die acht Texte. Sein 95-%-Bereich ist mit der t-Verteilung aus den
+  Logarithmen der acht Verhältnisse gerechnet (7 Freiheitsgrade). Als vorn gilt Delta nur, wenn auch das untere Ende über 1
+  liegt; sonst heisst es «kein belegter Unterschied».
+- **Einstellungen wie in der App:** folgt mit den nächsten Messungen.
+- **Tafel und Bedingungen je Lauf:** [Messtafel zu 0.1.0-beta.12](benchmarks/v0.1.0-beta.12/README.de.md) und
+  [RUNS](benchmarks/v0.1.0-beta.12/RUNS.de.md).
+- **Einzelläufe:** nicht in [`RAW_DATA.md`](RAW_DATA.md), sondern als CSV neben der Messtafel:
+  [RTX A4000](benchmarks/v0.1.0-beta.12/muse-glimmer-rtx-a4000.csv), [RTX 5090](benchmarks/v0.1.0-beta.12/muse-glimmer-rtx-5090.csv).

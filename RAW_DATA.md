@@ -27,8 +27,9 @@ Columns of [`RAW_DATA_rtx5090_2026-12-14_runs.csv`](RAW_DATA_rtx5090_2026-12-14_
   first part is named, the second is loaded automatically.
 
 The RTX 4070 Ti rows (Linux, 12 Dec 2026) are medians of 3 runs reported by the measurement on that machine; the
-individual runs are not included here. The same holds for the rows measured on other days (13 to 18 Dec 2026); their
-conditions are in the footnotes of the table.
+individual runs are not included here. These rows were withdrawn on 23 Dec 2026 (see table 1.2 in the benchmarks). The runs are also missing for the rows measured on other days (13 to 18 Dec 2026); their
+conditions are in the footnotes of the table. The runs behind table 1.10 (23 Dec 2026) are not included either; their
+conditions are in section 11 of the [measurement protocol](MEASUREMENT_PROTOCOL.md).
 
 ---
 
@@ -50,4 +51,6 @@ beiden Dateien unten gehören zu den früheren Messungen der Tabelle 1.1.
 - Spaltennamen und Werte sind englisch; Bedeutung wie oben im englischen Teil. «Delta HydraGen (draft off)» ist die
   Zeile «16 Agents» vom 14.12.2026.
 - Die Zeilen der RTX 4070 Ti (Linux, 12.12.2026) sind Mediane aus 3 Läufen; die Einzelläufe liegen hier nicht bei.
-  Ebenso die Zeilen von anderen Tagen (13. bis 18.12.2026); ihre Bedingungen stehen in den Fussnoten der Tabelle.
+  Diese Zeilen sind am 23.12.2026 zurückgezogen (Tabelle 1.2 der Messwerte). Die Einzelläufe fehlen auch für die Zeilen von anderen Tagen (13. bis 18.12.2026); ihre Bedingungen stehen in den Fussnoten der Tabelle. Auch die
+  Läufe hinter Tabelle 1.10 (23.12.2026) liegen nicht bei; ihre Bedingungen stehen in Abschnitt 11 des
+  [Messprotokolls](MEASUREMENT_PROTOCOL.de.md).
