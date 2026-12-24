@@ -124,9 +124,8 @@ your own NVIDIA graphics card. Chats, projects and models stay on your computer;
 
 ## Download and install
 
-The repository is private: accept the invitation (email from GitHub), sign in to GitHub and open
-[Releases](../../releases) → “Delta HydraGen 0.1.0-beta.12” (pre-release). Only the programs are published here, no
-source code.
+Open [Releases](../../releases) → “Delta HydraGen 0.1.0-beta.12” (pre-release) and download the file for your
+system. You don't need an invitation or a GitHub account. Only the programs are published here, no source code.
 
 | System | File |
 | --- | --- |

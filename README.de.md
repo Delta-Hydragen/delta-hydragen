@@ -127,9 +127,8 @@ braucht Delta kein Internet.
 
 ## Herunterladen und installieren
 
-Das Repo ist privat: Nimm die Einladung an (E-Mail von GitHub), melde dich bei GitHub an und öffne
-[Releases](../../releases) → «Delta HydraGen 0.1.0-beta.12» (Vorabversion). Hier gibt es nur die Programme, keinen
-Quellcode.
+Öffne [Releases](../../releases) → «Delta HydraGen 0.1.0-beta.12» (Vorabversion) und lade die Datei für dein System
+herunter. Du brauchst weder eine Einladung noch ein GitHub-Konto. Hier gibt es nur die Programme, keinen Quellcode.
 
 | System | Datei |
 | --- | --- |
