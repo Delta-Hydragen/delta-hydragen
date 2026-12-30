@@ -399,21 +399,21 @@ App auf beiden Rechnern im selben Hausnetz.
    private Netze; Linux: ufw oder firewalld, wenn aktiv).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/sharing-server-de-dark.png">
-  <img alt="Einstellung «Freigabe im Hausnetz» auf dem Server-PC: Schalter an, Firewall offen, ein erlaubtes Gerät" src="images/sharing-server-de-light.png" width="770">
+  <source media="(prefers-color-scheme: dark)" srcset="images/sharing-server-en-dark.png">
+  <img alt="Einstellung «Freigabe im Hausnetz» auf dem Server-PC (englische Oberfläche: «Sharing on the home network»): Schalter an, Firewall offen, ein erlaubtes Gerät" src="images/sharing-server-en-light.png" width="770">
 </picture>
 
 2. Auf deinem PC: an derselben Stelle unter «Server im Hausnetz» den Rechner wählen und «Mit … verbinden».
 3. Auf dem Rechner, der rechnen soll: «Erlauben». Beide zeigen dieselbe Kennung.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/sharing-request-de-dark.png">
-  <img alt="Anfrage auf dem Server-PC: «LAPTOP möchte sich verbinden» mit Erlauben, Ablehnen und Später" src="images/sharing-request-de-light.png" width="440">
+  <source media="(prefers-color-scheme: dark)" srcset="images/sharing-request-en-dark.png">
+  <img alt="Anfrage auf dem Server-PC (englische Oberfläche): «LAPTOP wants to connect» mit Allow, Decline und Later" src="images/sharing-request-en-light.png" width="412">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/sharing-connected-de-dark.png">
-  <img alt="Auf deinem PC: Server im Hausnetz verbunden, unter «Gekoppelte Server» gespeichert" src="images/sharing-connected-de-light.png" width="770">
+  <source media="(prefers-color-scheme: dark)" srcset="images/sharing-connected-en-dark.png">
+  <img alt="Auf deinem PC (englische Oberfläche): Server im Hausnetz verbunden, unter «Paired servers» gespeichert" src="images/sharing-connected-en-light.png" width="770">
 </picture>
 
 Die Rechner finden sich selbst, die Verbindung ist verschlüsselt (TLS 1.3), und nur erlaubte Geräte bekommen Antworten.
