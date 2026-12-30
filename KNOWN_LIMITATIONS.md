@@ -2,16 +2,28 @@
 
 [Deutsch](KNOWN_LIMITATIONS.de.md)
 
-Delta HydraGen 0.1.0-beta.12 is a pre-release. The following is known; feedback on it still helps
+Delta-HydraGen 0.1.0-beta.13 is a pre-release. The following is known; feedback on it still helps
 ([Feedback](FEEDBACK.md)).
 
 ## Hardware and system
 
-- Only NVIDIA graphics cards with compute capability 8.6, 8.9 or 12.0 (RTX 30, RTX 40, RTX 50 and the professional
-  cards of these generations). Without a suitable card the app starts, but no model does. AMD and Intel graphics
-  cards are not supported yet – planned, see [Outlook](#outlook).
-- Only Windows (x64) and Linux (x86_64); macOS not yet – planned, see [Outlook](#outlook). On Linux the installation is checked on Ubuntu 22.04, 24.04 and
-  26.04, not on other distributions.
+- Locally supported are NVIDIA graphics cards with compute capability 8.6, 8.9 or 12.0 (RTX 30, RTX 40, RTX 50 and
+  the professional cards of these generations). Under Linux the Intel Arc Pro B70 (x86_64) and the NVIDIA DGX Spark
+  (aarch64, with its own app) are supported too; other Intel cards are not approved yet. On Windows without a supported local card, models that run on the included llama.cpp start on the processor. AMD is planned, see
+  [Outlook](#outlook).
+- **Intel Arc Pro B70:** the app for Linux x86_64 recognises the card and starts Delta's server for Intel itself (it is also
+  in the server package for Linux x86_64, `DELTA_DEVICE=intel`, see its `ANLEITUNG.md`). It needs Intel's Level Zero runtime,
+  and the whole model must fit on the card. Images only with Qwen4-35B-A3B (image part on by default); other model families
+  run on Intel without image part. Not checked there yet: images above 1024 image tokens, several images in one request,
+  long conversations with images and several chats. Gemma 4 E2B and E4B do not run on the B70 yet, and Gemma 4 31B only
+  fits there up to about 22,500 tokens of context. Qwen4 writes with a DFlash draft by default (1.39× and 1.58× as fast as
+  llama.cpp with its draft, in a separate run); without a draft llama.cpp writes code faster (0.85×, see the
+  [benchmark table](benchmarks/v0.1.0-beta.13/README.md)).
+- **NVIDIA DGX Spark (e.g. ASUS Ascent GX10):** graphics and system memory are shared; the app counts the memory once, as
+  graphics memory. Before the first speed test the model list shows no speed for the DGX Spark.
+- Only Windows (x64) and Linux (x86_64, and aarch64 for the NVIDIA DGX Spark); macOS not yet – planned, see [Outlook](#outlook).
+  On Linux the installation is checked on Ubuntu 22.04, 24.04 and 26.04, not on other distributions; the aarch64 app on an
+  ASUS Ascent GX10 with Ubuntu 24.04.
 - Computers with several cards: the calculation of whether a model fits uses the largest card, not necessarily the one
   the model starts on.
 - The speed in the model lists is an estimate from the measured memory bandwidth or the datasheet. If more than 4 GiB
@@ -29,6 +41,12 @@ Delta HydraGen 0.1.0-beta.12 is a pre-release. The following is known; feedback 
 - The MSI and the `.deb` do not update themselves; they show a link to the new version.
 - Updating from 0.1.0-beta.10 or older: if “Update now” stops with an error, choose “Check now” under Settings → General →
   Updates or restart the app, then choose “Update now” again. From 0.1.0-beta.11 on, this is no longer needed.
+- Windows: uninstalling leaves a small registry entry with the old installation folder
+  (`HKEY_CURRENT_USER\Software\delta\Delta HydraGen`). It does no harm; a new installation overwrites it. A later
+  version removes it.
+- Windows: if cuBLAS was downloaded for llama.cpp, its DLLs can remain in the `llama-cublas` folder in the app's data
+  folder after uninstalling. They contain no chat data and can be deleted after uninstalling. A later version removes
+  them too.
 
 ## Models
 
@@ -36,7 +54,7 @@ Delta HydraGen 0.1.0-beta.12 is a pre-release. The following is known; feedback 
 - One model at a time; switching restarts the server.
 - Models marked “Not optimized” run on the included llama.cpp on Windows and are slower than optimized ones. Gemma 4 runs on Delta;
   Gemma 4 now also understands images in Delta (E2B, E4B, 12B, 26B-A4B, 31B).
-- **Linux, no llama.cpp included:** in 0.1.0-beta.12, the app includes llama.cpp only on Windows. On Linux, only models
+- **Linux, no llama.cpp included:** in 0.1.0-beta.13, the app includes llama.cpp only on Windows. On Linux, only models
   that Delta's own server can compute will start.
 - Qwen3.8-27B and Gemma 4 31B need about 24 GB of graphics memory.
 - Qwen3.6-12B and Muse Glimmer 1.5 30B get no tools; all other models in the catalog do.
@@ -61,7 +79,21 @@ Delta HydraGen 0.1.0-beta.12 is a pre-release. The following is known; feedback 
 - In the first seconds after start, Delta fills its expert store in the background on cards with less than 32 GB. A
   very long prompt sent during this time shows its first word later than usual. After about 15 seconds the store is
   full.
-- The app does not offer Delta's NVFP4 line for the RTX 50 yet, see [Outlook](#outlook).
+- **FP4 variant (new in 0.1.0-beta.13):** if a folder with NVIDIA's FP4 files of a model (ModelOpt, for example
+  `nvidia-FP4-Local` for Qwen4-35B-A3B) lies next to the GGUF file, the model line and the profiles offer “FP4” as an
+  explicit choice. GGUF stays the default; the app never switches by itself. Delta then takes the routed experts from the
+  FP4 files and everything else from the GGUF, so the answers differ from those of the GGUF. Measured on 29 Dec 2026
+  with a development build (Qwen4-35B-A3B, one chat): on the RTX 5090 the FP4 variant writes at 0.44× the speed of the
+  GGUF (197.8 against 452.1 tok/s) and reads the prompt at 0.79× to 0.85×; on an RTX PRO 6000 it writes at 0.44× and on
+  the NVIDIA DGX Spark at 0.74×. On the RTX A4000 (16 GB) it wrote faster (1.28×), because more of its smaller experts fit
+  on the card and the draft stays on.
+- **Qwen4-35B-A3B on cards where it does not fit (for example the RTX A4000 with 16 GB):** if less than 45 % of the
+  experts fit on the card and the connection to system memory is slow, Delta switches its draft off, because every
+  checking round would fetch experts over PCIe. It then writes more slowly than llama.cpp with draft (table 1.11 of the
+  [benchmarks](BENCHMARKS.md): 0.67× on the RTX A4000). With the draft forced on, the answers stay the same, but on the RTX A4000 Delta
+  was clearly slower with long prompts (prefill 16K and writing after 8K); the automatic switch-off therefore stays
+  (control runs R-A4000-13 to R-A4000-20 in the [benchmark table](benchmarks/v0.1.0-beta.13/RUNS.md)). On the RTX 4070 Ti (12 GB)
+  Delta also wrote without draft at a context of 32,768 tokens, because the draft heads (937 MiB) did not fit into the memory plan.
 - Gemma 4 26B-A4B on slowly connected cards: with several chats at once after a
   short prompt llama.cpp is faster <s>(RTX A4000, 4 chats, with an earlier server: 56.6 against 91.3 tok/s)</s>; the comparison will be measured again. With a very large context on cards
   with 16 GB or less, more experts are in system memory and Delta writes more slowly.
@@ -74,13 +106,23 @@ Delta HydraGen 0.1.0-beta.12 is a pre-release. The following is known; feedback 
   range −11.6 to +14.1%). Plus means that Delta is further from the unrounded calculation. We have not compared 12B on
   texts this long.
 - Gemma 4 26B-A4B with several slots (several requests possible at once): the faster path is off by default; in our
-  measurement it was less accurate for code than llama.cpp. With several chats at once, Delta may be slower here than in
-  0.1.0-beta.11. With one slot nothing changes.
+  measurement it was less accurate for code than llama.cpp; with several slots Delta-HydraGen uses the older, more
+  accurate path. With one slot nothing changes.
 - **Deleting a model:** if you delete a model in the app, a small server file with memory values stays behind (less than 1 KB per model, graphics card and driver version). Its name contains the model's file name and your graphics card's ID. It contains nothing from your chats. You can delete it by hand: on Windows in `%LOCALAPPDATA%\Delta\server\messwerte_alle`, on Linux in `~/.cache/delta/server/messwerte_alle`. A later version is meant to delete it too.
+
+- Deleting a model can leave its saved chat states (folder `kv_platte` in Delta's data folder) on disk. They take up
+  space until you delete them with “Delete saved states” in the settings (while a model is loaded); your chats stay. A
+  later version deletes them together with the model.
 
 ### Muse Glimmer 1.5 30B
 
-- **Text only:** Delta HydraGen cannot load the model's image part yet. With “Thinking” switched off, the model uses its lowest reasoning effort.
+- **Writing speed:** on the RTX 5090 at 600 W, llama.cpp with the same DFlash-2 drafter and 7 draft tokens per round writes
+  faster than Delta (0.90× for code, 0.88× for prose); Delta reads the prompt faster at 2K (1.12× and 1.13×) and is level at
+  16K ([benchmark table](benchmarks/v0.1.0-beta.13/README.md)).
+- **Images:** Delta-HydraGen now computes the model's image part (the `mmproj` file next to the model) itself, on the card or
+  streamed from system memory; images are on by default. We checked this with the server on an RTX A4000 and an RTX 5090.
+  If llama.cpp takes over the model instead of Delta (for example when the chosen file does not fit on the card for Delta),
+  the app starts it without the image part. With “Thinking” switched off, the model uses its lowest reasoning effort.
 - **Thinking limit:** the “Thinking limit (tokens)” in Settings does not work for this model yet, neither with Delta nor
   with llama.cpp, even though the app says it does. The model can therefore think for longer than the limit you set. In
   our runs it stopped on its own and then gave a complete answer. After very long thinking, however, the answer may be
@@ -109,7 +151,14 @@ Delta HydraGen 0.1.0-beta.12 is a pre-release. The following is known; feedback 
 
 ## Benchmarks
 
-- The comparisons in the [benchmarks](BENCHMARKS.md) were measured on an RTX 5090 limited to 400 W. Delta's own values for
+- Tables 1.11 and 1.12 (0.1.0-beta.13) are a short comparison: two runs per cell, short answers (13 to 18 tokens) and
+  llama.cpp at its default draft length; their writing rows are preliminary. On the RTX 5090 a run on the second card of the
+  same machine overlapped with the measurement; for the RTX 5090 the comparison at 600 W for both programs replaces these rows. On the RTX A4000 and the RTX 4070 Ti llama.cpp ran with its expert cache as
+  `--moe-cache-fit` chose it, without further tuning; on the RTX A4000 it writes faster without the cache, the table shows both. On the RTX PRO 6000 the writing rows come from a
+  control run with 60 s rest after start.
+- The earlier comparisons in the [benchmarks](BENCHMARKS.md) were measured on an RTX 5090 limited to 400 W; the 0.1.0-beta.13
+  comparison on the RTX 5090 (Qwen4-35B-A3B and Muse Glimmer 1.5 30B) ran at 600 W for both programs
+  ([benchmark table](benchmarks/v0.1.0-beta.13/README.md)). Delta's own values for
   the RTX 5090 at full power (600 W) are in section 4 of the benchmarks, without factors against other programs.
 
 ## Tools and MCP
@@ -147,8 +196,10 @@ Delta HydraGen 0.1.0-beta.12 is a pre-release. The following is known; feedback 
 
 ## API and Claude Code
 
-- The API is reachable from this computer only (127.0.0.1) and has no keys; access from the network is not available
-  yet.
+- The app's API is reachable from this computer only (127.0.0.1) and has no keys. With sharing on the home network the
+  app also answers over an encrypted access point, but only to devices you have allowed.
+- Sharing on the home network: IPv4 only. The firewall rule stays after uninstalling if sharing was still on; it applies
+  to Delta-HydraGen only. Turn sharing off before uninstalling.
 - With one slot, Delta handles one request after another: while Claude Code is working, the chat waits. Each further
   slot needs its own memory for the context. On cards up to 12 GB the number of slots is limited.
 - Only Qwen4-35B-A3B is tested with Claude Code.
@@ -173,5 +224,6 @@ Feedback is especially welcome here:
 ## Outlook
 
 - If the system language is not one the app offers, the app will start in English instead of German. (Today you can already choose the language, or "Same as system", in the settings.)
-- NVFP4 for the RTX 50 follows after 0.1.0.
-- Apple Silicon (Mac) and AMD graphics cards are planned, with no date yet. Intel Arc and NVIDIA GB10 are in testing, see the [README](README.md#planned).
+- Faster FP4 for the RTX 50 and the NVIDIA DGX Spark follows after 0.1.0; today the FP4 variant is an explicit choice and
+  writes more slowly than GGUF on large cards (see [Models](#models)).
+- Apple Silicon (Mac) and AMD graphics cards are planned, with no date yet. Further Intel Arc cards are in testing, see the [README](README.md#planned).

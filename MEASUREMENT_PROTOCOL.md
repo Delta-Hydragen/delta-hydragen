@@ -3,7 +3,7 @@
 [Deutsch](MEASUREMENT_PROTOCOL.de.md) · [Benchmarks](BENCHMARKS.md) · [Raw data](RAW_DATA.md)
 
 How the figures for Qwen4-35B-A3B in [BENCHMARKS.md](BENCHMARKS.md) (tables 1.1 and 1.2) were measured; section 11
-describes table 1.10 (Muse Glimmer 1.5 30B). Table 1.1 was
+describes table 1.10 (Muse Glimmer 1.5 30B), section 12 the short comparison for 0.1.0-beta.13 (tables 1.11 and 1.12). Table 1.1 was
 measured again on 18 Dec 2026 with the server shipped with 0.1.0-beta.8 (section 10); sections 1 to 9 describe the
 earlier measurements of 12 and 14 Dec 2026, which table 1.1 showed until then, and table 1.2. All comparisons use the RTX 5090 with a **400 W power limit**. Delta's own values at full power (600 W, without factors) are in section 4 of [BENCHMARKS.md](BENCHMARKS.md).
 Rows measured on other days, the other models and the comparison with Basalt name their conditions in the footnotes
@@ -207,3 +207,52 @@ the values of 12 to 16 Dec 2026.
   [RUNS](benchmarks/v0.1.0-beta.12/RUNS.md).
 - **Individual runs:** not in [`RAW_DATA.md`](RAW_DATA.md) but as CSV next to the table:
   [RTX A4000](benchmarks/v0.1.0-beta.12/muse-glimmer-rtx-a4000.csv), [RTX 5090](benchmarks/v0.1.0-beta.12/muse-glimmer-rtx-5090.csv).
+
+## 12 Measurement of 30 Dec 2026: Qwen4-35B-A3B short comparison for 0.1.0-beta.13 (tables 1.11 and 1.12)
+
+- **Delta HydraGen:** development build of 0.1.0-beta.13 (Delta server of 29 Dec 2026) with its default settings and the MTP draft.
+  `delta-hydragen-server serve --model <model> -np 1 --entwurf-mtp <MTP head> -c 32768` (on the GB10 without `-c`). On the
+  RTX A4000 from run R-A4000-21, the RTX PRO 6000 and the RTX 4070 Ti the Delta server of 30 Dec 2026; it differs from that of
+  29 Dec 2026 only in the check of the FP4 option.
+- **llama.cpp:** `3e9bf4a` (master of 29 Dec 2026, `llama-server --version` 1.2.0-dev), own CUDA build without patches, with
+  the same MTP head as draft at its default draft length.
+  `llama-server -m <model> -np 1 -ngl auto --spec-type draft-mtp --spec-draft-model <MTP head> --spec-draft-ngl auto --no-cache-prompt -c 32768`
+  (on the GB10 without `-c`). On the RTX A4000 from run R-A4000-21 and on the RTX 4070 Ti additionally `--moe-cache-fit`, its
+  expert cache for experts kept on the processor; it picks the cache size, load mode, threads and batch size itself.
+- **Files:** `unsloth` `Qwen4-35B-A3B-UD-Q4_K_XL.gguf`, two parts of 24,719,106,144 and 11,520,258,240 bytes, and the MTP head
+  `mtp-Qwen4-35B-A3B-Q8_0.gguf`, 2,006,805,984 bytes; the same files for both programs (sha256 of the whole files on the GB10:
+  `df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6`, `419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4`,
+  `397b01d27efe1fc0f3f53bafb33f9d4f065cb1c22d7e4b5d042823e03b571f89`). On the machines with the RTX PRO 6000 and the RTX 4070 Ti the three
+  files had the same sizes and the same sha256 of their first 16 MiB.
+- **Machines:** GX10 with NVIDIA GB10 (121 GiB memory shared by processor and graphics, 20 cores, Ubuntu 24.04.5 LTS, driver
+  580.196.07). The Windows machine of section 1 with driver 621.40: RTX 5090 at 400 W with the display connected, PCIe Gen5
+  x16; RTX A4000 at 140 W in a PCIe x4 slot, without a display. On Windows both programs ran on logical processors 16 to 31.
+  A Linux machine with AMD Ryzen Threadripper PRO 9965WX (24 cores), 246 GiB RAM, Ubuntu 26.04.1 LTS, driver 620.73.04 and two
+  RTX PRO 6000, one of them used (400 W as set on the machine, PCIe Gen5 x16, no display); both programs could use all 48
+  logical processors. A Linux machine with AMD Ryzen 9 5900X (12 cores), 121 GiB RAM, Ubuntu 26.04.1 LTS, driver 620.73.04 and the
+  RTX 4070 Ti (12 GB, 285 W, PCIe Gen4 x16); both programs could use all 24 logical processors.
+- **Tasks:** four cells: prefill 2K and 16K, writing after a prompt of 1K and 8K. Each prompt is fixed program code as
+  context followed by the request to write only a small Python function `add(a, b)`; a suffix with a random value per run
+  makes every prompt unique, so nothing can come from a cache. Seed 42, temperature 0.7, top_p 0.8, at most 256 tokens,
+  thinking off, `cache_prompt` off.
+- **Procedure:** per card and program one freshly started server, one warm-up request, then the four cells twice each,
+  one request at a time. Delta first, then llama.cpp. Every answer was checked: status 200, not empty, natural end, no
+  cached tokens, and the function was run with four pairs of numbers. On the RTX PRO 6000 both programs then ran a second
+  time, with 60 s rest between the server being ready and the first request (control run).
+- **Evaluation:** prefill speed as reported by the server for the prompt (`prompt_per_second`), writing speed as reported
+  for the answer (`predicted_per_second`); per cell the mean of the two runs and the ratio Delta to llama.cpp. With two runs
+  there is no confidence range: a row counts as ahead only if both runs of one program are faster than both runs of the other.
+- **Limits:** the answers are short (13 to 18 tokens), so the writing speed rests on few tokens; llama.cpp used its default
+  draft length. Both make the writing rows preliminary. On the RTX A4000 the model does not fit on the card; Delta switched
+  its draft off there by its own rule. On the Windows machine the Delta run on the RTX A4000 overlapped with the runs on the
+  RTX 5090 (same processors); see [RUNS](benchmarks/v0.1.0-beta.13/RUNS.md). In the first runs on the RTX A4000
+  (R-A4000-09 to -12) llama.cpp kept part of the experts on the processor without its expert cache, which is not its fastest
+  way to read the prompt there; the table uses the runs with `--moe-cache-fit` instead. Writing on the RTX A4000 is faster for
+  llama.cpp without the cache; the table compares with both. llama.cpp's split of cache misses between processor and card
+  (`--moe-cache-cpu-share`) was not tuned. On the RTX PRO 6000 Delta's writing rate scattered strongly in the normal run; the writing rows
+  there come from the control run.
+- **Table and conditions of each run:** [benchmarks for 0.1.0-beta.13](benchmarks/v0.1.0-beta.13/README.md) and
+  [RUNS](benchmarks/v0.1.0-beta.13/RUNS.md).
+- **Individual runs:** as CSV next to the table: [GB10](benchmarks/v0.1.0-beta.13/qwen4-gb10.csv),
+  [RTX 5090](benchmarks/v0.1.0-beta.13/qwen4-rtx-5090.csv), [RTX A4000](benchmarks/v0.1.0-beta.13/qwen4-rtx-a4000.csv),
+  [RTX PRO 6000](benchmarks/v0.1.0-beta.13/qwen4-rtx-pro-6000.csv), [RTX 4070 Ti](benchmarks/v0.1.0-beta.13/qwen4-rtx-4070-ti.csv).

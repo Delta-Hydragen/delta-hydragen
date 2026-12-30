@@ -2,7 +2,7 @@
 
 [Deutsch](USER_GUIDE.de.md)
 
-Delta HydraGen 0.1.0-beta.12 (pre-release). Overview and system requirements: [README](README.md).
+Delta-HydraGen 0.1.0-beta.13 (pre-release). Overview and system requirements: [README](README.md).
 
 1. [Installing on Windows](#1-installing-on-windows)
 2. [Installing on Linux](#2-installing-on-linux)
@@ -13,6 +13,7 @@ Delta HydraGen 0.1.0-beta.12 (pre-release). Overview and system requirements: [R
 7. [Tools and MCP servers](#7-tools-and-mcp-servers)
 8. [Claude Code and other programs](#8-claude-code-and-other-programs)
 9. [Updates, data, uninstalling](#9-updates-data-uninstalling)
+10. [Using another computer as your AI server](#10-using-another-computer-as-your-ai-server)
 
 ## 1 Installing on Windows
 
@@ -20,8 +21,8 @@ The files are under [Releases](../../releases):
 
 | File | Purpose |
 | --- | --- |
-| `Delta-HydraGen_0.1.0-beta.12_x64-setup.exe` | recommended: installs for your own user, no admin rights |
-| `Delta-HydraGen_0.1.0-beta.12_x64_de-DE.msi`, `…_en-US.msi` | deployment in companies, with admin rights |
+| `Delta-HydraGen_0.1.0-beta.13_x64-setup.exe` | recommended: installs for your own user, no admin rights |
+| `Delta-HydraGen_0.1.0-beta.13_x64_de-DE.msi`, `…_en-US.msi` | deployment in companies, with admin rights |
 | `SHA256SUMS` | checksums of all files |
 
 The app brings its own server; you do not need the server packages in the release.
@@ -33,7 +34,7 @@ the file is unmodified, compare the checksum first (step 1).
 1. Optional: compare the checksum. In PowerShell, in the download folder:
 
    ```powershell
-   Get-FileHash .\Delta-HydraGen_0.1.0-beta.12_x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\Delta-HydraGen_0.1.0-beta.13_x64-setup.exe -Algorithm SHA256
    ```
 
    The value must match the line for this file in `SHA256SUMS` (upper and lower case do not matter).
@@ -50,7 +51,8 @@ On Windows, after installation the app downloads the part of llama.cpp it needs 
 
 ## 2 Installing on Linux
 
-Installation checked on Ubuntu 22.04, 24.04 and 26.04 (x86_64). Checksums, in the folder of the downloaded files:
+Installation checked on Ubuntu 22.04, 24.04 and 26.04 (x86_64). For the NVIDIA DGX Spark (Linux on ARM, checked on
+Ubuntu 24.04) the same steps apply with the files `…_arm64.deb` and `…_arm64.AppImage`. Checksums, in the folder of the downloaded files:
 
 ```bash
 sha256sum -c --ignore-missing SHA256SUMS
@@ -59,7 +61,7 @@ sha256sum -c --ignore-missing SHA256SUMS
 **.deb** (with an entry in the application menu):
 
 ```bash
-sudo apt install ./delta-hydragen_0.1.0-beta.12_amd64.deb
+sudo apt install ./delta-hydragen_0.1.0-beta.13_amd64.deb
 ```
 
 Then start “Delta HydraGen” from the application menu; the package does not open the app by itself.
@@ -67,8 +69,8 @@ Then start “Delta HydraGen” from the application menu; the package does not 
 **AppImage** (no installation):
 
 ```bash
-chmod +x delta-hydragen_0.1.0-beta.12_amd64.AppImage
-./delta-hydragen_0.1.0-beta.12_amd64.AppImage
+chmod +x delta-hydragen_0.1.0-beta.13_amd64.AppImage
+./delta-hydragen_0.1.0-beta.13_amd64.AppImage
 ```
 
 If the AppImage reports a FUSE error: `sudo apt install libfuse2` (22.04) or `sudo apt install libfuse2t64` (24.04 and
@@ -119,7 +121,7 @@ answers are a little slower then, because Delta is still loading parts of the mo
 - **“Downloads”:** progress, pause, resume (also after restarting the app), cancel. At the end Delta checks the
   checksum.
 
-Models marked “Optimized” run on Delta HydraGen's own server; other models start on Windows with the included llama.cpp (“Not optimized”) and run slower. GGUF files of the same models from other providers (for example builds of Qwen4 without
+Models marked “Optimized” run on Delta-HydraGen's own server; other models start on Windows with the included llama.cpp (“Not optimized”) and run slower. GGUF files of the same models from other providers (for example builds of Qwen4 without
 refusals) also run on Delta. On graphics cards with 24 GB or more, the default model is Qwen4-35B-A3B in a variant
 without refusals (huihui-ai), fully on the graphics card and with images.
 
@@ -376,6 +378,23 @@ notification area. When you delete a chat, this memory is cleared, for all chats
 - Windows: Settings → Apps → Installed apps → “Delta HydraGen” → Uninstall.
 - Linux: `sudo apt remove delta-hydragen`, or delete the AppImage file.
 - Your own data (settings, chats, models in the folder `Modelle`, project folders) stays and can be deleted by hand.
+
+## 10 Using another computer as your AI server
+
+[<img alt="Drawing from the video: your PC and the AI server on your home network, connected and encrypted" src="images/remote-sharing.png" width="720">](https://youtu.be/w7sXRtY12Kk)
+
+A PC with a strong graphics card, a Linux machine or an NVIDIA DGX Spark can compute for your PC. For this the app runs on
+both computers on the same home network.
+
+1. On the computer that should do the computing: start a model, then turn on Settings → Models → “Sharing on the home
+   network” → “Share this PC as an AI server”. The app asks once for rights for the firewall (Windows: private networks
+   only; Linux: ufw or firewalld, if active).
+2. On your PC: in the same place under “Servers on the home network”, choose the computer and “Connect to …”.
+3. On the computer that should do the computing: “Allow”. Both show the same ID.
+
+The computers find each other, the connection is encrypted (TLS 1.3), and only allowed devices get answers. Under
+“Allowed devices” you remove a device again, under “Paired servers” you forget a server. When you turn sharing off, the
+app closes the firewall again. For your own network only, IPv4 only. Video: [Remote](https://youtu.be/w7sXRtY12Kk)
 
 **Contact**
 

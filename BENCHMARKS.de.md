@@ -1,8 +1,17 @@
-# Delta HydraGen im Vergleich – Messwerte
+# Delta-HydraGen im Vergleich – Messwerte
 
 [English](BENCHMARKS.md) · [Messprotokoll](MEASUREMENT_PROTOCOL.de.md) · [Rohdaten](RAW_DATA.md)
 
-> **Stand 24.12.2026, für Delta HydraGen 0.1.0-beta.12.** Neu für 0.1.0-beta.12: Tabelle 1.10. Berichtigt:
+> **Stand 30.12.2026, für Delta-HydraGen 0.1.0-beta.13.** Neu für 0.1.0-beta.13: Tabelle 1.13, gemessen gegen llama.cpp
+> `3e9bf4a` mit seiner besten Einstellung (Entwurfslänge und `-ub` je Zelle gesucht). Qwen4-35B-A3B auf der RTX 5090 (600 W):
+> Prefill 2K 1,85× und 1,89×, Prefill 16K 1,70× und 1,74×, Schreiben 1,59× (Code) und 1,65× (Fliesstext). RTX PRO 6000
+> (400 W): Prefill 2K 1,28× und 1,30×, 16K 1,47× und 1,49×. NVIDIA DGX Spark: Prefill 2K 1,44× und 1,45×, 16K 1,57× und 1,58×,
+> Schreiben 1,29× und 1,34×. Intel Arc Pro B70 (UD-IQ3_XXS): Prefill 2,70× bis 2,74×, Schreiben mit DFlash-Entwurf 1,39× (Code)
+> und 1,58× (Fliesstext); DFlash ist dort ab Werk an, ohne Entwurf 0,85× und 1,33×. Muse Glimmer 1.5 30B auf der RTX 5090: Prefill 1,02× bis 1,13×, Schreiben 0,90× und
+> 0,88× (llama.cpp vorn). Die Tabellen 1.11 und 1.12 (Kurzvergleich vom 30.12.2026) liefen bei llama.cpp mit `-ub 512`; ihre
+> Prefill-Faktoren sind darum nicht gegen seine beste Einstellung gemessen. Die übrigen Tabellen sind unverändert.
+>
+> **Stand 24.12.2026, für Delta-HydraGen 0.1.0-beta.12.** Neu für 0.1.0-beta.12: Tabelle 1.10. Berichtigt:
 > bei 32 Agents lief Delta in der Messung vom 18.12.2026 ohne Entwurf
 > (Tabelle 1.1, Fussnote ²); die Genauigkeit im Vergleich mit llama.cpp ist genauer beschrieben (Abschnitt 3);
 > in den Tabellen 1.6, 1.7 und 1.8 lief Delta mit MTP-Entwurf und llama.cpp ohne, das stand dort nicht oder nicht klar. Die Vergleiche beim
@@ -15,10 +24,10 @@
 > Auch zurückgezogen sind Tabelle 1.3 (Qwen3.8-27B) und in Abschnitt 3 drei Vergleiche mit llama.cpp auf der RTX 5090
 > (32 Agents 1,8×, Laden warm 2,1×, Uncensored-Fassung von dealignai 1,5–1,6×). Beide Programme hatten dort nur 4 oder 12 logische Prozessoren.
 >
-> **Stand 20.12.2026, für Delta HydraGen 0.1.0-beta.11.** Neu für 0.1.0-beta.11, am 20.12.2026 mit seinem Server
+> **Stand 20.12.2026, für Delta-HydraGen 0.1.0-beta.11.** Neu für 0.1.0-beta.11, am 20.12.2026 mit seinem Server
 > gemessen: Tabelle 1.9.
 >
-> **Stand 19.12.2026, für Delta HydraGen 0.1.0-beta.10.** Gemessen ist meist mit dem Server von 0.1.0-beta.8;
+> **Stand 19.12.2026, für Delta-HydraGen 0.1.0-beta.10.** Gemessen ist meist mit dem Server von 0.1.0-beta.8;
 > 0.1.0-beta.9 und 0.1.0-beta.10 liefern neuere Server mit (Antworten unverändert).
 > - Neu für 0.1.0-beta.10, am 19.12.2026 mit einem Entwicklungsbau seines Servers gemessen: Tabellen 1.7 und 1.8 und
 >   die Zeile «fertige Antwort 16K» gegen Basalt (Abschnitt 2).
@@ -37,7 +46,7 @@
 ## Kurzfassung
 
 - **Qwen4-35B-A3B UD-Q4_K_XL auf der RTX 5090, dieselbe Datei wie llama.cpp, gemessen am 18.12.2026 mit dem
-  ausgelieferten Server:** Delta HydraGen ist ohne die drei durchgestrichenen Zeilen in 15 von 16 Zeilen vorn, von 1,30× (Prefill 512) bis 2,51× (Laden warm). Bei 16 Agents lag Delta in einem Lauf vorn (1,40×), belegt ist das noch nicht.
+  ausgelieferten Server:** Delta-HydraGen ist ohne die drei durchgestrichenen Zeilen in 15 von 16 Zeilen vorn, von 1,30× (Prefill 512) bis 2,51× (Laden warm). Bei 16 Agents lag Delta in einem Lauf vorn (1,40×), belegt ist das noch nicht.
   Schreiben mit einem Agent: 476,4 statt 249,3 Tok/s (1,91×, am 23.12.2026 nachgemessen).
 - **Vorgabe-Modell der App (Qwen4-35B-A3B Uncensored von huihui-ai, UD-IQ4_XS) auf der RTX 5090,** so gestartet, wie
   die App es startet: Laden warm 3,76 statt 9,98 s mit llama.cpp (2,66×, beide mit Bildteil). Im Chat schreibt Delta
@@ -54,6 +63,11 @@
   <s>In 7 von 9 Zeilen vorn; gleichauf beim Laden kalt und bei 8 Agents.</s>
 - **Gemma 4:** Die Zeilen zur Geschwindigkeit sind am 19.12.2026 mit llama.cpp auf 16 Kernen nachgemessen (siehe
   1.4 und 1.5).
+- **Qwen4-35B-A3B und Muse Glimmer 1.5 30B gegen llama.cpp `3e9bf4a` mit seiner besten Einstellung (Tabelle 1.13,
+  30.12.2026):** Qwen4 auf der RTX 5090 (600 W) Prefill 1,70× bis 1,89×, Schreiben 1,59× und 1,65×; RTX PRO 6000 Prefill 1,28× bis 1,49×;
+  NVIDIA DGX Spark Prefill 1,44× bis 1,58×, Schreiben 1,29× und 1,34×; Intel Arc Pro B70 Prefill 2,70× bis 2,74×, Schreiben mit DFlash-Entwurf 1,39× (Code) und 1,58× (Fliesstext), ohne Entwurf 0,85× und 1,33×. Glimmer auf der
+  RTX 5090 Prefill 1,02× bis 1,13×, Schreiben 0,88× und 0,90×. Der ältere Kurzvergleich (Tabellen 1.11 und 1.12) lief bei
+  llama.cpp mit `-ub 512` und mit sehr kurzen Antworten; seine Faktoren gelten nur mit diesem Vorbehalt.
 - **Muse Glimmer 1.5 30B (Tabelle 1.10):** Auf der RTX 5090 liest Delta den Prompt im Mittel schneller als llama.cpp (1,02× bis 1,04×).
   Beim Schreiben ist kein Unterschied belegt. Schreiben und ganze Antwort sind vorläufig: llama.cpp lief nur mit höchstens 7 Tokens je Vorschlag, kürzere Vorschläge können schneller sein. RTX A4000: wird nachgemessen.
 - **Qwen4 mit Bildteil gegen Basalt in seinem eigenen Format (NVFP4), gemessen am 18.12.2026 mit dem ausgelieferten
@@ -70,17 +84,17 @@
   von 0.1.0-beta.8», das unveränderte Server-Paket). Sonst ist «Delta-Server vom <Datum>» der Delta-Server mit dem
   Stand dieses Tages; die Fussnote jeder Zeile nennt ihn. Vorgaben, sofern die Fussnote nichts anderes sagt.
 - **Im Vergleich mit:** llama.cpp, Version b13050 (veröffentlicht am 7.12.2026, eigener Bau mit CUDA), mit derselben
-  Datei (Abschnitt 1); Basalt in seinem eigenen Format (Abschnitt 2).
+  Datei (Abschnitt 1; Tabellen 1.11 und 1.12: `3e9bf4a`, master vom 29.12.2026); Basalt in seinem eigenen Format (Abschnitt 2).
 - **Verfahren:** Prompts und Ablauf für beide Programme gleich; ungültige Läufe wurden wiederholt; gewertet sind nur
   gültige Läufe. Folge und Zahl der Läufe stehen über der Tabelle oder in der Fussnote jeder Zeile. Das Verfahren mit
   allen Schaltern, für die Messung vom 18.12.2026 (Tabelle 1.1), die früheren vom 12. und 14.12.2026 und Tabelle 1.10:
   [MEASUREMENT_PROTOCOL.de.md](MEASUREMENT_PROTOCOL.de.md).
-- **Faktor > 1 heisst Delta vorn** (höher ist besser, z. B. Tokens/s: Delta HydraGen ÷ anderes Programm; tiefer ist
-  besser, z. B. Zeiten und KL-Abstand: anderes Programm ÷ Delta HydraGen), auf zwei Stellen gerundet.
+- **Faktor > 1 heisst Delta vorn** (höher ist besser, z. B. Tokens/s: Delta-HydraGen ÷ anderes Programm; tiefer ist
+  besser, z. B. Zeiten und KL-Abstand: anderes Programm ÷ Delta-HydraGen), auf zwei Stellen gerundet.
 
-## 1 Delta HydraGen im Vergleich mit llama.cpp (dieselbe GGUF-Datei)
+## 1 Delta-HydraGen im Vergleich mit llama.cpp (dieselbe GGUF-Datei)
 
-llama.cpp Version b13050 mit derselben Datei wie Delta HydraGen.
+llama.cpp Version b13050 mit derselben Datei wie Delta-HydraGen (Tabellen 1.11 und 1.12: `3e9bf4a`).
 
 🟢 Delta vorn · ⚪ gleichauf oder vorläufig (kein belegter Unterschied) · 🔴 das andere Programm vorn. Delta-Werte und Faktoren fett.
 
@@ -92,7 +106,7 @@ gültig. Vier Zeilen sind am 23.12.2026 mit dem Server von 0.1.0-beta.12 nachgem
 ersetzen die vom 12. bis 16.12.2026. Delta rechnet mit K/V in int8 (seine Vorgabe), llama.cpp mit K/V in f16.
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta-HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
 <tr><td align="left">Laden kalt bis zur ersten Antwort (s)</td><td align="right"><b>5,12</b></td><td align="right">11,05</td><td align="right">🟢 <b>2,16×</b></td></tr>
 <tr><td align="left">Laden warm bis zur ersten Antwort (s)</td><td align="right"><b>3,41</b></td><td align="right">8,55</td><td align="right">🟢 <b>2,51×</b></td></tr>
@@ -136,7 +150,7 @@ wenn direkt nach dem Start ein sehr langer Prompt kam.
 
 **Neu gemessen am 23.12.2026:** Qwen4-35B-A3B (unsloth) in UD-Q3_K_XL auf 8, 10 und 12 GB und in UD-Q4_K_XL auf 12 GB, ein Chat, Server von 0.1.0-beta.12.
 
-| Kartenspeicher | Disziplin | Delta HydraGen | llama.cpp | Ergebnis | Lauf |
+| Kartenspeicher | Disziplin | Delta-HydraGen | llama.cpp | Ergebnis | Lauf |
 |---|---|---:|---:|---|---|
 | 8 GB | Code schreiben (Tok/s) | 96,8 | 104,5 | llama.cpp vorn (0,93×; je Auftrag 0,89–0,95) | [R-4070TI-01](benchmarks/v0.1.0-beta.12/RUNS.de.md#r-4070ti-01) |
 | 8 GB | Fliesstext schreiben (Tok/s) | 87,1 | 84,1 | gleichauf (1,04×; je Auftrag 0,96–1,04) | [R-4070TI-02](benchmarks/v0.1.0-beta.12/RUNS.de.md#r-4070ti-02) |
@@ -159,7 +173,7 @@ Datei: `-ngl 99 -fa on -b 2048 -ub 2048 --spec-type draft-mtp --n-cpu-moe 29` (E
 Karte zu klein ist). Delta legt die Experten, die nicht auf die Karte passen, in den Arbeitsspeicher.</s>
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta-HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
 <tr><td align="left">Laden kalt bis zur ersten Antwort (s)</td><td align="right"><s>5,1</s></td><td align="right"><s>11,2</s></td><td align="right"><s>2,20×</s></td></tr>
 <tr><td align="left">Laden warm bis zur ersten Antwort (s)</td><td align="right"><s>2,9</s></td><td align="right"><s>4,9</s></td><td align="right"><s>1,69×</s></td></tr>
@@ -196,7 +210,7 @@ Werte stehen durchgestrichen da und gelten bis zur Nachmessung nicht.
 Dichtes Modell, die Datei, die die App herunterlädt.
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta-HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
 <tr><td align="left">Laden kalt bis zur ersten Antwort (s) ¹</td><td align="right"><s>4,32</s></td><td align="right"><s>8,13</s></td><td align="right"><s>1,88×</s></td></tr>
 <tr><td align="left">Laden warm bis zur ersten Antwort (s) ¹</td><td align="right"><s>3,53</s></td><td align="right"><s>6,33</s></td><td align="right"><s>1,79×</s></td></tr>
@@ -240,7 +254,7 @@ Antwort und mit 8 Agents gelten darum nicht. Wir messen sie neu. Laden, Prefill 
 betroffen.
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta-HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
 <tr><td align="left">Laden kalt bis zur ersten Antwort (s) ¹ <i>(vorläufig)</i></td><td align="right">9,44</td><td align="right">10,44</td><td align="right">⚪ gleichauf <s>1,11×</s></td></tr>
 <tr><td align="left">Prefill 2K (Tok/s) ²</td><td align="right"><b>2 953,3</b></td><td align="right">2 505,9</td><td align="right">🟢 <b>1,18×</b></td></tr>
@@ -272,7 +286,7 @@ Wie in 1.4: Seit 0.1.0-beta.10 rechnet die App Gemma 4 über Delta; Gemma 4 vers
 Zeilen zur Genauigkeit stammen vom 13.12.2026 und sind weiter vorläufig; sie hängen nicht von der Zahl der Kerne ab.
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta-HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
 <tr><td align="left">Laden kalt bis zur ersten Antwort (s) ¹</td><td align="right"><b>9,19</b></td><td align="right">9,16</td><td align="right">⚪ <b>1,00×</b></td></tr>
 <tr><td align="left">Prefill 2K (Tok/s) ²</td><td align="right"><b>16 008,5</b></td><td align="right">11 463,9</td><td align="right">🟢 <b>1,40×</b></td></tr>
@@ -308,7 +322,7 @@ sonst die Schalter der Tabelle 1.1, 1 Platz mit Kontext 360 448. Server von 0.1.
 (Delta) und 3 Läufen (llama.cpp), alle gültig.
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp, ohne Entwurf</th><th align="right" width="140">Faktor</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta-HydraGen</th><th align="right" width="140">llama.cpp, ohne Entwurf</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
 <tr><td align="left">Laden warm bis zur ersten Antwort (s) ¹</td><td align="right"><b>3,76</b></td><td align="right">9,98</td><td align="right">🟢 <b>2,66×</b></td></tr>
 <tr><td align="left">Chat, 1 Unterhaltung (Tok/s)</td><td align="right">474,9</td><td align="right"><s>200,6</s></td><td align="right"><s>2,37×</s></td></tr>
@@ -336,7 +350,7 @@ Entwurf, Delta mit MTP-Entwurf. Der Vergleich ist zurückgezogen und wird neu ge
 durchgestrichen da. Deltas eigene Werte mit einem Chat bleiben.
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta-HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
 <tr><td align="left">16 GiB, 1 Chat: Schreiben nach 1K-Prompt (Tok/s)</td><td align="right">59,5</td><td align="right"><s>49,4</s></td><td align="right"><s>1,20×</s></td></tr>
 <tr><td align="left">16 GiB, 1 Chat: Schreiben nach 8K-Prompt (Tok/s)</td><td align="right">71,3</td><td align="right"><s>49,0</s></td><td align="right"><s>1,46×</s></td></tr>
@@ -386,7 +400,7 @@ schneller sein, das haben wir nicht gemessen. Diese Vergleiche gelten darum nich
 Werte bleiben.
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp, ohne Entwurf</th><th align="right" width="140">Faktor (llama.cpp ohne Entwurf)</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta-HydraGen</th><th align="right" width="140">llama.cpp, ohne Entwurf</th><th align="right" width="140">Faktor (llama.cpp ohne Entwurf)</th></tr></thead>
 <tbody>
 <tr><td align="left">1 Chat: Schreiben nach 1K-Prompt (Tok/s)</td><td align="right">132,4</td><td align="right"><s>93,6</s></td><td align="right"><s>1,41×</s></td></tr>
 <tr><td align="left">1 Chat: Schreiben nach 8K-Prompt (Tok/s)</td><td align="right">103,1</td><td align="right"><s>90,7</s></td><td align="right"><s>1,14×</s></td></tr>
@@ -418,7 +432,7 @@ so gestartet wie in der App, **ohne Entwurf** (`-c 8192 -np 1 --jinja -ngl 999`,
 **Gemma 4 E4B**
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th><th align="right" width="140">mindestens ¹</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta-HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th><th align="right" width="140">mindestens ¹</th></tr></thead>
 <tbody>
 <tr><td align="left">Schreiben, kurze Frage (Tok/s)</td><td align="right"><s>105,4</s></td><td align="right"><s>83,0</s></td><td align="right"><s>1,27×</s></td><td align="right"><s>1,26×</s></td></tr>
 <tr><td align="left">Schreiben nach 2,8K-Text (Tok/s)</td><td align="right"><s>129,7</s></td><td align="right"><s>80,5</s></td><td align="right"><s>1,61×</s></td><td align="right"><s>1,59×</s></td></tr>
@@ -435,7 +449,7 @@ so gestartet wie in der App, **ohne Entwurf** (`-c 8192 -np 1 --jinja -ngl 999`,
 **Gemma 4 E2B**
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th><th align="right" width="140">mindestens ¹</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta-HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th><th align="right" width="140">mindestens ¹</th></tr></thead>
 <tbody>
 <tr><td align="left">Schreiben, kurze Frage (Tok/s)</td><td align="right"><s>158,3</s></td><td align="right"><s>138,4</s></td><td align="right"><s>1,14×</s></td><td align="right"><s>1,13×</s></td></tr>
 <tr><td align="left">Schreiben nach 2,8K-Text (Tok/s)</td><td align="right"><s>203,0</s></td><td align="right"><s>134,8</s></td><td align="right"><s>1,51×</s></td><td align="right"><s>1,48×</s></td></tr>
@@ -462,7 +476,37 @@ Spannen (Delta / llama.cpp, in der Reihenfolge der Zeilen): E4B 104,8–106,8 / 
 Tabelle 1.10 mit Versionen, Karten und Einstellungen steht in der [Messtafel zu 0.1.0-beta.12](benchmarks/v0.1.0-beta.12/README.de.md),
 die Bedingungen je Lauf in [RUNS](benchmarks/v0.1.0-beta.12/RUNS.de.md).
 
-## 2 Delta HydraGen im Vergleich mit Basalt
+### 1.11 Qwen4-35B-A3B UD-Q4_K_XL – NVIDIA DGX Spark, RTX 5090 und RTX A4000 (Kurzvergleich, llama.cpp `3e9bf4a`)
+
+Tabelle 1.11 mit Versionen, Karten, Einstellungen und Fussnoten steht in der [Messtafel zu 0.1.0-beta.13](benchmarks/v0.1.0-beta.13/README.de.md),
+die Bedingungen je Lauf in [RUNS](benchmarks/v0.1.0-beta.13/RUNS.de.md). Sie ist mit einem anderen Vorgehen als Tabelle 1.1 gemessen
+(Entwurfskopf geladen, Prompt nicht zwischengespeichert, zwei Läufe je Zelle) und mit einem neueren llama.cpp; ihre Werte sind
+nicht mit Tabelle 1.1 vergleichbar. Die RTX A4000 ist mit dem Expertencache von llama.cpp neu gemessen (Fussnote ² bei der Tabelle);
+beim Schreiben vergleicht die Tabelle auch mit llama.cpp ohne Cache, das dort schneller ist (Fussnote ⁴).
+
+### 1.12 Qwen4-35B-A3B UD-Q4_K_XL – RTX PRO 6000 und RTX 4070 Ti (Kurzvergleich, llama.cpp `3e9bf4a`)
+
+Tabelle 1.12 steht in derselben [Messtafel zu 0.1.0-beta.13](benchmarks/v0.1.0-beta.13/README.de.md#qwen4-35b-a3b-ud-q4_k_xl-gegen-llamacpp--rtx-pro-6000-und-rtx-4070-ti-ein-chat),
+gleich gemessen wie Tabelle 1.11, mit dem Delta-Server vom 30.12.2026 auf zwei Linux-Rechnern. RTX PRO 6000 mit 400 W:
+Prefill 2K 1,99×, Prefill 16K 1,81×; Schreiben nach 1K 1,69× und nach 8K 1,17×, vorläufig. Das Schreiben stammt aus einem
+Kontrolllauf, in dem beide Programme nach dem Start 60 s warteten: Die Antworten hatten nur 18 Tokens, und im normalen Lauf
+streute Deltas Schreibtempo stark (Fussnote ⁵ bei der Tabelle). RTX 4070 Ti (12 GB), llama.cpp mit seinem Expertencache: Prefill 2K
+1,25×, Prefill 16K 1,13×; Schreiben nach 1K 1,11× (vorläufig), nach 8K 0,96× (llama.cpp vorn); Delta schrieb dort ohne Entwurf
+(Fussnote ⁶).
+
+**Vorbehalt zu 1.11 und 1.12:** llama.cpp lief dort mit `-ub 512`, seiner Vorgabe; auf der RTX 5090 liest es mit
+`-ub 2048` rund 45 % schneller. Die Prefill-Faktoren dieser beiden Tabellen sind darum nicht gegen seine beste Einstellung
+gemessen. Die Werte der RTX 5090 und den Prefill der RTX PRO 6000 und der DGX Spark ersetzt Tabelle 1.13.
+
+### 1.13 Qwen4-35B-A3B und Muse Glimmer 1.5 30B – RTX 5090 (600 W), RTX PRO 6000, NVIDIA DGX Spark, Intel Arc Pro B70 (llama.cpp `3e9bf4a`, beste Einstellung)
+
+Tabelle 1.13 steht in der [Messtafel zu 0.1.0-beta.13](benchmarks/v0.1.0-beta.13/README.de.md#nachmessung-mit-der-besten-einstellung-von-llamacpp--rtx-5090-600-w-rtx-pro-6000-nvidia-dgx-spark-intel-arc-pro-b70),
+die Bedingungen je Lauf in [RUNS](benchmarks/v0.1.0-beta.13/RUNS.de.md#nachmessung-mit-der-besten-einstellung-von-llamacpp-30122026).
+Bei llama.cpp zählt je Zelle die schnellste gemessene Einstellung (Entwurfslänge 3, 5 oder 7; auf der RTX 5090 dazu `-ub`
+512, 1024 oder 2048; auf der B70 SYCL oder Vulkan, auch ohne Entwurf). Code und Fliesstext getrennt, Antworten mindestens
+256 Tokens.
+
+## 2 Delta-HydraGen im Vergleich mit Basalt
 
 ### Qwen4 mit Bildteil, in Basalts eigenem Format (bf16 mit NVFP4-Experten, K/V int8)
 
@@ -479,7 +523,7 @@ Delta ist in 15 von 17 Zeilen vorn, in zwei gleichauf (Prefill 128K; fertige Ant
 nicht.
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">Basalt</th><th align="right" width="140">Faktor</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta-HydraGen</th><th align="right" width="140">Basalt</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
 <tr><td align="left">Laden kalt bis zur ersten Antwort (s)</td><td align="right"><b>5,37</b></td><td align="right">8,98</td><td align="right">🟢 <b>1,67×</b></td></tr>
 <tr><td align="left">Laden warm bis zur ersten Antwort (s)</td><td align="right"><b>4,57</b></td><td align="right">10,81</td><td align="right">🟢 <b>2,37×</b></td></tr>
@@ -543,7 +587,7 @@ Eigene Messungen, jede mit den Bedingungen in ihrem Text.
 
 ## 4 Absolute Werte der RTX 5090 bei voller Leistung
 
-**Nur Delta HydraGen, keine Faktoren.** Diese Tabelle zeigt Deltas eigene Werte auf der RTX 5090 ohne
+**Nur Delta-HydraGen, keine Faktoren.** Diese Tabelle zeigt Deltas eigene Werte auf der RTX 5090 ohne
 Leistungsgrenze (600 W). llama.cpp und Basalt sind mit 600 W nicht gemessen, darum gibt es hier keine Faktoren gegen
 andere Programme; alle Vergleiche stehen in den Abschnitten 1 und 2 (400 W). Zum Vergleich wiederholt die rechte
 Spalte Deltas Werte mit 400 W aus Tabelle 1.1.
@@ -554,7 +598,7 @@ Masse wie Tabelle 1.1, Median aus 3 Läufen, alle 19 Zeilen gültig. Kein Belast
 wieder auf 400 W gestellt.
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen mit 600 W</th><th align="right" width="140">Delta HydraGen mit 400 W (Tabelle 1.1)</th><th align="right" width="140">Gewinn</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta-HydraGen mit 600 W</th><th align="right" width="140">Delta-HydraGen mit 400 W (Tabelle 1.1)</th><th align="right" width="140">Gewinn</th></tr></thead>
 <tbody>
 <tr><td align="left">Laden kalt bis zur ersten Antwort (s) ¹</td><td align="right">–</td><td align="right">5,12</td><td align="right">–</td></tr>
 <tr><td align="left">Laden warm bis zur ersten Antwort (s) ¹</td><td align="right">–</td><td align="right">3,41</td><td align="right">–</td></tr>

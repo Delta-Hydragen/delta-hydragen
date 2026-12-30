@@ -3,7 +3,7 @@
 [English](MEASUREMENT_PROTOCOL.md) · [Messwerte](BENCHMARKS.de.md) · [Rohdaten](RAW_DATA.md)
 
 So sind die Zahlen für Qwen4-35B-A3B in [BENCHMARKS.de.md](BENCHMARKS.de.md) (Tabellen 1.1 und 1.2) entstanden;
-Abschnitt 11 beschreibt Tabelle 1.10 (Muse Glimmer 1.5 30B).
+Abschnitt 11 beschreibt Tabelle 1.10 (Muse Glimmer 1.5 30B), Abschnitt 12 den Kurzvergleich für 0.1.0-beta.13 (Tabellen 1.11 und 1.12).
 Tabelle 1.1 ist am 18.12.2026 mit dem Server, der mit 0.1.0-beta.8 ausgeliefert wird, neu gemessen (Abschnitt 10); die
 Abschnitte 1 bis 9 beschreiben die früheren Messungen vom 12. und 14.12.2026, die Tabelle 1.1 bis dahin zeigte, und
 Tabelle 1.2. Alle Vergleiche laufen auf der RTX 5090 mit einer **Leistungsgrenze von 400 W**. Deltas eigene Werte bei
@@ -212,3 +212,54 @@ ersetzen die Werte vom 12. bis 16.12.2026.
   [RUNS](benchmarks/v0.1.0-beta.12/RUNS.de.md).
 - **Einzelläufe:** nicht in [`RAW_DATA.md`](RAW_DATA.md), sondern als CSV neben der Messtafel:
   [RTX A4000](benchmarks/v0.1.0-beta.12/muse-glimmer-rtx-a4000.csv), [RTX 5090](benchmarks/v0.1.0-beta.12/muse-glimmer-rtx-5090.csv).
+
+## 12 Messung vom 30.12.2026: Qwen4-35B-A3B, Kurzvergleich für 0.1.0-beta.13 (Tabellen 1.11 und 1.12)
+
+- **Delta HydraGen:** Entwicklungsbau von 0.1.0-beta.13 (Delta-Server vom 29.12.2026) mit seinen Vorgaben und dem Entwurf MTP.
+  `delta-hydragen-server serve --model <Modell> -np 1 --entwurf-mtp <MTP-Kopf> -c 32768` (auf der GB10 ohne `-c`). Auf der
+  RTX A4000 ab Lauf R-A4000-21, der RTX PRO 6000 und der RTX 4070 Ti der Delta-Server vom 30.12.2026; er unterscheidet sich von dem
+  vom 29.12.2026 nur in der Prüfung der FP4-Option.
+- **llama.cpp:** `3e9bf4a` (master vom 29.12.2026, `llama-server --version` 1.2.0-dev), eigener CUDA-Bau ohne Änderungen, mit
+  demselben MTP-Kopf als Entwurf in seiner vorgegebenen Entwurfslänge.
+  `llama-server -m <Modell> -np 1 -ngl auto --spec-type draft-mtp --spec-draft-model <MTP-Kopf> --spec-draft-ngl auto --no-cache-prompt -c 32768`
+  (auf der GB10 ohne `-c`). Auf der RTX A4000 ab Lauf R-A4000-21 und auf der RTX 4070 Ti zusätzlich `--moe-cache-fit`, sein
+  Expertencache für Experten auf dem Prozessor; Cachegrösse, Lademodus, Fäden und Stückgrösse wählt es selbst.
+- **Dateien:** `unsloth` `Qwen4-35B-A3B-UD-Q4_K_XL.gguf`, zwei Teile zu 24 719 106 144 und 11 520 258 240 Bytes, und der MTP-Kopf
+  `mtp-Qwen4-35B-A3B-Q8_0.gguf`, 2 006 805 984 Bytes; dieselben Dateien für beide Programme (sha256 der ganzen Dateien auf der GB10:
+  `df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6`, `419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4`,
+  `397b01d27efe1fc0f3f53bafb33f9d4f065cb1c22d7e4b5d042823e03b571f89`). Auf den Rechnern mit der RTX PRO 6000 und der RTX 4070 Ti hatten
+  die drei Dateien dieselben Grössen und denselben sha256 ihrer ersten 16 MiB.
+- **Rechner:** GX10 mit NVIDIA GB10 (121 GiB Speicher für Prozessor und Grafik gemeinsam, 20 Kerne, Ubuntu 24.04.5 LTS, Treiber
+  580.196.07). Der Windows-Rechner aus Abschnitt 1 mit Treiber 621.40: RTX 5090 mit 400 W und angeschlossener Anzeige, PCIe Gen5
+  x16; RTX A4000 mit 140 W in einem PCIe-x4-Steckplatz, ohne Anzeige. Unter Windows liefen beide Programme auf den logischen
+  Prozessoren 16 bis 31. Ein Linux-Rechner mit AMD Ryzen Threadripper PRO 9965WX (24 Kerne), 246 GiB RAM, Ubuntu 26.04.1 LTS,
+  Treiber 620.73.04 und zwei RTX PRO 6000, davon eine benutzt (400 W, so auf dem Rechner eingestellt, PCIe Gen5 x16, keine
+  Anzeige); beide Programme konnten alle 48 logischen Prozessoren nutzen. Ein Linux-Rechner mit AMD Ryzen 9 5900X (12 Kerne),
+  121 GiB RAM, Ubuntu 26.04.1 LTS, Treiber 620.73.04 und der RTX 4070 Ti (12 GB, 285 W, PCIe Gen4 x16); beide Programme konnten
+  alle 24 logischen Prozessoren nutzen.
+- **Aufgaben:** vier Zellen: Prefill 2K und 16K, Schreiben nach einem Prompt von 1K und 8K. Jeder Prompt ist fester Programmcode
+  als Kontext, danach die Bitte, nur eine kleine Python-Funktion `add(a, b)` zu schreiben; ein Anhang mit einem Zufallswert je
+  Lauf macht jeden Prompt einmalig, nichts kann aus einem Zwischenspeicher kommen. Seed 42, Temperatur 0,7, top_p 0,8,
+  höchstens 256 Tokens, Denken aus, `cache_prompt` aus.
+- **Ablauf:** je Karte und Programm ein frisch gestarteter Server, eine Aufwärmanfrage, dann die vier Zellen je zweimal, eine
+  Anfrage nach der anderen. Zuerst Delta, dann llama.cpp. Jede Antwort wurde geprüft: Status 200, nicht leer, natürliches Ende,
+  keine Tokens aus dem Zwischenspeicher, und die Funktion wurde mit vier Zahlenpaaren ausgeführt. Auf der RTX PRO 6000 liefen
+  beide Programme danach ein zweites Mal, mit 60 s Ruhe zwischen «Server bereit» und der ersten Anfrage (Kontrolllauf).
+- **Auswertung:** Prefill-Tempo wie vom Server für den Prompt gemeldet (`prompt_per_second`), Schreibtempo wie für die Antwort
+  gemeldet (`predicted_per_second`); je Zelle das Mittel der beiden Läufe und das Verhältnis Delta zu llama.cpp. Mit zwei Läufen
+  gibt es keinen Vertrauensbereich: Eine Zeile gilt nur dann als vorn, wenn beide Läufe des einen Programms schneller sind als
+  beide Läufe des anderen.
+- **Grenzen:** Die Antworten sind kurz (13 bis 18 Tokens), das Schreibtempo beruht also auf wenigen Tokens; llama.cpp nutzte
+  seine vorgegebene Entwurfslänge. Beides macht die Schreibzeilen vorläufig. Auf der RTX A4000 passt das Modell nicht auf die
+  Karte; Delta schaltete dort den Entwurf nach eigener Regel ab. Auf dem Windows-Rechner überlappte der Delta-Lauf auf der
+  RTX A4000 mit den Läufen auf der RTX 5090 (dieselben Prozessoren); siehe [RUNS](benchmarks/v0.1.0-beta.13/RUNS.de.md). In den ersten
+  Läufen auf der RTX A4000 (R-A4000-09 bis -12) hielt llama.cpp einen Teil der Experten auf dem Prozessor, ohne seinen Expertencache;
+  das ist dort nicht sein schnellster Weg, den Prompt zu lesen. Die Tabelle nimmt stattdessen die Läufe mit `--moe-cache-fit`. Beim
+  Schreiben ist llama.cpp auf der RTX A4000 ohne Cache schneller; die Tabelle vergleicht mit beidem. Die Aufteilung der
+  Cache-Fehlgriffe zwischen Prozessor und Karte (`--moe-cache-cpu-share`) ist bei llama.cpp nicht abgestimmt. Auf der RTX PRO 6000 streute Deltas
+  Schreibtempo im normalen Lauf stark; die Schreibzeilen dort stammen aus dem Kontrolllauf.
+- **Tabelle und Bedingungen je Lauf:** [Messtafel für 0.1.0-beta.13](benchmarks/v0.1.0-beta.13/README.de.md) und
+  [RUNS](benchmarks/v0.1.0-beta.13/RUNS.de.md).
+- **Einzelläufe:** als CSV neben der Tabelle: [GB10](benchmarks/v0.1.0-beta.13/qwen4-gb10.csv),
+  [RTX 5090](benchmarks/v0.1.0-beta.13/qwen4-rtx-5090.csv), [RTX A4000](benchmarks/v0.1.0-beta.13/qwen4-rtx-a4000.csv),
+  [RTX PRO 6000](benchmarks/v0.1.0-beta.13/qwen4-rtx-pro-6000.csv), [RTX 4070 Ti](benchmarks/v0.1.0-beta.13/qwen4-rtx-4070-ti.csv).

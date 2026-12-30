@@ -2,7 +2,7 @@
 
 [English](USER_GUIDE.md)
 
-Delta HydraGen 0.1.0-beta.12 (Vorabversion). Überblick und Systemanforderungen: [README](README.de.md).
+Delta-HydraGen 0.1.0-beta.13 (Vorabversion). Überblick und Systemanforderungen: [README](README.de.md).
 
 1. [Installation unter Windows](#1-installation-unter-windows)
 2. [Installation unter Linux](#2-installation-unter-linux)
@@ -13,6 +13,7 @@ Delta HydraGen 0.1.0-beta.12 (Vorabversion). Überblick und Systemanforderungen:
 7. [Werkzeuge und MCP-Server](#7-werkzeuge-und-mcp-server)
 8. [Claude Code und andere Programme](#8-claude-code-und-andere-programme)
 9. [Updates, Daten, Deinstallieren](#9-updates-daten-deinstallieren)
+10. [Einen anderen Rechner als KI-Server nutzen](#10-einen-anderen-rechner-als-ki-server-nutzen)
 
 ## 1 Installation unter Windows
 
@@ -20,8 +21,8 @@ Die Dateien stehen unter [Releases](../../releases):
 
 | Datei | Wofür |
 | --- | --- |
-| `Delta-HydraGen_0.1.0-beta.12_x64-setup.exe` | empfohlen: Installation für den eigenen Benutzer, ohne Adminrechte |
-| `Delta-HydraGen_0.1.0-beta.12_x64_de-DE.msi`, `…_en-US.msi` | Verteilung im Unternehmen, mit Adminrechten |
+| `Delta-HydraGen_0.1.0-beta.13_x64-setup.exe` | empfohlen: Installation für den eigenen Benutzer, ohne Adminrechte |
+| `Delta-HydraGen_0.1.0-beta.13_x64_de-DE.msi`, `…_en-US.msi` | Verteilung im Unternehmen, mit Adminrechten |
 | `SHA256SUMS` | Prüfsummen aller Dateien |
 
 Die App bringt ihren Server mit; die Server-Pakete im Release brauchst du nicht.
@@ -34,7 +35,7 @@ sein will, dass die Datei unverändert ist, vergleicht vorher die Prüfsumme (Sc
 1. Optional: Prüfsumme vergleichen. In PowerShell im Download-Ordner:
 
    ```powershell
-   Get-FileHash .\Delta-HydraGen_0.1.0-beta.12_x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\Delta-HydraGen_0.1.0-beta.13_x64-setup.exe -Algorithm SHA256
    ```
 
    Der Wert muss mit der Zeile für diese Datei in `SHA256SUMS` übereinstimmen (Gross- und Kleinschreibung zählt
@@ -53,7 +54,8 @@ Unter Windows lädt die App nach der Installation den nötigen Teil von llama.cp
 
 ## 2 Installation unter Linux
 
-Installation geprüft mit Ubuntu 22.04, 24.04 und 26.04 (x86_64). Prüfsummen im Ordner der heruntergeladenen Dateien:
+Installation geprüft mit Ubuntu 22.04, 24.04 und 26.04 (x86_64). Für die NVIDIA DGX Spark (Linux auf ARM, geprüft mit
+Ubuntu 24.04) gelten dieselben Schritte mit den Dateien `…_arm64.deb` und `…_arm64.AppImage`. Prüfsummen im Ordner der heruntergeladenen Dateien:
 
 ```bash
 sha256sum -c --ignore-missing SHA256SUMS
@@ -62,7 +64,7 @@ sha256sum -c --ignore-missing SHA256SUMS
 **.deb** (mit Eintrag im Anwendungsmenü):
 
 ```bash
-sudo apt install ./delta-hydragen_0.1.0-beta.12_amd64.deb
+sudo apt install ./delta-hydragen_0.1.0-beta.13_amd64.deb
 ```
 
 Danach «Delta HydraGen» im Anwendungsmenü starten; das Paket öffnet die App nicht selbst.
@@ -70,8 +72,8 @@ Danach «Delta HydraGen» im Anwendungsmenü starten; das Paket öffnet die App 
 **AppImage** (ohne Installation):
 
 ```bash
-chmod +x delta-hydragen_0.1.0-beta.12_amd64.AppImage
-./delta-hydragen_0.1.0-beta.12_amd64.AppImage
+chmod +x delta-hydragen_0.1.0-beta.13_amd64.AppImage
+./delta-hydragen_0.1.0-beta.13_amd64.AppImage
 ```
 
 Meldet die AppImage einen Fehler mit FUSE: `sudo apt install libfuse2` (22.04) bzw. `sudo apt install libfuse2t64`
@@ -123,7 +125,7 @@ Seite «Modelle» in der Seitenleiste, mit drei Reitern:
 - **«Downloads»:** Fortschritt, anhalten, fortsetzen (auch nach einem Neustart der App), abbrechen. Am Ende prüft
   Delta die Prüfsumme.
 
-Modelle mit «Optimiert» rechnet der eigene Server von Delta HydraGen; andere Modelle startet die App unter Windows mit dem mitgelieferten llama.cpp («Nicht optimiert»), sie laufen dann langsamer. GGUF-Dateien derselben Modelle von anderen
+Modelle mit «Optimiert» rechnet der eigene Server von Delta-HydraGen; andere Modelle startet die App unter Windows mit dem mitgelieferten llama.cpp («Nicht optimiert»), sie laufen dann langsamer. GGUF-Dateien derselben Modelle von anderen
 Anbietern (zum Beispiel Fassungen von Qwen4 ohne Verweigerungen) laufen ebenfalls über Delta. Auf Grafikkarten ab 24 GB
 ist die Vorgabe Qwen4-35B-A3B in einer Abwandlung ohne Verweigerungen (huihui-ai), ganz auf der Grafikkarte und mit
 Bildern.
@@ -384,6 +386,39 @@ Auf die Platte wird dafür nichts geschrieben.
 - Linux: `sudo apt remove delta-hydragen` bzw. die AppImage-Datei löschen.
 - Eigene Daten (Einstellungen, Chats, Modelle im Ordner `Modelle`, Projektordner) bleiben und lassen sich von Hand
   löschen.
+
+## 10 Einen anderen Rechner als KI-Server nutzen
+
+[<img alt="Zeichnung aus dem Video: dein PC und der KI-Server im Hausnetz, verschlüsselt verbunden" src="images/remote-sharing.png" width="720">](https://youtu.be/w7sXRtY12Kk)
+
+Ein PC mit starker Grafikkarte, ein Linux-Rechner oder eine NVIDIA DGX Spark kann für deinen PC rechnen. Dazu läuft die
+App auf beiden Rechnern im selben Hausnetz.
+
+1. Auf dem Rechner, der rechnen soll: ein Modell starten, dann Einstellungen → Modelle → «Freigabe im Hausnetz» →
+   «Diesen PC als KI-Server freigeben» einschalten. Die App fragt einmal nach Rechten für die Firewall (Windows: nur
+   private Netze; Linux: ufw oder firewalld, wenn aktiv).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/sharing-server-de-dark.png">
+  <img alt="Einstellung «Freigabe im Hausnetz» auf dem Server-PC: Schalter an, Firewall offen, ein erlaubtes Gerät" src="images/sharing-server-de-light.png" width="770">
+</picture>
+
+2. Auf deinem PC: an derselben Stelle unter «Server im Hausnetz» den Rechner wählen und «Mit … verbinden».
+3. Auf dem Rechner, der rechnen soll: «Erlauben». Beide zeigen dieselbe Kennung.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/sharing-request-de-dark.png">
+  <img alt="Anfrage auf dem Server-PC: «LAPTOP möchte sich verbinden» mit Erlauben, Ablehnen und Später" src="images/sharing-request-de-light.png" width="440">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/sharing-connected-de-dark.png">
+  <img alt="Auf deinem PC: Server im Hausnetz verbunden, unter «Gekoppelte Server» gespeichert" src="images/sharing-connected-de-light.png" width="770">
+</picture>
+
+Die Rechner finden sich selbst, die Verbindung ist verschlüsselt (TLS 1.3), und nur erlaubte Geräte bekommen Antworten.
+Unter «Erlaubte Geräte» entfernst du ein Gerät wieder, unter «Gekoppelte Server» vergisst du einen Server. Schaltest du
+die Freigabe aus, schliesst die App die Firewall wieder. Nur für das eigene Netz, nur IPv4. Video: [Remote](https://youtu.be/w7sXRtY12Kk)
 
 **Kontakt**
 

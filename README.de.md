@@ -1,36 +1,47 @@
 <p align="center">
-  <img alt="Delta HydraGen" src="delta-hydragen-logo.svg" width="480">
+  <img alt="Delta-HydraGen" src="delta-hydragen-logo.svg" width="480">
 </p>
 
-# Delta HydraGen
+# Delta-HydraGen
 
 [English](README.md)
 
 > [!NOTE]
-> **Vorabversion 0.1.0-beta.12.** Diese Version ist zum Testen vor der Veröffentlichung von 0.1.0. Es fehlt noch
+> **Vorabversion 0.1.0-beta.13.** Diese Version ist zum Testen vor der Veröffentlichung von 0.1.0. Es fehlt noch
 > einiges, und es kann Fehler geben: [Bekannte Grenzen](KNOWN_LIMITATIONS.de.md).
 
 > [!IMPORTANT]
-> **Muse Glimmer 1.5 30B läuft direkt über Delta HydraGen,** vorerst nur mit Text und ohne Werkzeuge: UD-Q4_K_XL auf
-> Karten ab 24 GB, auf 16 GB UD-IQ3_XXS (empfohlen) oder UD-Q3_K_XL. Auf 16 GB passt der Entwerfer nur neben UD-IQ3_XXS,
-> und nur, wenn sonst fast nichts Grafikspeicher belegt. Mit angeschlossenem Bildschirm, unter Linux und meist auch auf
-> RTX 40 und RTX 50 läuft das Modell dort ohne ihn und schreibt langsamer (gerechnet, nicht gemessen). Auf Karten mit 12
-> GB und weniger läuft es ab Werk nicht über Delta. Auf einer RTX 5090 liest Delta Prompts mit derselben Datei im Mittel
-> über acht Texte 1,02–1,04× so schnell wie llama.cpp. Alle Werte je Disziplin und Karte stehen in der
-> [Messtafel](benchmarks/v0.1.0-beta.12/README.de.md); ausser denen zum Lesen sind sie vorläufig.
+> **Muse Glimmer 1.5 30B läuft direkt über Delta-HydraGen, mit Text und Bildern.** UD-Q4_K_XL läuft auf Karten ab 24 GB;
+> auf 16 GB eignen sich UD-IQ3_XXS (empfohlen) oder UD-Q3_K_XL. Werkzeuge sind für dieses Modell noch nicht freigegeben.
+> Auf Karten mit 12 GB und weniger startet Delta es ab Werk nicht.
 >
-> **Gemma 4 läuft direkt über Delta HydraGen:** E2B, E4B, 12B, 26B-A4B und 31B rechnet Deltas eigener Server, mit Text
+> **Neue Messungen gegen llama.cpp `3e9bf4a` mit seiner besten Einstellung:** Qwen4-35B-A3B auf der RTX 5090 (600 W)
+> liest Prompts 1,85× und schreibt 1,59× (Code) bzw. 1,65× (Fliesstext) so schnell. Die ganze Tabelle, einschliesslich
+> der Fälle mit llama.cpp vorn, steht unter [Messwerte](#messwerte).
+>
+> **Neu: Intel Arc Pro B70 und NVIDIA DGX Spark:** Die App erkennt beide Karten und startet Delta-HydraGen direkt auf dem
+> Rechner, die B70 unter Linux, die DGX Spark (z. B. ASUS Ascent GX10) mit eigenem ARM-Paket. Auf der B70 schreibt
+> Qwen4-35B-A3B ab Werk mit DFlash-Entwurf und versteht auch Bilder. Siehe [Intel Arc Pro B70](#intel-arc-pro-b70).
+>
+> **Neu: Ein anderer Rechner als KI-Server.** Installiere die App auf zwei Rechnern im Hausnetz: Ein PC mit starker
+> Grafikkarte, ein Linux-Rechner oder eine NVIDIA DGX Spark rechnet dann die Antworten, dein PC bleibt frei für andere
+> Arbeit. Die Rechner finden sich selbst, die Verbindung ist verschlüsselt, und jedes Gerät braucht einmal deine
+> Erlaubnis. Siehe [Einen anderen Rechner als KI-Server nutzen](#einen-anderen-rechner-als-ki-server-nutzen).
+>
+> Videos: [New in beta.13](https://youtu.be/I-jbKL9f51Y) · [Remote](https://youtu.be/w7sXRtY12Kk)
+>
+> **Gemma 4 läuft direkt über Delta-HydraGen:** E2B, E4B, 12B, 26B-A4B und 31B rechnet Deltas eigener Server, mit Text
 > und Bildern. Das gilt für Dateien in Q4_K, Q5_K, Q6_K und Q8_0; kleinere (Q3, Q2) startet die App unter Windows mit
 > llama.cpp. Bekannt: Bei 12B, 26B-A4B und 31B rundet Delta Zwischenwerte auf 8 Bit, an manchen Stellen kann darum ein
-> anderes Wort stehen. Langsamer als in 0.1.0-beta.11: 26B-A4B höchstens mit mehreren Chats.
+> anderes Wort stehen. Mit mehreren Chats rechnet 26B-A4B weiter auf dem älteren, genaueren Weg.
 
 **Genauigkeit im Vergleich mit llama.cpp**
 
-Delta HydraGen und llama.cpp (b13050) rechnen dieselbe Modelldatei; beide werden mit einer genaueren Vorlage verglichen,
+Delta-HydraGen und llama.cpp (b13050) rechnen dieselbe Modelldatei; beide werden mit einer genaueren Vorlage verglichen,
 die unter der Tabelle steht. **KL:** Abstand zur Vorlage, kleiner ist besser. **Top-1:** wie oft das wahrscheinlichste
 nächste Token gleich ist.
 
-| Modelldatei | KL Delta | KL llama.cpp | Top-1 Delta | Top-1 llama.cpp |
+| Modelldatei | KL Delta-HydraGen | KL llama.cpp | Top-1 Delta-HydraGen | Top-1 llama.cpp |
 |---|---:|---:|---:|---:|
 | Qwen4-35B-A3B UD-Q4_K_XL (unsloth) | 0,0730 | 0,0737 | 90,14 % | 90,33 % |
 | Qwen4-35B-A3B Uncensored UD-IQ4_XS (huihui-ai) | 0,1245 | 0,1255 | 87,73 % | 88,01 % |
@@ -38,7 +49,7 @@ nächste Token gleich ist.
 | Qwen4-35B-A3B IQ3_XXS (Heretic) | 0,4238 | 0,4257 | 77,62 % | 77,61 % |
 
 Verglichen mit den BF16-Originalgewichten von Qwen4-35B-A3B; 128 Textabschnitte zu 512 Tokens, Code und Fliesstext nicht
-getrennt. RTX 5090, Delta HydraGen Stand 17.12.2026 (vor beta.12) im Vorgabe-Weg mit K/V int8, llama.cpp mit seiner
+getrennt. RTX 5090, Delta-HydraGen Stand 17.12.2026 (vor beta.12) im Vorgabe-Weg mit K/V int8, llama.cpp mit seiner
 Vorgabe K/V f16. Drei der vier Dateien (huihui-ai, dealignai, Heretic) stammen von veränderten Fassungen des Modells.
 Ihr Abstand zum Original enthält auch diese Veränderung, bei beiden Programmen gleich. Beim KL-Abstand ist bei keiner der
 vier Dateien ein Unterschied belegt. Beim Top-1 gehen zwei Unterschiede über die Messstreuung hinaus: Mit UD-IQ4_XS
@@ -46,7 +57,7 @@ liegt llama.cpp 0,28 Punkte vorn, mit Q4_K_M Delta 0,34 Punkte.
 
 **Muse Glimmer 1.5 30B:** Wie genau Delta bei diesem Modell gegenüber llama.cpp rechnet, prüfen wir am fertigen Paket noch nach.
 
-1. [Was ist Delta HydraGen?](#was-ist-delta-hydragen)
+1. [Was ist Delta-HydraGen?](#was-ist-delta-hydragen)
 2. [Systemanforderungen](#systemanforderungen)
 3. [Herunterladen und installieren](#herunterladen-und-installieren)
 4. [Erster Start](#erster-start)
@@ -57,9 +68,9 @@ liegt llama.cpp 0,28 Punkte vorn, mit Q4_K_M Delta 0,34 Punkte.
 9. [Geplant](#geplant)
 10. [Dokumente, Lizenz, Kontakt](#dokumente-lizenz-kontakt)
 
-## Was ist Delta HydraGen?
+## Was ist Delta-HydraGen?
 
-Delta HydraGen ist eine Desktop-App für Windows und Linux. Sie lässt Sprachmodelle (KI-Modelle wie Qwen oder Gemma) auf
+Delta-HydraGen ist eine Desktop-App für Windows und Linux. Sie lässt Sprachmodelle (KI-Modelle wie Qwen oder Gemma) auf
 deiner eigenen NVIDIA-Grafikkarte laufen. Chats, Projekte und Modelle bleiben auf deinem Rechner; für einen Chat
 braucht Delta kein Internet.
 
@@ -67,7 +78,7 @@ braucht Delta kein Internet.
 - **Modelle:** Für jede Modelldatei rechnet die App, ob sie auf Grafikkarte und Arbeitsspeicher passt und wie schnell
   sie etwa schreibt. Modelle lädst du in der App von Hugging Face, oder du nimmst Dateien, die du schon hast (auch aus
   LM Studio, dem Hugging-Face-Cache oder Ollama).
-- **Eigener Server:** Modelle mit dem Zeichen «Optimiert» rechnet der eigene Server von Delta HydraGen auf schnellen
+- **Eigener Server:** Modelle mit dem Zeichen «Optimiert» rechnet der eigene Server von Delta-HydraGen auf schnellen
   Wegen. Andere Modelle startet die App unter Windows mit dem mitgelieferten llama.cpp; sie laufen dann langsamer («Nicht
   optimiert»).
 - **Chat:** Antworten mit Messwerten (Tokens pro Sekunde, Zeit bis zum ersten Token), Bilder bei Modellen mit Bildteil,
@@ -88,23 +99,28 @@ braucht Delta kein Internet.
   <img alt="Projektseite mit Chats, Ausgaben und Eingaben" src="images/project-page-de-light.png" width="800">
 </picture>
 
-## Neu in 0.1.0-beta.12
+## Neu in 0.1.0-beta.13
 
-- **Muse Glimmer 1.5 30B über Delta:** Das Modell steht in der Modellauswahl und läuft über Deltas eigenen Server, nur mit
-  Text und auf Wunsch mit einem Entwerfer, der es schneller schreiben lässt.
-- **Aus früheren Antworten schneller schreiben:** hilft, wenn sich Antworten ähneln; in den Einstellungen abschaltbar.
-- **Neuer MTP-Kopf für Qwen4-35B-A3B:** Die App prüft deine Dateien und empfiehlt den neuen Kopf, wo noch der alte läuft.
-- **«Mit llama.cpp starten»:** wird unter Windows angeboten, wo ein Modell mit Delta nicht passt, llama.cpp es aber starten kann.
-- **Heller Modus mit weicheren Farben;** ein frischer Start öffnet weiterhin dunkel.
-- **Behoben:** «Denken» ausschalten bei langen Chat-Vorlagen; Kontext und Speicher in der Anzeige stimmen mit dem Start überein.
-- Alle Änderungen: [Release-Notizen](RELEASE_NOTES_0.1.0-beta.12.de.md).
+- **Die Modelle im Fokus:** Muse Glimmer 1.5 30B rechnet jetzt auch den Bildteil in Delta-HydraGen, Gemma 4 mit Text
+  und Bildern, Qwen4-35B-A3B mit MTP-Entwurf.
+- **Optionale FP4-Variante für Qwen4-35B-A3B:** wählbar, wenn NVIDIAs FP4-Dateien vorhanden sind; GGUF bleibt die Vorgabe.
+- **Freigabe im Hausnetz:** Ein Rechner mit der App dient anderen als KI-Server, verschlüsselt und mit einmaliger
+  Erlaubnis je Gerät ([Anleitung](#einen-anderen-rechner-als-ki-server-nutzen)). Ein Server lässt sich weiterhin auch
+  von Hand über seine Adresse wählen.
+- **Einstellungsprofile:** die gesamten Einstellungen als Profil speichern, laden oder löschen.
+- **Chats auf der SSD, ab Werk an:** Gespeicherte Stände nutzen Checkpointketten und stellen Chats nach einem Neustart wieder her.
+  Im gemessenen Verlauf brauchten sie 25 bis 48 % weniger Platz als ganze Stände ([Messtafel](benchmarks/v0.1.0-beta.13/README.de.md#chats-auf-der-ssd-platzbedarf-mit-checkpointketten)). Einzelne Chats oder alle gespeicherten Stände lassen
+  sich löschen.
+- **Wiederholungswache und ab Werk ein Chat mit vollem Kontext.** Unter Windows starten Modelle, die über das
+  mitgelieferte llama.cpp laufen, ohne unterstützte NVIDIA-Karte auf dem Prozessor.
+- Alle Änderungen: [Release-Notizen](RELEASE_NOTES_0.1.0-beta.13.de.md).
 
 ## Systemanforderungen
 
 | | |
 | --- | --- |
-| Betriebssystem | Windows 10 oder 11, 64 Bit (x64). Linux x86_64; Installation geprüft mit Ubuntu 22.04, 24.04 und 26.04. Unter Linux braucht es einen Schlüsselbund (Secret Service, zum Beispiel `gnome-keyring`) für Lizenzschlüssel und Tokens. Noch kein macOS, siehe [Geplant](#geplant). |
-| Grafikkarte | NVIDIA GeForce RTX 30, RTX 40 oder RTX 50 (Compute Capability 8.6, 8.9 oder 12.0) sowie die Profikarten derselben Generationen (z. B. RTX A4000, RTX 6000 Ada). Nicht unterstützt sind z. B. RTX 20, A100, H100 und GB10. Ohne passende Karte startet die App, aber kein Modell. |
+| Betriebssystem | Windows 10 oder 11, 64 Bit (x64). Linux x86_64; Installation geprüft mit Ubuntu 22.04, 24.04 und 26.04. Linux ARM (aarch64) für die NVIDIA DGX Spark, geprüft mit Ubuntu 24.04. Unter Linux braucht es einen Schlüsselbund (Secret Service, zum Beispiel `gnome-keyring`) für Lizenzschlüssel und Tokens. Noch kein macOS, siehe [Geplant](#geplant). |
+| Grafikkarte | NVIDIA GeForce RTX 30, RTX 40 oder RTX 50 (Compute Capability 8.6, 8.9 oder 12.0) sowie die Profikarten derselben Generationen (z. B. RTX A4000, RTX PRO 6000). Intel Arc Pro B70 (Linux) und NVIDIA DGX Spark (z. B. ASUS Ascent GX10, Linux auf ARM). Andere Intel-Karten sind nicht freigegeben. Ohne unterstützte lokale Karte können Modelle, die llama.cpp nutzen, auf dem Prozessor laufen. |
 | Grafiktreiber | NVIDIA ab 580.88 (Windows) bzw. ab 580.65.06 (Linux), also Treiberreihe 580 oder neuer. Ein CUDA Toolkit brauchst du nicht. Die App prüft den Treiber und sagt, was zu tun ist. |
 | Grafikspeicher | Hängt vom Modell ab. Kleine Modelle (Qwen3.5-2B bis 9B) laufen schon auf Karten mit 8 GB. Das grosse Qwen4-35B-A3B läuft auf kleineren Karten in der kompakten Fassung (Q3). Muse Glimmer 1.5 30B läuft ab 16 GB (UD-IQ3_XXS oder UD-Q3_K_XL); UD-Q4_K_XL braucht 24 GB. Qwen3.8-27B und Gemma 4 31B brauchen rund 24 GB. Die App rechnet für jede Datei, ob sie passt. |
 | Arbeitsspeicher | 16 GB reichen für kleine Modelle. Für Qwen4-35B-A3B 32 GB: Teile des Modells liegen dann im Arbeitsspeicher. Volles Tempo ab rund 26 GiB frei; bei 22 bis 26 GiB frei etwa ein Viertel langsamer. |
@@ -113,13 +129,9 @@ braucht Delta kein Internet.
 
 ## Geplant
 
-- **Im Test, in 0.1.0-beta.12 noch nicht enthalten:**
-  - **Intel Arc:** Delta läuft in unserem Labor schon auf einer Intel Arc Pro B70. Die Unterstützung ist im Test und
-    für die nächste Beta geplant.
-  - **NVIDIA GB10 (ASUS Ascent GX10):** Wir arbeiten an einem eigenen Bau für ARM. Erste Modelle laufen schon auf dem
-    Gerät.
-- **Weitere Plattformen, noch ohne Termin:** Apple Silicon (Mac) und AMD-Grafikkarten sind geplant. Heute läuft
-  Delta HydraGen auf NVIDIA RTX 30, 40 und 50 unter Windows und Linux.
+- **Weitere Intel-Karten:** Arc A750/A770 und die übrigen Battlemage-Karten brauchen noch ihre Hardwareabnahme; sie gelten
+  nicht als unterstützte Karten.
+- **Weitere Plattformen, noch ohne Termin:** Apple Silicon (Mac) und AMD-Grafikkarten sind geplant.
 - **Wir arbeiten daran (Modelle), noch ohne Termin und ohne Messwerte:**
   - **Mistral NemoChonk Nano 95B-A7B Preview** (MoE, 6,7B aktiv, rund 59 GiB, Experten in MXFP4): in Arbeit; Ziel
     ist die RTX 5090 mit Experten im Arbeitsspeicher.
@@ -127,19 +139,20 @@ braucht Delta kein Internet.
 
 ## Herunterladen und installieren
 
-Öffne [Releases](../../releases) → «Delta HydraGen 0.1.0-beta.12» (Vorabversion) und lade die Datei für dein System
+Öffne [Releases](../../releases) → «Delta-HydraGen 0.1.0-beta.13» (Vorabversion) und lade die Datei für dein System
 herunter. Du brauchst weder eine Einladung noch ein GitHub-Konto. Hier gibt es nur die Programme, keinen Quellcode.
 
 | System | Datei |
 | --- | --- |
-| Windows 10 und 11 | `Delta-HydraGen_0.1.0-beta.12_x64-setup.exe` (empfohlen; für deinen Benutzer, ohne Adminrechte). Die MSI-Dateien (`…_de-DE.msi`, `…_en-US.msi`) nur für die Verteilung mit Adminrechten. |
-| Linux x86_64 | `delta-hydragen_0.1.0-beta.12_amd64.deb` oder `delta-hydragen_0.1.0-beta.12_amd64.AppImage` |
+| Windows 10 und 11 | `Delta-HydraGen_0.1.0-beta.13_x64-setup.exe` (empfohlen; für deinen Benutzer, ohne Adminrechte). Die MSI-Dateien (`…_de-DE.msi`, `…_en-US.msi`) nur für die Verteilung mit Adminrechten. |
+| Linux x86_64 | `delta-hydragen_0.1.0-beta.13_amd64.deb` oder `delta-hydragen_0.1.0-beta.13_amd64.AppImage` |
+| Linux ARM (aarch64), z. B. NVIDIA DGX Spark | `delta-hydragen_0.1.0-beta.13_arm64.deb` oder `delta-hydragen_0.1.0-beta.13_arm64.AppImage` |
 | alle | `SHA256SUMS` mit den Prüfsummen aller Dateien |
 
 Die App bringt ihren Server mit; die Server-Pakete im Release brauchst du nicht eigens zu laden.
 
 **Prüfsumme (optional).** Windows, PowerShell im Download-Ordner:
-`Get-FileHash .\Delta-HydraGen_0.1.0-beta.12_x64-setup.exe -Algorithm SHA256`. Linux:
+`Get-FileHash .\Delta-HydraGen_0.1.0-beta.13_x64-setup.exe -Algorithm SHA256`. Linux:
 `sha256sum -c --ignore-missing SHA256SUMS`. Der Wert muss mit der Zeile in `SHA256SUMS` übereinstimmen.
 
 **Windows.**
@@ -156,9 +169,9 @@ Die App bringt ihren Server mit; die Server-Pakete im Release brauchst du nicht 
 
 **Linux.**
 
-- `.deb` (mit Eintrag im Anwendungsmenü): `sudo apt install ./delta-hydragen_0.1.0-beta.12_amd64.deb`, danach
+- `.deb` (mit Eintrag im Anwendungsmenü): `sudo apt install ./delta-hydragen_0.1.0-beta.13_amd64.deb`, danach
   «Delta HydraGen» im Anwendungsmenü starten.
-- AppImage (ohne Installation): `chmod +x delta-hydragen_0.1.0-beta.12_amd64.AppImage`, dann starten. Meldet sie einen
+- AppImage (ohne Installation): `chmod +x delta-hydragen_0.1.0-beta.13_amd64.AppImage`, dann starten. Meldet sie einen
   Fehler mit FUSE: `sudo apt install libfuse2t64` (Ubuntu 24.04 und neuer) bzw. `libfuse2` (22.04), oder mit
   `--appimage-extract-and-run` starten.
 - Unter Linux liegen Modelle in `~/modelle`.
@@ -207,6 +220,29 @@ Testrechner hatte eine Karte mit 10 GB Grafikspeicher und 32 GB Arbeitsspeicher 
 Schliesst du das Fenster, läuft Delta im Infobereich weiter, damit andere Programme die Schnittstelle erreichen
 (abschaltbar in den Einstellungen). Ganz beenden: Symbol im Infobereich → «Beenden».
 
+## Einen anderen Rechner als KI-Server nutzen
+
+[<img alt="Zeichnung aus dem Video: dein PC und der KI-Server im Hausnetz, verschlüsselt verbunden" src="images/remote-sharing.png" width="720">](https://youtu.be/w7sXRtY12Kk)
+
+Die App kann auf einem anderen Rechner im eigenen Netz rechnen lassen, etwa einem PC mit starker Grafikkarte, einem
+Linux-Rechner oder einer NVIDIA DGX Spark. Dein PC bleibt dann frei. Dafür installierst du die App auf beiden Rechnern.
+
+1. **Auf dem Rechner, der rechnen soll:** ein Modell starten und unter Einstellungen → Modelle → «Freigabe im Hausnetz»
+   den Schalter «Diesen PC als KI-Server freigeben» einschalten. Die App öffnet die Firewall nur für Delta-HydraGen und
+   nur im Hausnetz und fragt dafür einmal nach Rechten (Windows: nur private Netze; Linux: ufw oder firewalld, wenn aktiv).
+2. **Auf deinem PC:** an derselben Stelle erscheint der Rechner unter «Server im Hausnetz». Wähle «Mit … verbinden».
+3. **Auf dem Rechner, der rechnen soll:** die Anfrage mit «Erlauben» bestätigen. Beide Seiten zeigen dieselbe Kennung,
+   so siehst du, dass es das richtige Gerät ist.
+
+Danach rechnet die App auf dem anderen Rechner, mit dem Modell, das dort läuft. Adresse und Code brauchst du nicht: Die
+Rechner finden sich im Hausnetz selbst (mDNS). Die Verbindung ist verschlüsselt (TLS 1.3 mit einem Zertifikat je Gerät),
+und Antworten bekommen nur Geräte, die du erlaubt hast. Erlaubte Geräte stehen als Liste da und lassen sich entfernen;
+schaltest du die Freigabe aus, schliesst die App auch die Firewall wieder. Die Freigabe ist für das eigene Netz gedacht,
+nicht für das Internet.
+
+Video: [Remote](https://youtu.be/w7sXRtY12Kk)
+
+
 ## Werkzeuge und MCP-Server
 
 - **Werkzeuge im Chat:** Qwen4-35B-A3B (auch in der kompakten Fassung Q3), Qwen3.8-27B, Gemma 4 31B und 26B-A4B,
@@ -245,22 +281,97 @@ Mehr in der [Anleitung](USER_GUIDE.de.md#7-werkzeuge-und-mcp-server).
 
 ## Messwerte
 
-Delta HydraGen gegen llama.cpp mit derselben Modelldatei, bei Qwen4 in NVFP4 gegen Basalt in seinem eigenen Format.
-Die Tabellen zeigen ausgewählte Zeilen. Alle 69 Zeilen, die allein auf der RTX 5090 gemessen sind, mit allen Fussnoten, die zurückgezogenen Werte der RTX 4070 Ti (12 GB,
-Linux) und alle Stärken stehen unter [Messwerte](BENCHMARKS.de.md), das Verfahren im
-[Messprotokoll](MEASUREMENT_PROTOCOL.de.md).
+**Qwen4-35B-A3B auf der RTX 5090 (600 W): Prefill 2K 1,85× · Schreiben 1,59× (Code) und 1,65× (Fliesstext)** gegen
+llama.cpp `3e9bf4a` mit seiner besten gemessenen Einstellung.
 
-- RTX 5090 mit einer Leistungsgrenze von 400 W unter Windows 11, die Anzeige auf derselben Karte; llama.cpp Version
-  b13050.
-- Messrechner: Windows mit AMD Ryzen 9 9950X3D2 (16 Kerne) und 192 GB RAM (RTX 5090); Linux mit AMD Ryzen 9 5900X
-  (12 Kerne) und 128 GB RAM (RTX 4070 Ti). Einzelheiten: [Messprotokoll](MEASUREMENT_PROTOCOL.de.md).
-- Qwen4-35B-A3B gegen llama.cpp (die ersten beiden Tabellen) und gegen Basalt (die letzte Tabelle): gemessen am
-  18.12.2026 mit dem Server von 0.1.0-beta.8 (0.1.0-beta.9 und 0.1.0-beta.10 liefern neuere Server mit; Antworten unverändert). Die übrigen Tabellen: gemessen zwischen dem 12.
-  und 18.12.2026 mit den Delta-Servern dieser Tage.
-- Faktor > 1 heisst Delta vorn (Tokens/s: Delta ÷ anderes Programm; Zeiten und KL-Abstand: anderes Programm ÷ Delta).
-  «vorläufig»: noch nicht endgültig.
-- Deltas eigene Werte der RTX 5090 bei voller Leistung (600 W) stehen in den [Messwerten](BENCHMARKS.de.md),
-  Abschnitt 4: nur Delta, ohne Faktoren gegen andere Programme.
+Alle Messungen vom 30.12.2026 mit denselben Modell- und Entwurfsdateien in Delta-HydraGen und llama.cpp `3e9bf4a`
+(master vom 29.12.2026): ein Chat, kein Prompt-Cache, Code und Fliesstext getrennt. Jede Zelle zeigt
+**Delta-HydraGen / llama.cpp = Faktor** in Tok/s; ein Faktor über 1 heisst Delta-HydraGen vorn. llama.cpp zählt in jeder
+Zelle mit seiner schnellsten gemessenen Einstellung (Entwurfslänge 3, 5 oder 7; auf NVIDIA dazu `-ub` 512, 1024 oder 2048).
+Schreiben heisst: Antwort nach einem Prompt von 2K Tokens, mindestens 256 Tokens lang.
+
+| Karte, Modell | Prefill 2K, Code | Prefill 2K, Fliesstext | Prefill 16K, Code | Schreiben, Code | Schreiben, Fliesstext |
+|---|---:|---:|---:|---:|---:|
+| RTX 5090 (600 W), Qwen4-35B-A3B UD-Q4_K_XL ¹ | **15 099 / 8 153 = 1,85×** | **15 421 / 8 144 = 1,89×** | **18 776 / 11 035 = 1,70×** | **402,2 / 253,1 = 1,59×** | **334,2 / 202,3 = 1,65×** |
+| RTX PRO 6000 (400 W), Qwen4-35B-A3B UD-Q4_K_XL ² | **14 683 / 11 506 = 1,28×** | **14 896 / 11 477 = 1,30×** | **17 946 / 12 224 = 1,47×** | – | – |
+| NVIDIA DGX Spark (GB10), Qwen4-35B-A3B UD-Q4_K_XL ² | **3 235 / 2 251 = 1,44×** | **3 277 / 2 257 = 1,45×** | **3 734 / 2 371 = 1,57×** | **100,6 / 77,8 = 1,29×** | **80,5 / 60,1 = 1,34×** |
+| Intel Arc Pro B70 (312 W), Qwen4-35B-A3B UD-IQ3_XXS ³ | **5 404 / 1 969 = 2,74×** | **5 404 / 1 991 = 2,71×** | **4 479 / 1 645 = 2,72×** | **188,7 / 135,6 = 1,39×** | **136,7 / 86,7 = 1,58×** |
+
+¹ Windows-PC, Windows 11, Anzeige an derselben Karte, kein anderer Lauf auf dem Rechner. Server 9ba83ccee. Je Zelle 8 Texte ×
+2 Durchgänge, Median. Prefill 16K Fliesstext: 18 920 / 10 895 = 1,74×. K/V: Delta-HydraGen int8, llama.cpp f16, je
+Vorgabe.
+
+² Prefill in einem eigenen Lauf: je Zelle 8 Texte × 2 Durchgänge, Median, llama.cpp mit `-ub` 512, 1024 und 2048
+(2048 war überall am schnellsten). Prefill 16K Fliesstext: RTX PRO 6000 1,49×, DGX Spark 1,58×. RTX PRO 6000 auf einem Linux-PC
+(Ubuntu 26.04.1), Paket von 0.1.0-beta.13 für Linux x86_64 (922ec491f). DGX Spark auf einer ASUS Ascent GX10 (Ubuntu 24.04, Treiber
+580.196.07, keine einstellbare Leistungsgrenze), Paket für ARM (22879dde9); der CUDA-Server ist in diesen Ständen und
+9ba83ccee gleich. Auf der DGX Spark lag zeitweise fremde Last auf dem Prozessor. Schreiben auf der DGX Spark: je Textart 4 Texte ×
+2 Durchgänge, Antworten 512 Tokens, llama.cpp mit Entwurfslänge 3 am schnellsten. Delta-HydraGen lief je Rechner zuerst.
+K/V: Delta-HydraGen int8, llama.cpp f16.
+
+³ Linux-PC, Ubuntu 26.04.1, Treiber xe. Schreiben: Delta-HydraGen mit dem DFlash-Entwurf (DFlash-2 Q8_0, Prüfbreite 4)
+gegen llama.cpp mit seinem MTP-Entwurf (Länge 3, schnellster Arm); DFlash bei llama.cpp ist auf der B70 nicht gemessen.
+DFlash ist für Qwen4 auf der B70 ab Werk an. Ohne Entwurf schreibt Delta-HydraGen dort 115,5 (Code) und 115,3
+(Fliesstext) Tok/s, also 0,85× und 1,33× gegen llama.cpp mit Entwurf und 1,41× gegen llama.cpp ohne Entwurf. Der DFlash-Lauf war ein
+Lauf mit je Textart 4 Texten × 2 Durchgängen; die llama.cpp-Werte stammen aus dem Lauf vom Vormittag desselben Tages.
+llama.cpp mit SYCL war in jeder Zelle schneller als mit Vulkan. Je Zelle 4 Texte × 2 Durchgänge, ein Lauf je
+Einstellung. K/V: Delta-HydraGen int8, llama.cpp f16.
+
+### Muse Glimmer 1.5 30B
+
+RTX 5090 (600 W), UD-Q4_K_XL mit dem Entwurf DFlash-2 (Q8_0) auf beiden Seiten, dieselben Bedingungen wie oben:
+
+| | Prefill 2K | Prefill 16K | Schreiben, Code | Schreiben, Fliesstext |
+|---|---:|---:|---:|---:|
+| Code | **4 430 / 3 936 = 1,13×** | 4 263 / 4 156 = 1,03× | 161,6 / 179,5 = 0,90× | – |
+| Fliesstext | **4 413 / 3 929 = 1,12×** | 4 216 / 4 147 = 1,02× | – | 123,3 / 140,6 = 0,88× |
+
+Beim Schreiben liegt llama.cpp mit Entwurfslänge 7 vorn; daran arbeiten wir. K/V auf beiden Seiten f16. Glimmer denkt
+auch mit `reasoning_effort: low` kurz vor der Antwort; die Tok/s zählen den Denkteil mit. Werte gegen das ältere
+llama.cpp b13050 stehen in der [Messtafel 0.1.0-beta.12](benchmarks/v0.1.0-beta.12/README.de.md).
+
+### Intel Arc Pro B70
+
+Die Werte der B70 stehen oben in der Tafel. IAIS (Intel Arc Inference Server) fehlt im Vergleich: Es liest keine GGUF-Dateien,
+mit derselben Datei lässt es sich also nicht messen. Intel Arc A750/A770 und andere Intel-Karten sind nicht freigegeben.
+
+Auf der B70 rechnet Qwen4-35B-A3B in UD-IQ3_XXS, ab Werk mit DFlash-Entwurf und mit Bildern (ein Bild braucht rund 1 s).
+Gemma 4 E2B und E4B laufen auf der B70 noch nicht; Gemma 4 31B passt dort nur bis etwa 22 500 Tokens Kontext.
+
+### Weitere Karten, Kurzvergleich vom 30.12.2026
+
+Qwen4-35B-A3B UD-Q4_K_XL, nur Code-Prompts, zwei Läufe je Zelle, Mittel. **Hier lief llama.cpp mit `-ub 512`, seiner
+Vorgabe.** Auf der RTX 5090 liest llama.cpp mit `-ub 2048` rund 45 % schneller, auf der RTX PRO 6000 rund 37 %. Darum
+stehen hier nur Tok/s und keine Faktoren. Prefill der RTX PRO 6000 und der DGX Spark steht nachgemessen in der Tafel oben.
+
+| Karte | Prefill 2K (Tok/s) | Prefill 16K (Tok/s) | Schreiben nach 1K (Tok/s), vorläufig ⁴ | Schreiben nach 8K (Tok/s), vorläufig ⁴ |
+|---|---:|---:|---:|---:|
+| RTX PRO 6000 (400 W) ⁵ | siehe oben | siehe oben | 581,0 / 342,8 | 425,4 / 363,5 |
+| RTX 4070 Ti (12 GB), llama.cpp mit MoE-Cache ⁶ | 2 122 / 1 693 | 3 861 / 3 409 | 84,2 / 75,6 | 81,0 / 84,0 |
+| RTX A4000 (16-GB-Testkarte, PCIe 3.0 ×4), llama.cpp mit MoE-Cache ⁶ | 483 / 418 | 1 402 / 1 347 | 42,1 / 37,2 | 38,3 / 40,7 |
+| RTX A4000, llama.cpp ohne MoE-Cache ⁶ | – | – | 42,1 / 62,8 | 38,3 / 57,6 |
+
+⁴ Die Antworten hatten nur 13 bis 18 Tokens, und llama.cpp lief nur mit seiner vorgegebenen Entwurfslänge. Auf der
+RTX 4070 Ti und der RTX A4000 schrieb Delta-HydraGen ohne Entwurf, llama.cpp mit.
+
+⁵ Schreibwerte der RTX PRO 6000 aus dem Kontrolllauf, in dem beide Programme nach dem Start 60 s warteten. Im normalen
+Lauf streute Delta-HydraGen beim Schreiben stark (nach 1K 1,27×, nach 8K 0,90× gegen llama.cpp); die Ursache ist nicht
+gemessen.
+
+⁶ Das Modell passt nicht auf diese Karten. Mit seinem Expertencache (`--moe-cache-fit`) liest llama.cpp den Prompt
+schneller; auf der RTX A4000 schreibt es ohne den Cache schneller, darum zeigt die letzte Zeile auch diesen Weg. Ohne den
+Cache las llama.cpp auf der RTX A4000 nur 206 statt 418 Tok/s (2K). Auf der RTX 4070 Ti war llama.cpp ohne den Cache in
+allen vier Zellen langsamer; diese Läufe sind nicht veröffentlicht.
+
+Alle Bedingungen, Einzelläufe und CSV-Rohdaten: [Messtafel 0.1.0-beta.13](benchmarks/v0.1.0-beta.13/README.de.md).
+Frühere Messungen bleiben mit eigenem Datum und eigener Programmversion in den [Messwerten](BENCHMARKS.de.md) und
+unten erhalten.
+
+### Frühere Messungen (0.1.0-beta.12 und älter)
+
+Wenn nicht anders angegeben: RTX 5090 mit einer Leistungsgrenze von 400 W unter Windows 11 (AMD Ryzen 9 9950X3D2,
+192 GB RAM), die Anzeige auf derselben Karte, llama.cpp b13050. Faktor > 1 heisst Delta-HydraGen vorn (Tokens/s: Delta-HydraGen
+ ÷ anderes Programm; Zeiten und KL-Abstand: anderes Programm ÷ Delta-HydraGen). «vorläufig»: noch nicht endgültig.
 
 **Qwen4-35B-A3B UD-Q4_K_XL** (RTX 5090)
 
@@ -272,13 +383,13 @@ gültig. Drei Zeilen sind am 23.12.2026 mit dem Server von 0.1.0-beta.12 nachgem
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="chart-qwen4-factors-de-dark.svg">
-  <img alt="Balkendiagramm: Faktor von Delta HydraGen gegen llama.cpp mit derselben Datei, Qwen4-35B-A3B UD-Q4_K_XL auf der RTX 5090 mit 400 W. Alle 9 Balken liegen über 1×, von 1,42× bis 2,51× (Laden warm bis zur ersten Antwort (s))." src="chart-qwen4-factors-de-light.svg" width="100%">
+  <img alt="Balkendiagramm: Faktor von Delta-HydraGen gegen llama.cpp mit derselben Datei, Qwen4-35B-A3B UD-Q4_K_XL auf der RTX 5090 mit 400 W. Alle 9 Balken liegen über 1×, von 1,42× bis 2,51× (Laden warm bis zur ersten Antwort (s))." src="chart-qwen4-factors-de-light.svg" width="100%">
 </picture>
 
 🟢 Delta vorn · ⚪ gleichauf · 🔴 das andere Programm vorn
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta-HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
 <tr><td align="left">Laden warm bis zur ersten Antwort (s)</td><td align="right"><b>3,41</b></td><td align="right">8,55</td><td align="right">🟢 <b>2,51×</b></td></tr>
 <tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>19 379</b></td><td align="right">13 606</td><td align="right">🟢 <b>1,42×</b></td></tr>
@@ -312,7 +423,7 @@ ist es hier nicht gemessen, darum steht für den Chat kein Faktor. Server von
 (llama.cpp), alle gültig.
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp, ohne Entwurf</th><th align="right" width="140">Faktor</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta-HydraGen</th><th align="right" width="140">llama.cpp, ohne Entwurf</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
 <tr><td align="left">Laden warm bis zur ersten Antwort (s) ¹</td><td align="right"><b>3,76</b></td><td align="right">9,98</td><td align="right">🟢 <b>2,66×</b></td></tr>
 <tr><td align="left">Chat, 1 Unterhaltung (Tok/s)</td><td align="right">474,9</td><td align="right"><s>200,6</s></td><td align="right">–</td></tr>
@@ -330,7 +441,7 @@ Werte stehen durchgestrichen da und gelten bis zur Nachmessung nicht. Einzelheit
 [Messwerte](BENCHMARKS.de.md), Abschnitt 1.3.
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta-HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
 <tr><td align="left">Laden warm bis zur ersten Antwort (s)</td><td align="right"><s>3,53</s></td><td align="right"><s>6,33</s></td><td align="right"><s>1,79×</s></td></tr>
 <tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><s>3 965,6</s></td><td align="right"><s>3 773,4</s></td><td align="right"><s>1,05×</s></td></tr>
@@ -360,7 +471,7 @@ nachgemessen, nach der Korrektur des Messwerkzeugs vom 18.12.2026 (llama.cpp auf
 ihren Spannen: [Messwerte](BENCHMARKS.de.md), Abschnitte 1.4 und 1.5.
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta-HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
 <tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>2 953,3</b></td><td align="right">2 505,9</td><td align="right">🟢 <b>1,18×</b></td></tr>
 <tr><td align="left">Prefill 16K (Tok/s) ¹</td><td align="right"><b>2 614,8</b></td><td align="right">2 554,5</td><td align="right">⚪ <b>1,02×</b></td></tr>
@@ -378,7 +489,7 @@ ihren Spannen: [Messwerte](BENCHMARKS.de.md), Abschnitte 1.4 und 1.5.
 **Gemma 4 26B-A4B** (RTX 5090)
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta-HydraGen</th><th align="right" width="140">llama.cpp</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
 <tr><td align="left">Laden kalt bis zur ersten Antwort (s) ¹</td><td align="right"><b>9,19</b></td><td align="right">9,16</td><td align="right">⚪ <b>1,00×</b></td></tr>
 <tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>16 008,5</b></td><td align="right">11 463,9</td><td align="right">🟢 <b>1,40×</b></td></tr>
@@ -411,7 +522,7 @@ mit Leistungsgrenze 400 W, PCIe Gen5 x16, Treiber 621.40, Windows; beide Program
 ist Delta in 15 vorn, in zwei gleichauf (Prefill 128K; fertige Antwort 16K, am 19.12.2026 für 0.1.0-beta.10 nachgemessen).
 
 <table>
-<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta HydraGen</th><th align="right" width="140">Basalt</th><th align="right" width="140">Faktor</th></tr></thead>
+<thead><tr><th align="left" width="400">Disziplin</th><th align="right" width="140">Delta-HydraGen</th><th align="right" width="140">Basalt</th><th align="right" width="140">Faktor</th></tr></thead>
 <tbody>
 <tr><td align="left">Laden warm bis zur ersten Antwort (s)</td><td align="right"><b>4,57</b></td><td align="right">10,81</td><td align="right">🟢 <b>2,37×</b></td></tr>
 <tr><td align="left">Prefill 2K (Tok/s)</td><td align="right"><b>19 246</b></td><td align="right">12 972</td><td align="right">🟢 <b>1,48×</b></td></tr>
@@ -429,13 +540,13 @@ ist Delta in 15 vorn, in zwei gleichauf (Prefill 128K; fertige Antwort 16K, am 1
 
 ### ⚡ Volle Leistung · 600 W
 
-Nur Delta HydraGen: die RTX 5090 ohne Leistungsgrenze (600 W) gegen dieselbe Messung mit 400 W, gemessen am
+Nur Delta-HydraGen: die RTX 5090 ohne Leistungsgrenze (600 W) gegen dieselbe Messung mit 400 W, gemessen am
 18.12.2026 mit dem Server von 0.1.0-beta.8, Median aus 3 Läufen. Die Vergleiche mit llama.cpp und Basalt oben gelten
 mit 400 W.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="chart-full-power-de-dark.svg">
-  <img alt="Balkendiagramm: wie viel schneller Delta HydraGen auf der RTX 5090 mit 600 W ist als mit 400 W, nur Delta. Von +2 % (Schreiben, 1 Agent, mit Entwurf (Tok/s)) bis +27 % (Prefill 64K (Tok/s))." src="chart-full-power-de-light.svg" width="100%">
+  <img alt="Balkendiagramm: wie viel schneller Delta-HydraGen auf der RTX 5090 mit 600 W ist als mit 400 W, nur Delta. Von +2 % (Schreiben, 1 Agent, mit Entwurf (Tok/s)) bis +27 % (Prefill 64K (Tok/s))." src="chart-full-power-de-light.svg" width="100%">
 </picture>
 
 <table>
@@ -456,13 +567,12 @@ Gewinn = wie viel schneller mit 600 W als mit 400 W; bei Zeiten (ms, s) die Zeit
 Volle Leistung lohnt sich vor allem im Prefill (+5 bis +27 %) und bei vielen Agents (+11 %); ein Agent und 8 Agents
 gewinnen nur 1 bis 2 %. Laden steht nur mit 400 W da. Alle 19 Zeilen: [Messwerte, Abschnitt 4](BENCHMARKS.de.md#4-absolute-werte-der-rtx-5090-bei-voller-leistung).
 
-**Neu**
+**Ältere Einzelwerte (17.12.2026)**
 
 - **Vorgabe-Modell ganz auf der Karte: ≈ 450 Tok/s.** Qwen4-35B-A3B Uncensored von huihui-ai (UD-IQ4_XS) auf einer
   RTX 5090 (400 W), gemessen so, wie die App startet (17.12.2026).
 - **Werkzeuge mit dem Vorgabe-Modell: 9 von 9.** Werkzeug-Echtprobe über die App auf einer RTX A4000 (Windows) und auf
   einer RTX 4070 Ti (Linux) (17.12.2026).
-- **Vorgabe-Modell auf 12 GB unter Linux: 120,6 Tok/s.** RTX 4070 Ti mit MTP (17.12.2026).
 
 **Stärken**
 
@@ -482,12 +592,12 @@ Weitere Stärken, jede mit ihren Bedingungen: [Messwerte](BENCHMARKS.de.md).
 
 Das Wichtigste; die ganze Liste steht unter [Bekannte Grenzen](KNOWN_LIMITATIONS.de.md).
 
-- Nur NVIDIA-Karten der Reihen RTX 30, 40 und 50 (und die Profikarten dieser Generationen). macOS, AMD und Intel
-  noch nicht – geplant (siehe [Geplant](#geplant)).
+- Lokal unterstützt sind NVIDIA RTX 30, 40 und 50 sowie deren Profikarten. Dazu Intel Arc Pro B70 (Linux) und
+  NVIDIA DGX Spark (Linux auf ARM); andere Intel-Karten brauchen noch die Hardwareabnahme. macOS und AMD sind geplant.
 - Delta hält ein Modell zur gleichen Zeit; ein Wechsel startet den Server neu.
-- Modelle mit «Nicht optimiert» laufen unter Windows über llama.cpp und sind langsamer als optimierte. Gemma 4 läuft über Delta;
-  Gemma 4 versteht Bilder jetzt auch in Delta (12B, 26B-A4B, 31B). Muse Glimmer 1.5 30B läuft über Delta, ohne Bilder.
-- **Linux, kein llama.cpp dabei:** Die App bringt llama.cpp in 0.1.0-beta.12 nur unter Windows mit. Unter Linux starten
+- Modelle mit «Nicht optimiert» laufen unter Windows über llama.cpp und sind langsamer als optimierte. Gemma 4 und Muse
+  Glimmer 1.5 30B verstehen Bilder in Delta.
+- **Linux, kein llama.cpp dabei:** Die App bringt llama.cpp in 0.1.0-beta.13 nur unter Windows mit. Unter Linux starten
   darum nur Modelle, die Deltas eigener Server rechnen kann.
 - Ohne Werkzeuge bleibt Qwen3.6-12B; für Muse Glimmer 1.5 30B sind sie noch nicht freigegeben und darum aus.
 - Das Tempo in den Listen ist eine Schätzung aus der Messung beim ersten Start.
